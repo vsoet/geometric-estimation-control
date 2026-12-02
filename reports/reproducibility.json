@@ -1,0 +1,26 @@
+{
+  "arrays_bitwise_equal_same_environment": true,
+  "metrics_equal": true,
+  "replot_preserved_all_artifact_hashes": true,
+  "array_names": [
+    "time_seconds",
+    "rates",
+    "process_noise",
+    "truth",
+    "measurement_independent",
+    "measurement_noise_independent",
+    "samples_independent",
+    "uniforms_independent",
+    "measurement_dependent",
+    "measurement_noise_dependent",
+    "samples_dependent",
+    "uniforms_dependent"
+  ],
+  "artifact_sha256": {
+    "config.json": "a65553d33f09e24e06e44982dc62f380aca3dad1dacf14b22b082cff2961e112",
+    "diagnostic.png": "2e508ad70cf0caf3700c863e8cf0d25ae3e9f388d3b04fe9e49d2c78b4e60acc",
+    "metrics.json": "125b7d47913103d50eb6ffc8f3882b642bda3ad318e9739d2cae62b71d688bd9",
+    "raw.npz": "9d94a00de73e6b38da071b7a6757d7332f233089dcd855c8d81da72c7a34b3d5"
+  },
+  "source_hashes_match_current_files": true
+}

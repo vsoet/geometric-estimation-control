@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geometric-estimation-control"
+version = "0.1.0"
+description = "Reproducible circular-noise and geometric-estimation experiments"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.1.3", "scipy==1.15.3", "matplotlib==3.10.0"]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.5"]
+
+[project.scripts]
+geometric-demo = "geometric_estimation.experiments.torus_demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

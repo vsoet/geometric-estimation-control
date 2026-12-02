@@ -1,0 +1,14 @@
+{
+  "seed": 20261202,
+  "steps": 400,
+  "dt_seconds": 0.05,
+  "initial_angles_rad": [3.041592653589793, -3.041592653589793],
+  "rates_rad_per_second": [0.8, -0.6],
+  "process_kappas": [16.0, 16.0],
+  "process_dependence": 0.0,
+  "measurement_kappas": [4.0, 8.0],
+  "dependent_lambda": 0.8,
+  "diagnostic_samples": 50000,
+  "inverse_cdf_tolerance": 0.000001,
+  "wrapping_epsilon_rad": 0.1
+}

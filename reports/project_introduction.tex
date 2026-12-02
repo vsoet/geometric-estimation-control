@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{0.02in}
+\setlength{\topmargin}{-0.55in}
+\setlength{\textheight}{9in}
+\setlength{\emergencystretch}{2em}
+\newcommand{\wrap}{\operatorname{wrap}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\title{Geometric State Estimation and Stochastic Control\\[4pt]
+\large Paired experiments on angular noise and a numerical foundation for attitude estimation}
+\author{Geometric Estimation and Control Project}
+\date{Working paper \quad 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tracking a periodic quantity requires choosing how to measure disagreement between a prediction and an observation. A separate choice concerns how to weight measurements whose errors are dependent. We isolate these choices in paired simulations of two to 32 angles. In a ten-second two-angle benchmark, wrapping the innovation reduced mean trial error by about 0.606 rad under dependent sensor noise. In a shorter stress experiment, retaining the full covariance gave its largest observed benefit when process and sensor cross-covariances had opposite signs. We then derive rotation-vector coordinates for three-dimensional attitude, including a reproducible convention for a half-turn, and verify the maps against independent numerical constructions. These primitives support the project's next stage of rigid-body simulation.
+\end{abstract}
+
+\section{Introduction}
+A heading sensor reads $-179^\circ$ while the predicted heading is $179^\circ$. The physical correction is $+2^\circ$ along the short arc. Subtracting the displayed coordinates gives $-358^\circ$. A filter that averages the two displayed values with equal weights returns $0^\circ$, half a turn from their circular midpoint. This example motivates the first experimental question: what does the choice of innovation cost on a trajectory that crosses the coordinate cut? The second asks when correlations between sensors change the correction enough to affect accuracy.
+
+The torus offers a controlled way to study both questions. The simulated trajectory supplies truth for scoring, and each algorithm receives the same noisy observations. An attitude estimator adds a geometric issue: rotations about different axes generally depend on their order. For example, acting on the first basis vector with positive quarter-turns about $x$ then $z$ gives $e_y$, whereas reversing their order gives $e_z$. Section~\ref{sec:so3} establishes the operations needed to express an attitude correction in the intended frame.
+
+\newpage
+\section{Model and paired estimators}
+Write $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and let $\wrap$ choose representatives in $[-\pi,\pi)$ coordinatewise. For known rates $v_k$ and step duration $h$, the state and observation obey
+\[
+ \theta_{k+1}=\wrap(\theta_k+h v_k+w_k),\qquad
+ y_k=\wrap(\theta_k+e_k),\quad \theta_k\in\mathbb T^d .
+\]
+The increments $w_k$ and sensor errors $e_k$ have per-tick laws. We assume independence over time and between these two sources. Within a pair, let $f_j(x)\propto\exp(\kappa_j\cos x)$ be a normalized centered von Mises density and $F_j$ its CDF on the chosen cut. Draw $(U,V)$ from the unit-square density
+\[
+ c_\lambda(u,v)=1+\lambda\cos(2\pi(u-v)),\qquad |\lambda|<1.
+\]
+Its positive lower bound is $1-|\lambda|$. Integrating over either coordinate covers one cosine period, giving uniform marginals. Thus $(F_1^{-1}(U),F_2^{-1}(V))$ has the specified marginals for every $\lambda$. The sampler uses rejection with envelope $1+|\lambda|$, followed by numerical CDF inversion. Conditioning on acceptance multiplies the proposal density by $c_\lambda/(1+|\lambda|)$ and normalization recovers $c_\lambda$.
+
+The representative errors have mean zero by symmetry. The diagonal covariances are $\int x^2 f_j(x)\,dx$. To obtain their cross-covariance, expand the cosine of a difference. Since $F_j(-x)=1-F_j(x)$, the cosine-weighted first moments vanish by oddness. The remaining term is $\lambda b_1 b_2$, with $b_j=\int x\sin(2\pi F_j(x)) f_j(x)\,dx$. We integrate these terms independently of the trial data.
+
+Let $m,P$ denote the predicted center and local covariance. Prediction advances the center by $hv_k$ and adds $Q=\operatorname{Cov}(w_k)$ to the local covariance. Correction uses
+\[
+ m^+=\wrap(m+K\nu),\quad K=P(P+R)^{-1},\quad R=\operatorname{Cov}(e_k).
+\]
+We cross ordinary or wrapped innovations $\nu=y-m$ or $\wrap(y-m)$ with full or diagonal noise covariances. In a local additive model with independent centered prior and sensor errors $a,b$, the corrected error is $(I-K)a-Kb$. Its covariance is $J(K)=(I-K)P(I-K)^T+KRK^T$. Expanding for $S=P+R>0$ gives $J(K)-J(K_*)=(K-K_*)S(K-K_*)^T\succeq0$, where $K_*=PS^{-1}$. This proves linear optimality within the local model. Principal errors that cross the cut need empirical evaluation.
+
+\newpage
+\section{Results on angular trajectories}
+The ten-second benchmark used 1,000 paired trial IDs per noise condition. Under sensor dependence $\lambda=0.8$, the full-covariance filters gave mean trial coordinate RMSEs of 0.900855 rad with ordinary innovations and 0.295180 rad with wrapped innovations. Ordinary/full exceeded the predeclared divergence threshold in 909 trials, wrapped/full in zero. Divergence required at least five consecutive ticks with some coordinate's principal error exceeding $\pi/2$ in absolute value.
+
+The four-second stress experiment varied initialization, sensor dispersion and dependence. Every cell used 1,000 trials and 81 posterior ticks. Each trial score is the square root of the mean squared principal error over ticks and coordinates. Table~\ref{tab:stress} compares averages of these scores. Increasing dimension nests independent two-angle blocks within each trial. Block-diagonal covariance matrices remain block diagonal under the sums, products and solves in the filter, so each pair has its own correction.
+
+\begin{table}[h]
+\centering
+\caption{Percentage reduction in wrapped-filter mean trial RMSE from retaining cross-covariances. Positive values favor full covariance.}\label{tab:stress}
+\begin{tabular}{lrrr}\hline
+Condition & 2 angles & 8 angles & 32 angles\\ \hline
+Reference & 0.197 & 0.194 & 0.190\\
+Independent sensor & 0.000 & 0.000 & 0.000\\
+Negative sensor dependence & 0.180 & 0.204 & 0.201\\
+Broad sensor errors & 0.225 & 0.029 & $-0.027$\\
+Wide initial prior & 0.188 & 0.183 & 0.182\\
+Interior starting center & 0.197 & 0.194 & 0.190\\
+Equal marginal scales & 0.237 & 0.189 & 0.196\\
+Aligned covariances & 0.001 & $-0.0003$ & 0.0004\\
+Opposed covariances & 0.934 & 0.818 & 0.798\\ \hline
+\end{tabular}
+\end{table}
+
+The reference uses process concentrations $(16,16)$ and sensor concentrations $(4,8)$. The last three rows hold both at $(4,8)$, fix sensor $\lambda=0.8$, and set process $\lambda$ to $0,+0.8,-0.8$ respectively. At 32 angles the opposed case gained 0.002925 rad, with an approximate paired 95\% percentile interval of $[0.002813,0.003041]$ rad from 4,000 whole-trial bootstrap samples. No observed gain reached the prespecified 1\% practical threshold. Simultaneous Hoeffding bounds include zero for these covariance contrasts: applying Theorem~2 of \cite{hoeffding} to differences in $[-\pi,\pi]$ and union bounding 54 effects and threshold margins gives half-width $2\pi\sqrt{\log(108/0.05)/(2{,}000)}$. In the broad-sensor case every 32-angle method met the divergence criterion in all trials. An event triggered by any coordinate has more opportunities to occur as blocks are added.
+
+\newpage
+\section{Attitude geometry and the half-turn}\label{sec:so3}
+An attitude $R\in\SO$ maps body coordinates to inertial coordinates, with $R^TR=I$ and $\det R=1$. Define $\widehat v\,w=v\times w$ and $\operatorname{vee}(\widehat v)=v$. For a body-coordinate perturbation $v$, the corrected attitude is $R\Exp(v)$, with $\Exp(v)=\exp(\widehat v)$. Consequently $\Log(R^TR_{\rm true})$ measures the local error in the chosen frame.
+
+\paragraph{Exponential and identity limit.}
+Let $t=\|v\|$, $A=\widehat v$. The vector triple-product identity gives $A^2=vv^T-t^2I$ and $A^3=-t^2 A$. Grouping the absolutely convergent exponential series by powers of $A$ gives Rodrigues' formula \cite[Example 4]{sola},
+\begin{equation}
+ \Exp(v)=I+\frac{\sin t}{t}A+\frac{1-\cos t}{t^2}A^2 .\label{eq:exp}
+\end{equation}
+The two scalar limits are $1$ and $1/2$, so $\Exp(0)=I$ and its derivative at zero sends $v$ to $\widehat v$. For $t\le10^{-3}$ we use $1-t^2/6+t^4/120$ and $1/2-t^2/24+t^4/720$. The alternating-series remainders in these coefficients are bounded by $t^6/7!$ and $t^6/8!$. Elsewhere we use the unit axis and $2\sin^2(t/2)=1-\cos t$. Skew symmetry gives $\exp(A)^T\exp(A)=\exp(-A)\exp(A)=I$. Its determinant is continuously $\pm1$ along $\exp(sA)$ and equals one at $s=0$.
+
+\paragraph{Recovering a shortest rotation vector.}
+Every proper rotation has a unit fixed axis: orthogonality puts its eigenvalues on the unit circle, nonreal roots pair by conjugacy, and their product together with the real roots must equal $+1$. On the perpendicular plane it is a planar rotation. Thus choose its angle $\alpha\in[0,\pi]$. From \eqref{eq:exp},
+\[
+ c=(\operatorname{tr}R-1)/2=\cos\alpha,\qquad
+ b=\operatorname{vee}((R-R^T)/2)=u\sin\alpha .
+\]
+Take $s=\|b\|$ and $\alpha=\operatorname{atan2}(s,c)$. On $0<\alpha<\pi$ the oriented axis is unique and the shortest vector is $\alpha u$ since other signed angles around that line differ by $2\pi k$. Near zero, $c\ge0$ gives $\alpha=\arcsin s$. Integrating the binomial series for $(1-s^2)^{-1/2}$ yields $\alpha/s=1+s^2/6+3s^4/40+O(s^6)$. Multiplication by $b$ recovers tiny rotations even when the trace rounds to three. At identity the result is zero.
+
+\paragraph{Half-turn limit.}
+At $\pi$, $b=0$ and $R=2uu^T-I$: both $\pi u$ and $-\pi u$ give the same attitude. Along $\Exp((\pi\mp\delta)u)$ the shortest vectors approach opposite limits as $\delta\downarrow0$, so a continuous single-valued shortest logarithm across this cut is impossible.
+
+\newpage
+\section{Numerical branch policy and verification}
+For $c<0$ the logarithm uses the symmetric matrix
+\[
+ H=(R+R^T)/2-cI=(1-c)uu^T.
+\]
+Choose the largest diagonal entry, breaking exact ties by lowest index $j$. The $j$th column is $(1-c)u_j u$ with norm at least $(1-c)/\sqrt3$, since $\sum_j u_j^2=1$. Its normalization therefore gives the axis with positive pivot component without dividing by a vanishing sine. If $s>8\epsilon$, choose its sign by the dot product with $b$. Otherwise return $\pi$ times the positive-pivot axis. Here $\epsilon=2^{-52}$ is float64 machine epsilon. This last rule deliberately treats a narrow band around the half-turn as unresolved. For an exact rotation in that band, snapping changes its physical angle by at most $\arcsin(8\epsilon)$ because $\pi-\alpha=\arcsin s$. This bound concerns that branch decision in exact arithmetic. Roundoff in the input or in the computed axis can also affect the output. The logarithm checks proper rotation membership to absolute tolerance $10^{-12}$ in Frobenius orthogonality defect and determinant defect.
+
+\paragraph{Independent checks.}
+The suite compares \eqref{eq:exp} with a general matrix exponential and a quaternion-based rotation implementation. Analytic half-turn matrices $2uu^T-I$ exercise mixed signs and tied pivots. Inputs just below and above $\pi$ test the reversal of the principal axis and the numerical tie policy. Tiny-angle tests compare rotation vectors directly, down to $10^{-310}$ rad on one test axis. A matrix-only absolute tolerance would also accept identity there. A seeded sample of 256 quaternion rotations checks reconstruction, inversion and change of frame. The last identity follows from $R\widehat vR^T=\widehat{Rv}$ (proper rotations preserve the oriented cross product) applied termwise to the exponential series. Known quarter-turns check the side of a body-frame correction. The project suite passed all 86 test cases in the recorded Windows float64 environment.
+
+\paragraph{Reproduction and next experiment.}
+The README gives the commands for reproducing the torus experiments. To run the geometry suite from the installed checkout, use
+\begin{verbatim}
+python -m pytest tests/test_so3.py -q
+\end{verbatim}
+The next experiment concerns attitude dynamics. For constant body angular velocity $\omega$, differentiating $R_0\Exp(t\omega)$ gives $\dot R=R\widehat\omega$. This identity supplies an analytic reference trajectory for a future rigid-body integrator. The longer-term control question is whether uncertainty in attitude and disturbances changes the torque selected by a constrained controller. Addressing it requires a plant, a nominal controller, and an explicit model for uncertainty in the optimization.
+
+\begin{thebibliography}{9}
+\bibitem{sola} J. Sol\`a, J. Deray and D. Atchuthan. \emph{A micro Lie theory for state estimation in robotics}. Example 4 and Appendix D. \href{https://arxiv.org/abs/1812.01537}{arXiv:1812.01537}.
+\bibitem{hoeffding} W. Hoeffding. Probability inequalities for sums of bounded random variables. \emph{Journal of the American Statistical Association}, 58 (1963), 13--30, Theorem 2. \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+\end{thebibliography}
+\end{document}

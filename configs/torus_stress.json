@@ -1,0 +1,84 @@
+{
+  "seed": 2026120217,
+  "trials": 1000,
+  "steps": 80,
+  "dt": 0.05,
+  "dimensions": [
+    2,
+    8,
+    32
+  ],
+  "bootstrap_resamples": 4000,
+  "material_fraction": 0.01,
+  "base": {
+    "process_kappas": [
+      16,
+      16
+    ],
+    "measurement_kappas": [
+      4,
+      8
+    ],
+    "process_lambda": 0,
+    "measurement_lambda": 0.8,
+    "center": [
+      3.04,
+      -3.04
+    ],
+    "half_width": [
+      0.35,
+      0.35
+    ],
+    "rate": [
+      0.8,
+      -0.6
+    ]
+  },
+  "scenarios": {
+    "reference": {},
+    "independent": {
+      "measurement_lambda": 0
+    },
+    "negative": {
+      "measurement_lambda": -0.8
+    },
+    "broad_sensor": {
+      "measurement_kappas": [
+        0.5,
+        1
+      ]
+    },
+    "wide_prior": {
+      "half_width": [
+        2,
+        2
+      ]
+    },
+    "interior_start": {
+      "center": [
+        0,
+        0
+      ]
+    },
+    "equal_marginal_scales": {
+      "process_kappas": [
+        4,
+        8
+      ]
+    },
+    "aligned": {
+      "process_kappas": [
+        4,
+        8
+      ],
+      "process_lambda": 0.8
+    },
+    "opposed": {
+      "process_kappas": [
+        4,
+        8
+      ],
+      "process_lambda": -0.8
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "trials_per_condition": 1000,
+  "arrays_equal": true,
+  "metrics_equal": true,
+  "per_trial_csv_equal": true,
+  "saved_data_render_hashes_equal": true,
+  "source_and_protocol_hashes_match": true,
+  "independent_noise_full_diagonal_estimates_equal": true,
+  "artifact_sha256": {
+    "benchmark.png": "41e32f3a8d4f7a508313956946af06b55185369ad7d2a84d42999e4e4b82b8b1",
+    "config.json": "ffa81e505fb5c029fdd5a40ff3fdc4bc27370b1f47ff7f1ab7edfda885e2aa57",
+    "metrics.json": "801d2352a69b289dbaaeb8e7bc837e0c3b4ec02389b9775063bf21f9833c2986",
+    "raw.npz": "bc0c58a9930fb8455a4f9ac55a9820fb6fbda5f2f9666f1557a52f36954bc9fd",
+    "report.md": "522e2d99c07a8c483b1a094d74d7003d0828f706d95ae8e062fa9aef1ec672f6",
+    "trials.csv": "d88a97b32c19a385d76cec561b423c8af052234b2d1a2f0f250138fddda050ee"
+  }
+}
