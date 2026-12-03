@@ -6,7 +6,9 @@ Status: torus model and paired local-filter benchmark, 2 December 2026. The pare
 
 **Definition.** $\mathbb T = \mathbb R/(2 \pi \mathbb Z)$; $\mathbb T^n$ is the Cartesian product. For $a \in \mathbb R$, define
 
-$$\begin{equation} \text{wrap}(a) = a - 2 \pi \lfloor (a + \pi)/(2 \pi)\rfloor \end{equation}$$,
+$$ \
+text{wrap}(a) = a - 2 \pi \lfloor (a + \pi)/(2 \pi)\rfloor,
+$$
 
 coordinatewise. Its codomain is $[-\pi, \pi)$. The implementation uses an equivalent remainder construction in exact arithmetic and preserves already canonical float64 inputs. It rejects nonfinite inputs. Floating point pi is the implementation's boundary; mathematical pi is the definition's boundary. No phase-accuracy guarantee is made for arbitrarily large float64 angles.
 
