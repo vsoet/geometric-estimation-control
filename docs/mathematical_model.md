@@ -4,11 +4,11 @@ Status: torus model and paired local-filter benchmark, 2 December 2026. The pare
 
 ## Torus definitions and elementary proofs
 
-**Definition.** T = R/(2 pi Z); T^n is the Cartesian product. For $a in \mathbb R$, define
+**Definition.** T = R/(2 pi Z); T^n is the Cartesian product. For $a \in \mathbb R$, define
 
     wrap(a) = a - 2 pi floor((a + pi)/(2 pi)),
 
-coordinatewise. Its codomain is [-pi, pi). The implementation uses an equivalent remainder construction in exact arithmetic and preserves already canonical float64 inputs. It rejects nonfinite inputs. Floating point pi is the implementation's boundary; mathematical pi is the definition's boundary. No phase-accuracy guarantee is made for arbitrarily large float64 angles.
+coordinatewise. Its codomain is $[-\pi, \pi)$. The implementation uses an equivalent remainder construction in exact arithmetic and preserves already canonical float64 inputs. It rejects nonfinite inputs. Floating point pi is the implementation's boundary; mathematical pi is the definition's boundary. No phase-accuracy guarantee is made for arbitrarily large float64 angles.
 
 **Derivation.** Writing q = floor((a+pi)/(2pi)) gives q <= (a+pi)/(2pi) < q+1, hence -pi <= a-2pi q < pi. Two representatives in this interval differing by 2pi times an integer must coincide, since their difference has magnitude less than 2pi. Therefore wrap(a+2pi m)=wrap(a), wrap(wrap(a))=wrap(a), and exp(i wrap(a))=exp(ia). The tie at pi selects -pi. These are real-arithmetic identities; tests use stated numerical tolerances.
 
