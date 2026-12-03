@@ -37,7 +37,7 @@ y[k]       = \text{wrap}(\theta[k] + e[k]), & k=0,...,N.
 \end{cases}
 $$
 
-theta[0] is prescribed. v has units rad/s, w and e are angular increments in rad. Noise parameters describe per-tick distributions. They are not continuous diffusion intensities. Changing dt while holding these laws fixed changes the stochastic experiment; no continuous-time limit is asserted.
+$\theta[0]$ is prescribed. $v$ has units rad/s, $w$ and $e$ are angular increments in rad. Noise parameters describe per-tick distributions. They are not continuous diffusion intensities. Changing $\mathrm{dt}$ while holding these laws fixed changes the stochastic experiment; no continuous-time limit is asserted.
 
 Assume the pairs w[k] are iid over k, the pairs e[k] are iid over k, and the process and observation sequences are independent. Dependence between coordinates within a pair is specified separately. Pseudorandom streams approximate those assumptions; they are not mathematical proofs of independence. See noise_models.md for the distributions and sampling errors.
 
