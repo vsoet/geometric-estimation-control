@@ -4,7 +4,7 @@ Status: torus model and paired local-filter benchmark, 2 December 2026. The pare
 
 ## Torus definitions and elementary proofs
 
-**Definition.** T = R/(2 pi Z); T^n is the Cartesian product. For real a, define
+**Definition.** T = R/(2 pi Z); T^n is the Cartesian product. For $a in \mathbb R$, define
 
     wrap(a) = a - 2 pi floor((a + pi)/(2 pi)),
 
