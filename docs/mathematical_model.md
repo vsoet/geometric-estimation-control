@@ -61,8 +61,8 @@ The development configuration has $\mathrm{dt}=0.05 s$, $N=400$ (20 s), $v=(0.8,
 
 $$
 \begin{cases}
-[v]_x = [[0,-v3,v2],[v3,0,-v1],[-v2,v1,0]], \\
-\text{vee}(A) = (A32,A13,A21) & \text{for skew-symmetric} A.
+[v]_x = [[0,-v_3,v_2],[v_3,0,-v_1],[-v_2,v_1,0]], \\
+\text{vee}(A) = (A_{32},A_{13},A_{21}) & \text{for skew-symmetric} A.
 \end{cases}
 $$
 
