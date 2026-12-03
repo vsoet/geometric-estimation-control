@@ -32,18 +32,20 @@ Since $\cos(\varepsilon)>0$, this is a nonzero negative real number, with direct
 
 $$
 \begin{cases}
-\theta[k+1] = \text{wrap}(\theta[k] + \dd t v[k] + w[k]), &   k=0,...,N-1,\\
+\theta[k+1] = \text{wrap}(\theta[k] + \mathrm{dt} v[k] + w[k]), &   k=0,...,N-1,\\
 y[k]       = \text{wrap}(\theta[k] + e[k]), & k=0,...,N.
 \end{cases}
 $$
 
 $\theta[0]$ is prescribed. $v$ has units rad/s, $w$ and $e$ are angular increments in rad. Noise parameters describe per-tick distributions. They are not continuous diffusion intensities. Changing $\mathrm{dt}$ while holding these laws fixed changes the stochastic experiment; no continuous-time limit is asserted.
 
-Assume the pairs w[k] are iid over k, the pairs e[k] are iid over k, and the process and observation sequences are independent. Dependence between coordinates within a pair is specified separately. Pseudorandom streams approximate those assumptions; they are not mathematical proofs of independence. See noise_models.md for the distributions and sampling errors.
+Assume the pairs $w[k]$ are iid over $k$, the pairs $e[k]$ are iid over $k$, and the process and observation sequences are independent. Dependence between coordinates within a pair is specified separately. Pseudorandom streams approximate those assumptions; they are not mathematical proofs of independence. See noise_models.md for the distributions and sampling errors.
 
 **Exact-arithmetic replay identity.** Put z[k]=exp(i theta[k]) coordinatewise. By the wrapping identity,
 
-    z[k] = exp(i theta[0]) product_{j=0}^{k-1} exp(i(dt v[j]+w[j])).
+$$
+z[k] = \exp(i \theta[0]) \product_{j=0}^{k-1} \exp(i(\mathrm{dt} v[j]+w[j])).
+$$
 
 This follows by induction on k and supplies an independent complex-product check. With constant v and w=0 it reduces to exp(i(theta[0]+k dt v)). Similarly exp(iy[k])=z[k] exp(ie[k]); consequently wrap(y[k]-theta[k])=wrap(e[k]). These identities justify the deterministic tests and noise-recovery diagnostic. The simulator is an explicit discrete model, so numerical integration step-refinement is not an acceptance gate here; it is required for the later continuous-time rigid body.
 
