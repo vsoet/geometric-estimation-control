@@ -31,11 +31,11 @@ Since $\cos(\varepsilon)>0$, this is a nonzero negative real number, with direct
 **Model assumptions.** Start with n=2, known rate input v[k], and
 
 $$
-\theta[k+1] = \text{wrap}(\theta[k] + dt v[k] + w[k]),   k=0,...,N-1,
+\theta[k+1] = \text{wrap}(\theta[k] + dt v[k] + w[k]), &   k=0,...,N-1,
 $$
 
 $$
-y[k]       = \text{wrap}(\theta[k] + e[k]),           k=0,...,N.
+y[k]       = \text{wrap}(\theta[k] + e[k]), & k=0,...,N.
 $$
 
 theta[0] is prescribed. v has units rad/s, w and e are angular increments in rad. Noise parameters describe per-tick distributions. They are not continuous diffusion intensities. Changing dt while holding these laws fixed changes the stochastic experiment; no continuous-time limit is asserted.
