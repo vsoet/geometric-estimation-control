@@ -32,7 +32,7 @@ Since $\cos(\varepsilon)>0$, this is a nonzero negative real number, with direct
 
 $$
 \begin{cases}
-\theta[k+1] = \text{wrap}(\theta[k] + \mathrm{d}t v[k] + w[k]), &   k=0,...,N-1,\\
+\theta[k+1] = \text{wrap}(\theta[k] + \dd t v[k] + w[k]), &   k=0,...,N-1,\\
 y[k]       = \text{wrap}(\theta[k] + e[k]), & k=0,...,N.
 \end{cases}
 $$
