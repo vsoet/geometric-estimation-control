@@ -6,11 +6,11 @@ Status: torus model and paired local-filter benchmark, 2 December 2026. The pare
 
 **Definition.** T = R/(2 pi Z); T^n is the Cartesian product. For $a \in \mathbb R$, define
 
-    wrap(a) = a - 2 pi floor((a + pi)/(2 pi)),
+    wrap(a) = $a - 2 \pi \lfloor (a + \pi)/(2 \pi)\rfloor$,
 
 coordinatewise. Its codomain is $[-\pi, \pi)$. The implementation uses an equivalent remainder construction in exact arithmetic and preserves already canonical float64 inputs. It rejects nonfinite inputs. Floating point pi is the implementation's boundary; mathematical pi is the definition's boundary. No phase-accuracy guarantee is made for arbitrarily large float64 angles.
 
-**Derivation.** Writing q = floor((a+pi)/(2pi)) gives q <= (a+pi)/(2pi) < q+1, hence -pi <= a-2pi q < pi. Two representatives in this interval differing by 2pi times an integer must coincide, since their difference has magnitude less than 2pi. Therefore wrap(a+2pi m)=wrap(a), wrap(wrap(a))=wrap(a), and exp(i wrap(a))=exp(ia). The tie at pi selects -pi. These are real-arithmetic identities; tests use stated numerical tolerances.
+**Derivation.** Writing $q = \lfloor(a+\pi)/(2\pi)\rfloor$ gives $q \leq (a+\pi)/(2\pi) < q+1$, hence $-\pi \leq a-2\pi q < \pi$. Two representatives in this interval differing by 2pi times an integer must coincide, since their difference has magnitude less than 2pi. Therefore wrap(a+2pi m)=wrap(a), wrap(wrap(a))=wrap(a), and exp(i wrap(a))=exp(ia). The tie at pi selects -pi. These are real-arithmetic identities; tests use stated numerical tolerances.
 
 **Definition and derivation.** The signed local residual is r=wrap(y-theta). Its magnitude is a shortest circle distance: every other lift is r+2pi m, whose absolute value is at least |r| for r in [-pi,pi). At distance pi the sign is a convention; both lifts have the same length. A torus residual is a vector of these coordinate residuals. The reported coordinate RMS is sqrt(sum over ticks and coordinates of r^2 / ((N+1)n)); it is not the RMS of the vector norm (which would differ by sqrt(n)). The paired filter experiment instead uses r=wrap(truth-estimate), with the same squared-distance convention; its covariances and updates are derived in filtering_derivations.md.
 
