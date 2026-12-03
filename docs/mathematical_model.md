@@ -21,7 +21,7 @@ coordinatewise. Its codomain is $[-\pi, \pi)$. The implementation uses an equiva
 **Project derivation.** For $0<\varepsilon<\pi/2$ let $a=\pi-\varepsilon$ and $b=-\pi+\varepsilon$. Their arithmetic mean is zero. Their unit-vector sum is
 
 $$
-\exp{ia}+\exp{ib} = -\exp{-i \varepsilon}-\exp{i \varepsilon} = -2 \cos(\varepsilon).
+\exp(ia)+\exp(ib) = -\exp\left(-i \varepsilon\right)-\exp\left(i \varepsilon\right) = -2 \cos(\varepsilon).
 $$
 
 Since $\cos(\varepsilon)>0$, this is a nonzero negative real number, with direction $\pi \mod 2\pi$ and canonical representative $-\pi$. The normalized resultant length is $\cos(\varepsilon)$. Thus these two averaging rules disagree by $\pi$. At $\varepsilon=\pi/2$ the vector sum is zero and its direction undefined; the example rejects that endpoint. This proves a representation-dependent failure of arithmetic averaging, not failure of local-error EKFs.
