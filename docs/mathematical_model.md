@@ -49,7 +49,7 @@ $$
 
 This follows by induction on $k$ and supplies an independent complex-product check. With constant $v$ and $w=0$ it reduces to $\exp(i(\theta[0]+k \mathrm{dt} v))$. Similarly $\exp(iy[k])=z[k] exp(ie[k])$; consequently $\text{wrap}(y[k]-\theta[k])=\text{wrap}(e[k])$. These identities justify the deterministic tests and noise-recovery diagnostic. The simulator is an explicit discrete model, so numerical integration step-refinement is not an acceptance gate here; it is required for the later continuous-time rigid body.
 
-**Representation changes.** Adding coordinatewise integer multiples of $2\pi^$ to the initial lift leaves the physical trajectory unchanged by the induction above. Tests preserve the same noise arrays. Moving the cut/origin of the statistical construction is a different operation: the same probability measure must be pushed forward under the coordinate change. Reapplying the cut-relative noise recipe at a new origin is not an invariance test.
+**Representation changes.** Adding coordinatewise integer multiples of $2\pi$ to the initial lift leaves the physical trajectory unchanged by the induction above. Tests preserve the same noise arrays. Moving the cut/origin of the statistical construction is a different operation: the same probability measure must be pushed forward under the coordinate change. Reapplying the cut-relative noise recipe at a new origin is not an invariance test.
 
 ## Pilot configuration, not a physical calibration
 
