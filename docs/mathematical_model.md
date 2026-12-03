@@ -44,10 +44,10 @@ Assume the pairs $w[k]$ are iid over $k$, the pairs $e[k]$ are iid over $k$, and
 **Exact-arithmetic replay identity.** Put z[k]=exp(i theta[k]) coordinatewise. By the wrapping identity,
 
 $$
-z[k] = \exp(i \theta[0]) \product_{j=0}^{k-1} \exp(i(\mathrm{dt} v[j]+w[j])).
+z[k] = \exp(i \theta[0]) \prod_{j=0}^{k-1} \exp(i(\mathrm{dt} v[j]+w[j])).
 $$
 
-This follows by induction on k and supplies an independent complex-product check. With constant v and w=0 it reduces to exp(i(theta[0]+k dt v)). Similarly exp(iy[k])=z[k] exp(ie[k]); consequently wrap(y[k]-theta[k])=wrap(e[k]). These identities justify the deterministic tests and noise-recovery diagnostic. The simulator is an explicit discrete model, so numerical integration step-refinement is not an acceptance gate here; it is required for the later continuous-time rigid body.
+This follows by induction on $k$ and supplies an independent complex-product check. With constant $v$ and $w=0$ it reduces to $\exp(i(\theta[0]+k \mathrm{dt} v))$. Similarly $\exp(iy[k])=z[k] exp(ie[k])$; consequently $\text{wrap}(y[k]-\theta[k])=\text{wrap}(e[k])$. These identities justify the deterministic tests and noise-recovery diagnostic. The simulator is an explicit discrete model, so numerical integration step-refinement is not an acceptance gate here; it is required for the later continuous-time rigid body.
 
 **Representation changes.** Adding coordinatewise integer multiples of 2pi to the initial lift leaves the physical trajectory unchanged by the induction above. Tests preserve the same noise arrays. Moving the cut/origin of the statistical construction is a different operation: the same probability measure must be pushed forward under the coordinate change. Reapplying the cut-relative noise recipe at a new origin is not an invariance test.
 
