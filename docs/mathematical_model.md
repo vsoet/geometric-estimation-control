@@ -6,23 +6,25 @@ Status: torus model and paired local-filter benchmark, 2 December 2026. The pare
 
 **Definition.** $\mathbb T = \mathbb R/(2 \pi \mathbb Z)$; $\mathbb T^n$ is the Cartesian product. For $a \in \mathbb R$, define
 
-$$ \
-text{wrap}(a) = a - 2 \pi \lfloor (a + \pi)/(2 \pi)\rfloor,
+$$ 
+\text{wrap}(a) = a - 2 \pi \lfloor (a + \pi)/(2 \pi)\rfloor,
 $$
 
 coordinatewise. Its codomain is $[-\pi, \pi)$. The implementation uses an equivalent remainder construction in exact arithmetic and preserves already canonical float64 inputs. It rejects nonfinite inputs. Floating point pi is the implementation's boundary; mathematical pi is the definition's boundary. No phase-accuracy guarantee is made for arbitrarily large float64 angles.
 
-**Derivation.** Writing $q = \lfloor(a+\pi)/(2\pi)\rfloor$ gives $q \leq (a+\pi)/(2\pi) < q+1$, hence $-\pi \leq a-2\pi q < \pi$. Two representatives in this interval differing by 2pi times an integer must coincide, since their difference has magnitude less than 2pi. Therefore wrap(a+2pi m)=wrap(a), wrap(wrap(a))=wrap(a), and exp(i wrap(a))=exp(ia). The tie at pi selects -pi. These are real-arithmetic identities; tests use stated numerical tolerances.
+**Derivation.** Writing $q = \lfloor(a+\pi)/(2\pi)\rfloor$ gives $q \leq (a+\pi)/(2\pi) < q+1$, hence $-\pi \leq a-2\pi q < \pi$. Two representatives in this interval differing by $2\pi$ times an integer must coincide, since their difference has magnitude less than $2\pi$. Therefore $\text{wrap}(a+2\pi m)=\text{wrap}(a)$, $\text{wrap}(\text{wrap}(a))=\text{wrap}(a)$, and $exp(i \text{wrap}(a))=exp(ia)$. The tie at $\pi$ selects $-\pi$. These are real-arithmetic identities; tests use stated numerical tolerances.
 
-**Definition and derivation.** The signed local residual is r=wrap(y-theta). Its magnitude is a shortest circle distance: every other lift is r+2pi m, whose absolute value is at least |r| for r in [-pi,pi). At distance pi the sign is a convention; both lifts have the same length. A torus residual is a vector of these coordinate residuals. The reported coordinate RMS is sqrt(sum over ticks and coordinates of r^2 / ((N+1)n)); it is not the RMS of the vector norm (which would differ by sqrt(n)). The paired filter experiment instead uses r=wrap(truth-estimate), with the same squared-distance convention; its covariances and updates are derived in filtering_derivations.md.
+**Definition and derivation.** The signed local residual is $r=\text{wrap}(y-\theta)$. Its magnitude is a shortest circle distance: every other lift is $r+2\pi m$, whose absolute value is at least $\|r\|$ for $r \in [-\pi,\pi)$. At distance $\pi$ the sign is a convention; both lifts have the same length. A torus residual is a vector of these coordinate residuals. The reported coordinate RMS is sqrt(sum over ticks and coordinates of $r^2 / ((N+1)n)$); it is not the RMS of the vector norm (which would differ by $\sqrt(n)$). The paired filter experiment instead uses $r=\text{wrap(truth-estimate)}$, with the same squared-distance convention; its covariances and updates are derived in filtering_derivations.md.
 
 ## Two-angle counterexample
 
-**Project derivation.** For 0<epsilon<pi/2 let a=pi-epsilon and b=-pi+epsilon. Their arithmetic mean is zero. Their unit-vector sum is
+**Project derivation.** For $0<\varepsilon<\pi/2$ let $a=\pi-\varepsilon$ and $b=-\pi+\varepsilon$. Their arithmetic mean is zero. Their unit-vector sum is
 
-    exp(ia)+exp(ib) = -exp(-i epsilon)-exp(i epsilon) = -2 cos(epsilon).
+$$
+exp(ia)+exp(ib) = -\exp{-i \varepsilon}-\exp{i \varepsilon} = -2 \cos(\epsilon).
+$$
 
-Since cos(epsilon)>0, this is a nonzero negative real number, with direction pi modulo 2pi and canonical representative -pi. The normalized resultant length is cos(epsilon). Thus these two averaging rules disagree by pi. At epsilon=pi/2 the vector sum is zero and its direction undefined; the example rejects that endpoint. This proves a representation-dependent failure of arithmetic averaging, not failure of local-error EKFs.
+Since $\cos(\varepsilon)>0$, this is a nonzero negative real number, with direction $\pi \mod 2\pi$ and canonical representative $-\pi$. The normalized resultant length is $\cos(\varepsilon)$. Thus these two averaging rules disagree by $\pi$. At $\varepsilon=\pi/2$ the vector sum is zero and its direction undefined; the example rejects that endpoint. This proves a representation-dependent failure of arithmetic averaging, not failure of local-error EKFs.
 
 ## Discrete torus dynamics
 
