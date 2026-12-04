@@ -1,0 +1,5402 @@
+[
+  {
+    "tick": 0,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 31.764899998961482,
+    "decision_ms": 31.799900003534276
+  },
+  {
+    "tick": 1,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 13.404700002865866,
+    "decision_ms": 13.439299997116905
+  },
+  {
+    "tick": 2,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 11.48980000289157,
+    "decision_ms": 11.536000005435199
+  },
+  {
+    "tick": 3,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 11.252100004639942,
+    "decision_ms": 11.288300003798213
+  },
+  {
+    "tick": 4,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 13.196500003687106,
+    "decision_ms": 13.230899996415246
+  },
+  {
+    "tick": 5,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 12.669300005654804,
+    "decision_ms": 12.722500003292225
+  },
+  {
+    "tick": 6,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 11.689899998600595,
+    "decision_ms": 11.723300005542114
+  },
+  {
+    "tick": 7,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 12.24950000323588,
+    "decision_ms": 12.28619999892544
+  },
+  {
+    "tick": 8,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 23.31380000396166,
+    "decision_ms": 23.3481999966898
+  },
+  {
+    "tick": 9,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 11.777599997003563,
+    "decision_ms": 11.810299998614937
+  },
+  {
+    "tick": 10,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 12.707800000498537,
+    "decision_ms": 12.74060000287136
+  },
+  {
+    "tick": 11,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 11.374400004569907,
+    "decision_ms": 11.41030000144383
+  },
+  {
+    "tick": 12,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 14.279000002716202,
+    "decision_ms": 14.311799997813068
+  },
+  {
+    "tick": 13,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 9,
+    "fallback": null,
+    "solve_ms": 10.203700003330596,
+    "decision_ms": 10.240600000543054
+  },
+  {
+    "tick": 14,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 10.620600005495362,
+    "decision_ms": 10.652699995262083
+  },
+  {
+    "tick": 15,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 10.342900000978261,
+    "decision_ms": 10.383499997260515
+  },
+  {
+    "tick": 16,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 13.622200000099838,
+    "decision_ms": 13.656100003572647
+  },
+  {
+    "tick": 17,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 10.20490000519203,
+    "decision_ms": 10.247599995636847
+  },
+  {
+    "tick": 18,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 9.11449999694014,
+    "decision_ms": 9.15960000565974
+  },
+  {
+    "tick": 19,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 9.845500004303176,
+    "decision_ms": 9.891400004562456
+  },
+  {
+    "tick": 20,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 11.33230000414187,
+    "decision_ms": 11.370399995939806
+  },
+  {
+    "tick": 21,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 10.993199997756165,
+    "decision_ms": 11.023999999451917
+  },
+  {
+    "tick": 22,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 10.308999997505452,
+    "decision_ms": 10.346399998525158
+  },
+  {
+    "tick": 23,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 13.166299999284092,
+    "decision_ms": 13.20099999429658
+  },
+  {
+    "tick": 24,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 26.871399997617118,
+    "decision_ms": 26.922700002614874
+  },
+  {
+    "tick": 25,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 10.782899997138884,
+    "decision_ms": 10.820900002727285
+  },
+  {
+    "tick": 26,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 8.629700001620222,
+    "decision_ms": 8.68070000433363
+  },
+  {
+    "tick": 27,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 9.196899998642039,
+    "decision_ms": 9.247500005585607
+  },
+  {
+    "tick": 28,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 16.723900000215508,
+    "decision_ms": 16.76430000225082
+  },
+  {
+    "tick": 29,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 15.418899994983803,
+    "decision_ms": 15.459099995496217
+  },
+  {
+    "tick": 30,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 14.378200001374353,
+    "decision_ms": 14.412500000617001
+  },
+  {
+    "tick": 31,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 14.707099995575845,
+    "decision_ms": 14.742200000910088
+  },
+  {
+    "tick": 32,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 22.226600005524233,
+    "decision_ms": 22.258500001044013
+  },
+  {
+    "tick": 33,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 10.51010000082897,
+    "decision_ms": 10.554699998465367
+  },
+  {
+    "tick": 34,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 8.698699995875359,
+    "decision_ms": 8.732399997825269
+  },
+  {
+    "tick": 35,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 9.076399997866247,
+    "decision_ms": 9.106899997277651
+  },
+  {
+    "tick": 36,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 17.22909999807598,
+    "decision_ms": 17.26970000163419
+  },
+  {
+    "tick": 37,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 14.56010000401875,
+    "decision_ms": 14.596600005461369
+  },
+  {
+    "tick": 38,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 11.224300003959797,
+    "decision_ms": 11.265300003287848
+  },
+  {
+    "tick": 39,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 15.635399999155197,
+    "decision_ms": 15.672000001359265
+  },
+  {
+    "tick": 40,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 15.381999997771345,
+    "decision_ms": 15.415200003189966
+  },
+  {
+    "tick": 41,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 10.054599995783065,
+    "decision_ms": 10.09370000247145
+  },
+  {
+    "tick": 42,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 10.458899996592663,
+    "decision_ms": 10.494400004972704
+  },
+  {
+    "tick": 43,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 9.317800002463628,
+    "decision_ms": 9.348800005682278
+  },
+  {
+    "tick": 44,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 11.325899999064859,
+    "decision_ms": 11.36459999543149
+  },
+  {
+    "tick": 45,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 11.266699999396224,
+    "decision_ms": 11.30140000168467
+  },
+  {
+    "tick": 46,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 10.67009999678703,
+    "decision_ms": 10.702599996875506
+  },
+  {
+    "tick": 47,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 9.853099996689707,
+    "decision_ms": 9.906999999657273
+  },
+  {
+    "tick": 48,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 12.568400001327973,
+    "decision_ms": 12.613499995495658
+  },
+  {
+    "tick": 49,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 11.294600000837818,
+    "decision_ms": 11.327200001687743
+  },
+  {
+    "tick": 50,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 9.489099997153971,
+    "decision_ms": 9.52089999918826
+  },
+  {
+    "tick": 51,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 10.921399996732362,
+    "decision_ms": 10.950700001558289
+  },
+  {
+    "tick": 52,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 15.31789999717148,
+    "decision_ms": 15.3541999970912
+  },
+  {
+    "tick": 53,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 10.477499999979045,
+    "decision_ms": 10.511100001167506
+  },
+  {
+    "tick": 54,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 10.550999999395572,
+    "decision_ms": 10.583900002529845
+  },
+  {
+    "tick": 55,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 10.880299996642862,
+    "decision_ms": 10.911199999100063
+  },
+  {
+    "tick": 56,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 13.41619999584509,
+    "decision_ms": 13.467600001604296
+  },
+  {
+    "tick": 57,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 11.210500000743195,
+    "decision_ms": 11.242699998547323
+  },
+  {
+    "tick": 58,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 6.951499999559019,
+    "decision_ms": 7.000400000833906
+  },
+  {
+    "tick": 59,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 9.667099999205675,
+    "decision_ms": 9.703899995656684
+  },
+  {
+    "tick": 60,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 15.813400001206901,
+    "decision_ms": 15.84799999545794
+  },
+  {
+    "tick": 61,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 8.900299995730165,
+    "decision_ms": 8.94440000411123
+  },
+  {
+    "tick": 62,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 9.186499999486841,
+    "decision_ms": 9.216400001605507
+  },
+  {
+    "tick": 63,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.034199996269308,
+    "decision_ms": 7.067899998219218
+  },
+  {
+    "tick": 64,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 11.251199997786898,
+    "decision_ms": 11.281399994913954
+  },
+  {
+    "tick": 65,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 10.738500001025386,
+    "decision_ms": 10.770599998068064
+  },
+  {
+    "tick": 66,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 8.452999994915444,
+    "decision_ms": 8.490899999742396
+  },
+  {
+    "tick": 67,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 7.818100006261375,
+    "decision_ms": 7.855000003473833
+  },
+  {
+    "tick": 68,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 10.663000000931788,
+    "decision_ms": 10.697300000174437
+  },
+  {
+    "tick": 69,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 11.297799996100366,
+    "decision_ms": 11.33290000143461
+  },
+  {
+    "tick": 70,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 12.216600000101607,
+    "decision_ms": 12.267799997061957
+  },
+  {
+    "tick": 71,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 9.28369999746792,
+    "decision_ms": 9.335199996712618
+  },
+  {
+    "tick": 72,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 15.297499994630925,
+    "decision_ms": 15.330000001995359
+  },
+  {
+    "tick": 73,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 10.18589999875985,
+    "decision_ms": 10.216800001217052
+  },
+  {
+    "tick": 74,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 10.213100002147257,
+    "decision_ms": 10.267199999361765
+  },
+  {
+    "tick": 75,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 9.568300003593322,
+    "decision_ms": 9.599300006811973
+  },
+  {
+    "tick": 76,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 13.371599998208694,
+    "decision_ms": 13.40110000455752
+  },
+  {
+    "tick": 77,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 10.36799999565119,
+    "decision_ms": 10.401899999123998
+  },
+  {
+    "tick": 78,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 9,
+    "fallback": null,
+    "solve_ms": 7.614400004968047,
+    "decision_ms": 7.649899998796172
+  },
+  {
+    "tick": 79,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.335999995120801,
+    "decision_ms": 7.369099999777973
+  },
+  {
+    "tick": 80,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.729199998721015,
+    "decision_ms": 7.773800003633369
+  },
+  {
+    "tick": 81,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.521100000303704,
+    "decision_ms": 7.55399999616202
+  },
+  {
+    "tick": 82,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.33580000087386,
+    "decision_ms": 7.3673000006238
+  },
+  {
+    "tick": 83,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.258199999341741,
+    "decision_ms": 7.286500003829133
+  },
+  {
+    "tick": 84,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 8.126200002152473,
+    "decision_ms": 8.157900003425311
+  },
+  {
+    "tick": 85,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.346299993514549,
+    "decision_ms": 7.384199998341501
+  },
+  {
+    "tick": 86,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.310699998924974,
+    "decision_ms": 7.3408999960520305
+  },
+  {
+    "tick": 87,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 9,
+    "fallback": null,
+    "solve_ms": 6.802199997764546,
+    "decision_ms": 6.838300003437325
+  },
+  {
+    "tick": 88,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 7.648099999642,
+    "decision_ms": 7.6820999966003
+  },
+  {
+    "tick": 89,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.290399997145869,
+    "decision_ms": 7.322600002225954
+  },
+  {
+    "tick": 90,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.440099994710181,
+    "decision_ms": 7.472199999028817
+  },
+  {
+    "tick": 91,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.115800006431527,
+    "decision_ms": 7.148800003051292
+  },
+  {
+    "tick": 92,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.339100004173815,
+    "decision_ms": 7.375199995294679
+  },
+  {
+    "tick": 93,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.214099998236634,
+    "decision_ms": 7.255000004079193
+  },
+  {
+    "tick": 94,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.255399999849033,
+    "decision_ms": 7.295000003068708
+  },
+  {
+    "tick": 95,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.380700000794604,
+    "decision_ms": 7.4131999936071225
+  },
+  {
+    "tick": 96,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 9.09220000175992,
+    "decision_ms": 9.12889999744948
+  },
+  {
+    "tick": 97,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.523700005549472,
+    "decision_ms": 7.57319999684114
+  },
+  {
+    "tick": 98,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 8.590899997216184,
+    "decision_ms": 8.623499998066109
+  },
+  {
+    "tick": 99,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 7.97949999832781,
+    "decision_ms": 8.046099996136036
+  },
+  {
+    "tick": 100,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 8.300199995574076,
+    "decision_ms": 8.342000000993721
+  },
+  {
+    "tick": 101,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 7.915200003481004,
+    "decision_ms": 7.946800003992394
+  },
+  {
+    "tick": 102,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.695100001001265,
+    "decision_ms": 7.729600001766812
+  },
+  {
+    "tick": 103,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 8.382300002267584,
+    "decision_ms": 8.438299999397714
+  },
+  {
+    "tick": 104,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.551700000476558,
+    "decision_ms": 7.587799998873379
+  },
+  {
+    "tick": 105,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.314400005270727,
+    "decision_ms": 7.346999998844694
+  },
+  {
+    "tick": 106,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.552100003522355,
+    "decision_ms": 7.584599996334873
+  },
+  {
+    "tick": 107,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.7852999966125935,
+    "decision_ms": 7.818899997801054
+  },
+  {
+    "tick": 108,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 10.076200000185054,
+    "decision_ms": 10.107900001457892
+  },
+  {
+    "tick": 109,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.279299999936484,
+    "decision_ms": 7.310300003155135
+  },
+  {
+    "tick": 110,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 8.006500000192318,
+    "decision_ms": 8.041199995204806
+  },
+  {
+    "tick": 111,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 9.05629999761004,
+    "decision_ms": 9.09710000269115
+  },
+  {
+    "tick": 112,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 7.419599998684134,
+    "decision_ms": 7.450600001902785
+  },
+  {
+    "tick": 113,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.228800001030322,
+    "decision_ms": 7.259899997734465
+  },
+  {
+    "tick": 114,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.21730000077514,
+    "decision_ms": 7.259599995450117
+  },
+  {
+    "tick": 115,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 10.074699996039271,
+    "decision_ms": 10.131700000783894
+  },
+  {
+    "tick": 116,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 16.59230000223033,
+    "decision_ms": 16.645099996821955
+  },
+  {
+    "tick": 117,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 9.025999999721535,
+    "decision_ms": 9.079700001166202
+  },
+  {
+    "tick": 118,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 8.570899997721426,
+    "decision_ms": 8.604800001194235
+  },
+  {
+    "tick": 119,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 8.938599996326957,
+    "decision_ms": 8.96880000072997
+  },
+  {
+    "tick": 120,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.425999996485189,
+    "decision_ms": 7.47879999835277
+  },
+  {
+    "tick": 121,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 7.187499999417923,
+    "decision_ms": 7.219600003736559
+  },
+  {
+    "tick": 122,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 8.830899998429231,
+    "decision_ms": 8.861600006639492
+  },
+  {
+    "tick": 123,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 8.133099996484816,
+    "decision_ms": 8.16330000088783
+  },
+  {
+    "tick": 124,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 11.818499995570164,
+    "decision_ms": 11.866799999552313
+  },
+  {
+    "tick": 125,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 9.123099996941164,
+    "decision_ms": 9.16710000456078
+  },
+  {
+    "tick": 126,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 8.663699998578522,
+    "decision_ms": 8.695399999851361
+  },
+  {
+    "tick": 127,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.00729999516625,
+    "decision_ms": 7.043600002361927
+  },
+  {
+    "tick": 128,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 6.82579999556765,
+    "decision_ms": 6.860900000901893
+  },
+  {
+    "tick": 129,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 9,
+    "fallback": null,
+    "solve_ms": 6.818599998950958,
+    "decision_ms": 6.8498999971779995
+  },
+  {
+    "tick": 130,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 8.356499994988553,
+    "decision_ms": 8.392899995669723
+  },
+  {
+    "tick": 131,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 7.7851000023656525,
+    "decision_ms": 7.8255999978864565
+  },
+  {
+    "tick": 132,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 10.134700001799501,
+    "decision_ms": 10.172199996304698
+  },
+  {
+    "tick": 133,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 8.696199998666998,
+    "decision_ms": 8.727200001885649
+  },
+  {
+    "tick": 134,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 8.008600001630839,
+    "decision_ms": 8.041499997489154
+  },
+  {
+    "tick": 135,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.028500003798399,
+    "decision_ms": 7.064899997203611
+  },
+  {
+    "tick": 136,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 8.282399998279288,
+    "decision_ms": 8.320100001583342
+  },
+  {
+    "tick": 137,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 7.97440000314964,
+    "decision_ms": 8.005200004845392
+  },
+  {
+    "tick": 138,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 6.820300004619639,
+    "decision_ms": 6.852200000139419
+  },
+  {
+    "tick": 139,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 8.570899997721426,
+    "decision_ms": 8.685700006026309
+  },
+  {
+    "tick": 140,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 8.607399999164045,
+    "decision_ms": 8.638400002382696
+  },
+  {
+    "tick": 141,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 9.662399999797344,
+    "decision_ms": 9.695699998701457
+  },
+  {
+    "tick": 142,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 9.296000003814697,
+    "decision_ms": 9.332099994935561
+  },
+  {
+    "tick": 143,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 9.277299999666866,
+    "decision_ms": 9.317900003225077
+  },
+  {
+    "tick": 144,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 9.626500002923422,
+    "decision_ms": 9.656300004280638
+  },
+  {
+    "tick": 145,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 8.380500003113411,
+    "decision_ms": 8.41740000032587
+  },
+  {
+    "tick": 146,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 8.87009999860311,
+    "decision_ms": 8.911899996746797
+  },
+  {
+    "tick": 147,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 10.388999995484482,
+    "decision_ms": 10.441999998874962
+  },
+  {
+    "tick": 148,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 9.417699999175966,
+    "decision_ms": 9.448999997403007
+  },
+  {
+    "tick": 149,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 10.799200004839804,
+    "decision_ms": 10.832200001459569
+  },
+  {
+    "tick": 150,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 11.232199998630676,
+    "decision_ms": 11.274800002865959
+  },
+  {
+    "tick": 151,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 10.218700001132675,
+    "decision_ms": 10.256800000206567
+  },
+  {
+    "tick": 152,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 8.55779999983497,
+    "decision_ms": 8.612600002379622
+  },
+  {
+    "tick": 153,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 9.231600000930484,
+    "decision_ms": 9.26669999898877
+  },
+  {
+    "tick": 154,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 7.957100002386142,
+    "decision_ms": 7.996799999091309
+  },
+  {
+    "tick": 155,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 8.491500004311092,
+    "decision_ms": 8.522999996785074
+  },
+  {
+    "tick": 156,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 32.523599998967256,
+    "decision_ms": 32.55499999795575
+  },
+  {
+    "tick": 157,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 47.28169999725651,
+    "decision_ms": 47.31879999599187
+  },
+  {
+    "tick": 158,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 45.23269999481272,
+    "decision_ms": 45.26640000403859
+  },
+  {
+    "tick": 159,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 46.27740000432823,
+    "decision_ms": 46.312300000863615
+  },
+  {
+    "tick": 160,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 34.91309999662917,
+    "decision_ms": 34.94850000424776
+  },
+  {
+    "tick": 161,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 33.898299996508285,
+    "decision_ms": 33.93200000573415
+  },
+  {
+    "tick": 162,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 34.14240000711288,
+    "decision_ms": 34.176599998318125
+  },
+  {
+    "tick": 163,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 34.527299998444505,
+    "decision_ms": 34.558300001663156
+  },
+  {
+    "tick": 164,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 29.724699998041615,
+    "decision_ms": 29.757600001175888
+  },
+  {
+    "tick": 165,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 21,
+    "fallback": null,
+    "solve_ms": 28.99739999702433,
+    "decision_ms": 29.029400000581518
+  },
+  {
+    "tick": 166,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 8.015200000954792,
+    "decision_ms": 8.050799995544367
+  },
+  {
+    "tick": 167,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.042000000888947,
+    "decision_ms": 6.074700002500322
+  },
+  {
+    "tick": 168,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 23,
+    "fallback": null,
+    "solve_ms": 13.10860000376124,
+    "decision_ms": 13.14299999648938
+  },
+  {
+    "tick": 169,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.009699995047413,
+    "decision_ms": 6.0394000029191375
+  },
+  {
+    "tick": 170,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.73129999631783,
+    "decision_ms": 6.76979999843752
+  },
+  {
+    "tick": 171,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.446799998229835,
+    "decision_ms": 6.480800002464093
+  },
+  {
+    "tick": 172,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 11.174200000823475,
+    "decision_ms": 11.20910000463482
+  },
+  {
+    "tick": 173,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.631200001516845,
+    "decision_ms": 5.660900002112612
+  },
+  {
+    "tick": 174,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 7.177400002547074,
+    "decision_ms": 7.208799994259607
+  },
+  {
+    "tick": 175,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.830299996887334,
+    "decision_ms": 5.867599997145589
+  },
+  {
+    "tick": 176,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 14.940699998987839,
+    "decision_ms": 14.971399999922141
+  },
+  {
+    "tick": 177,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.185900001379196,
+    "decision_ms": 5.2460000006249174
+  },
+  {
+    "tick": 178,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.5888999995659105,
+    "decision_ms": 5.69299999915529
+  },
+  {
+    "tick": 179,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.1736999996355735,
+    "decision_ms": 6.20830000116257
+  },
+  {
+    "tick": 180,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 11.399499999242835,
+    "decision_ms": 11.42950000212295
+  },
+  {
+    "tick": 181,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.105799999204464,
+    "decision_ms": 6.136800002423115
+  },
+  {
+    "tick": 182,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.510299997695256,
+    "decision_ms": 5.544100000406615
+  },
+  {
+    "tick": 183,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.217899994226173,
+    "decision_ms": 6.248999998206273
+  },
+  {
+    "tick": 184,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 15.721899995696731,
+    "decision_ms": 15.752200000861194
+  },
+  {
+    "tick": 185,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 25.25910000258591,
+    "decision_ms": 25.291799996921327
+  },
+  {
+    "tick": 186,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.676199998764787,
+    "decision_ms": 6.734499998856336
+  },
+  {
+    "tick": 187,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.364399996527936,
+    "decision_ms": 6.408799999917392
+  },
+  {
+    "tick": 188,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 10.962599997583311,
+    "decision_ms": 10.995200005709194
+  },
+  {
+    "tick": 189,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 5.111099999339785,
+    "decision_ms": 5.142100002558436
+  },
+  {
+    "tick": 190,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.5628999980399385,
+    "decision_ms": 5.6001000048127025
+  },
+  {
+    "tick": 191,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 5.1409999941824935,
+    "decision_ms": 5.171500000869855
+  },
+  {
+    "tick": 192,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 15.854100005526561,
+    "decision_ms": 15.886299996054731
+  },
+  {
+    "tick": 193,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 14.445399996475317,
+    "decision_ms": 14.479199999186676
+  },
+  {
+    "tick": 194,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.821800001082011,
+    "decision_ms": 4.853999998886138
+  },
+  {
+    "tick": 195,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.053699998825323,
+    "decision_ms": 5.105399999592919
+  },
+  {
+    "tick": 196,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 12.626499999896623,
+    "decision_ms": 12.658700004976708
+  },
+  {
+    "tick": 197,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.285199997364543,
+    "decision_ms": 6.318100000498816
+  },
+  {
+    "tick": 198,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.194000001414679,
+    "decision_ms": 6.22529999964172
+  },
+  {
+    "tick": 199,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.172500001208391,
+    "decision_ms": 5.209400005696807
+  },
+  {
+    "tick": 200,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 24,
+    "fallback": null,
+    "solve_ms": 15.384300000732765,
+    "decision_ms": 15.420399999129586
+  },
+  {
+    "tick": 201,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 7.407499993860256,
+    "decision_ms": 7.449700002325699
+  },
+  {
+    "tick": 202,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.020099997636862,
+    "decision_ms": 5.054000001109671
+  },
+  {
+    "tick": 203,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 5.047699996794108,
+    "decision_ms": 5.085500000859611
+  },
+  {
+    "tick": 204,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 9.301300000515766,
+    "decision_ms": 9.343500001705252
+  },
+  {
+    "tick": 205,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.35119999788003,
+    "decision_ms": 6.382600004144479
+  },
+  {
+    "tick": 206,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.504000000655651,
+    "decision_ms": 5.539800004044082
+  },
+  {
+    "tick": 207,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.196800000907388,
+    "decision_ms": 6.228199999895878
+  },
+  {
+    "tick": 208,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 10.869999998249114,
+    "decision_ms": 10.90709999698447
+  },
+  {
+    "tick": 209,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.259499998122919,
+    "decision_ms": 6.289099997957237
+  },
+  {
+    "tick": 210,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.533700001251418,
+    "decision_ms": 5.563600003370084
+  },
+  {
+    "tick": 211,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.581400000664871,
+    "decision_ms": 5.61310000193771
+  },
+  {
+    "tick": 212,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 12.469699999201111,
+    "decision_ms": 12.501999997766688
+  },
+  {
+    "tick": 213,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.66860000253655,
+    "decision_ms": 5.6976000050781295
+  },
+  {
+    "tick": 214,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.292400004691444,
+    "decision_ms": 5.326099999365397
+  },
+  {
+    "tick": 215,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.209200000739656,
+    "decision_ms": 6.2427999946521595
+  },
+  {
+    "tick": 216,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 7.790399999066722,
+    "decision_ms": 7.828100002370775
+  },
+  {
+    "tick": 217,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.1807999989250675,
+    "decision_ms": 5.208499998843763
+  },
+  {
+    "tick": 218,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.564299994148314,
+    "decision_ms": 5.597399998805486
+  },
+  {
+    "tick": 219,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.6401000038022175,
+    "decision_ms": 5.672500003129244
+  },
+  {
+    "tick": 220,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 24,
+    "fallback": null,
+    "solve_ms": 20.981000001484063,
+    "decision_ms": 21.050600000307895
+  },
+  {
+    "tick": 221,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.226799999945797,
+    "decision_ms": 5.275900002743583
+  },
+  {
+    "tick": 222,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 7.825200002116617,
+    "decision_ms": 7.861699996283278
+  },
+  {
+    "tick": 223,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.170699998619966,
+    "decision_ms": 6.211899999470916
+  },
+  {
+    "tick": 224,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 21,
+    "fallback": null,
+    "solve_ms": 16.58270000189077,
+    "decision_ms": 16.61479999893345
+  },
+  {
+    "tick": 225,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.159000000276137,
+    "decision_ms": 5.190600000787526
+  },
+  {
+    "tick": 226,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.63749999855645,
+    "decision_ms": 5.669799997122027
+  },
+  {
+    "tick": 227,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.540600002859719,
+    "decision_ms": 5.570300003455486
+  },
+  {
+    "tick": 228,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.4867000037338585,
+    "decision_ms": 6.51609999476932
+  },
+  {
+    "tick": 229,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.355799996526912,
+    "decision_ms": 6.393600000592414
+  },
+  {
+    "tick": 230,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4359999994630925,
+    "decision_ms": 5.504400003701448
+  },
+  {
+    "tick": 231,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.399299996497575,
+    "decision_ms": 5.427900003269315
+  },
+  {
+    "tick": 232,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 19.448700004431885,
+    "decision_ms": 19.478400005027652
+  },
+  {
+    "tick": 233,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 18.906400000560097,
+    "decision_ms": 18.966099996760022
+  },
+  {
+    "tick": 234,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.2866000007488765,
+    "decision_ms": 6.3232000029529445
+  },
+  {
+    "tick": 235,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4898000016692095,
+    "decision_ms": 5.525799999304581
+  },
+  {
+    "tick": 236,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 21,
+    "fallback": null,
+    "solve_ms": 14.696300000650808,
+    "decision_ms": 14.731300005223602
+  },
+  {
+    "tick": 237,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 5.718899999919813,
+    "decision_ms": 5.778600003395695
+  },
+  {
+    "tick": 238,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.321599998045713,
+    "decision_ms": 6.362400003126822
+  },
+  {
+    "tick": 239,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.382499999541324,
+    "decision_ms": 5.41940000402974
+  },
+  {
+    "tick": 240,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 13.409799998044036,
+    "decision_ms": 13.443999996525235
+  },
+  {
+    "tick": 241,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 22.901299998920877,
+    "decision_ms": 22.934500004339498
+  },
+  {
+    "tick": 242,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 22.630500003288034,
+    "decision_ms": 22.663900002953596
+  },
+  {
+    "tick": 243,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 20.288599997002166,
+    "decision_ms": 20.32109999709064
+  },
+  {
+    "tick": 244,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 13.517900006263517,
+    "decision_ms": 13.554999997722916
+  },
+  {
+    "tick": 245,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.0647999998764135,
+    "decision_ms": 6.100099999457598
+  },
+  {
+    "tick": 246,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.0908000014023855,
+    "decision_ms": 6.123800005298108
+  },
+  {
+    "tick": 247,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.969600002572406,
+    "decision_ms": 6.0029999949620105
+  },
+  {
+    "tick": 248,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 9.449900004256051,
+    "decision_ms": 9.486199996899813
+  },
+  {
+    "tick": 249,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.40640000347048,
+    "decision_ms": 6.43829999899026
+  },
+  {
+    "tick": 250,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.933600001502782,
+    "decision_ms": 6.964899999729823
+  },
+  {
+    "tick": 251,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 4.07180000183871,
+    "decision_ms": 4.107399996428285
+  },
+  {
+    "tick": 252,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 24,
+    "fallback": null,
+    "solve_ms": 12.070000004314352,
+    "decision_ms": 12.101099993742537
+  },
+  {
+    "tick": 253,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.244300002232194,
+    "decision_ms": 5.275999996229075
+  },
+  {
+    "tick": 254,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.220400005986448,
+    "decision_ms": 6.255199994484428
+  },
+  {
+    "tick": 255,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 5.178300001716707,
+    "decision_ms": 5.215400000452064
+  },
+  {
+    "tick": 256,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 9.739399996760767,
+    "decision_ms": 9.776099999726284
+  },
+  {
+    "tick": 257,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.509799993888009,
+    "decision_ms": 5.548799999814946
+  },
+  {
+    "tick": 258,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 5.14629999815952,
+    "decision_ms": 5.181199994694907
+  },
+  {
+    "tick": 259,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 4.031399999803398,
+    "decision_ms": 4.064599997946061
+  },
+  {
+    "tick": 260,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 9.945599995262455,
+    "decision_ms": 9.976000001188368
+  },
+  {
+    "tick": 261,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 7.050100000924431,
+    "decision_ms": 7.113300001947209
+  },
+  {
+    "tick": 262,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 7.740600005490705,
+    "decision_ms": 7.796600002620835
+  },
+  {
+    "tick": 263,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 7.638800001586787,
+    "decision_ms": 7.692200000747107
+  },
+  {
+    "tick": 264,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 8.768500003498048,
+    "decision_ms": 8.808500002487563
+  },
+  {
+    "tick": 265,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.039799998688977,
+    "decision_ms": 6.077199999708682
+  },
+  {
+    "tick": 266,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.428700002084952,
+    "decision_ms": 5.4655000058119185
+  },
+  {
+    "tick": 267,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.478600003698375,
+    "decision_ms": 5.512900002941024
+  },
+  {
+    "tick": 268,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 7.444800001394469,
+    "decision_ms": 7.484800000383984
+  },
+  {
+    "tick": 269,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.514399999810848,
+    "decision_ms": 5.554400006076321
+  },
+  {
+    "tick": 270,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 4.168200001004152,
+    "decision_ms": 4.204699995170813
+  },
+  {
+    "tick": 271,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 3.706900002725888,
+    "decision_ms": 3.74030000239145
+  },
+  {
+    "tick": 272,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 10.838300004252233,
+    "decision_ms": 10.869700003240723
+  },
+  {
+    "tick": 273,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 7.419699999445584,
+    "decision_ms": 7.455700004356913
+  },
+  {
+    "tick": 274,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.730300002847798,
+    "decision_ms": 4.767600003106054
+  },
+  {
+    "tick": 275,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.013099995267112,
+    "decision_ms": 5.049999999755528
+  },
+  {
+    "tick": 276,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.528899997647386,
+    "decision_ms": 6.568099997821264
+  },
+  {
+    "tick": 277,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.841099999088328,
+    "decision_ms": 5.8976000000257045
+  },
+  {
+    "tick": 278,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.456200000480749,
+    "decision_ms": 5.4898000016692095
+  },
+  {
+    "tick": 279,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.502300002262928,
+    "decision_ms": 5.535100004635751
+  },
+  {
+    "tick": 280,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 10.327899995900225,
+    "decision_ms": 10.361900000134483
+  },
+  {
+    "tick": 281,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.674299995007459,
+    "decision_ms": 5.70970000262605
+  },
+  {
+    "tick": 282,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.636900001263712,
+    "decision_ms": 5.696699998225085
+  },
+  {
+    "tick": 283,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.384400003298651,
+    "decision_ms": 6.422300000849646
+  },
+  {
+    "tick": 284,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 7.37920000392478,
+    "decision_ms": 7.425099996908102
+  },
+  {
+    "tick": 285,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 4.355899996880908,
+    "decision_ms": 4.387100001622457
+  },
+  {
+    "tick": 286,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.492700001923367,
+    "decision_ms": 5.524100000911858
+  },
+  {
+    "tick": 287,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.256200002098922,
+    "decision_ms": 6.297100000665523
+  },
+  {
+    "tick": 288,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 8.400399994570762,
+    "decision_ms": 8.432100003119558
+  },
+  {
+    "tick": 289,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.502500003785826,
+    "decision_ms": 5.532700000912882
+  },
+  {
+    "tick": 290,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.487299997184891,
+    "decision_ms": 5.5191999999806285
+  },
+  {
+    "tick": 291,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.581299999903422,
+    "decision_ms": 5.616199996438809
+  },
+  {
+    "tick": 292,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 16.96730000548996,
+    "decision_ms": 17.000200001348276
+  },
+  {
+    "tick": 293,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 21,
+    "fallback": null,
+    "solve_ms": 21.60339999682037,
+    "decision_ms": 21.635899996908847
+  },
+  {
+    "tick": 294,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.945400003634859,
+    "decision_ms": 5.005399994843174
+  },
+  {
+    "tick": 295,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.277099993894808,
+    "decision_ms": 6.314199999906123
+  },
+  {
+    "tick": 296,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.241399998543784,
+    "decision_ms": 6.274300001678057
+  },
+  {
+    "tick": 297,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.190699998114724,
+    "decision_ms": 6.2220000036177225
+  },
+  {
+    "tick": 298,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.742800000007264,
+    "decision_ms": 5.775799996627029
+  },
+  {
+    "tick": 299,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.840400001034141,
+    "decision_ms": 5.871199995453935
+  },
+  {
+    "tick": 300,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 14.086900002439506,
+    "decision_ms": 14.11980000557378
+  },
+  {
+    "tick": 301,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.505300003278535,
+    "decision_ms": 5.540099999052472
+  },
+  {
+    "tick": 302,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.5452000015066005,
+    "decision_ms": 5.586700004641898
+  },
+  {
+    "tick": 303,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.427500000223517,
+    "decision_ms": 5.460000000311993
+  },
+  {
+    "tick": 304,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 12.32499999605352,
+    "decision_ms": 12.392000004183501
+  },
+  {
+    "tick": 305,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.518300004245248,
+    "decision_ms": 6.557299995620269
+  },
+  {
+    "tick": 306,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.790800001705065,
+    "decision_ms": 5.829199995787349
+  },
+  {
+    "tick": 307,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4645999989588745,
+    "decision_ms": 5.4946000018389896
+  },
+  {
+    "tick": 308,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 8.22129999869503,
+    "decision_ms": 8.253899999544956
+  },
+  {
+    "tick": 309,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.4944000041577965,
+    "decision_ms": 6.529099999170285
+  },
+  {
+    "tick": 310,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.57929999922635,
+    "decision_ms": 5.621600001177285
+  },
+  {
+    "tick": 311,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.895599995506927,
+    "decision_ms": 4.9270000017713755
+  },
+  {
+    "tick": 312,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.580200002645142,
+    "decision_ms": 6.614900004933588
+  },
+  {
+    "tick": 313,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.881499993847683,
+    "decision_ms": 5.915199995797593
+  },
+  {
+    "tick": 314,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.412200000137091,
+    "decision_ms": 5.456300001242198
+  },
+  {
+    "tick": 315,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.536800003028475,
+    "decision_ms": 5.569299995840993
+  },
+  {
+    "tick": 316,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 8.190100001229439,
+    "decision_ms": 8.227700003772043
+  },
+  {
+    "tick": 317,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.485200003022328,
+    "decision_ms": 5.518900004972238
+  },
+  {
+    "tick": 318,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.873400001088157,
+    "decision_ms": 4.90630000422243
+  },
+  {
+    "tick": 319,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.6445000009262,
+    "decision_ms": 5.690900004992727
+  },
+  {
+    "tick": 320,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 23,
+    "fallback": null,
+    "solve_ms": 12.812500004656613,
+    "decision_ms": 12.862100003985688
+  },
+  {
+    "tick": 321,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.5265999981202185,
+    "decision_ms": 5.56009999854723
+  },
+  {
+    "tick": 322,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.599600001005456,
+    "decision_ms": 5.631100000755396
+  },
+  {
+    "tick": 323,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.548200002522208,
+    "decision_ms": 5.59860000066692
+  },
+  {
+    "tick": 324,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 5.98599999648286,
+    "decision_ms": 6.019300002662931
+  },
+  {
+    "tick": 325,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.8389999976498075,
+    "decision_ms": 5.872899993846659
+  },
+  {
+    "tick": 326,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.389500001911074,
+    "decision_ms": 5.429100005130749
+  },
+  {
+    "tick": 327,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.302300003881101,
+    "decision_ms": 6.339599996863399
+  },
+  {
+    "tick": 328,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 9.096399997361004,
+    "decision_ms": 9.131800004979596
+  },
+  {
+    "tick": 329,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.167699997604359,
+    "decision_ms": 6.20090000302298
+  },
+  {
+    "tick": 330,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.3200000004144385,
+    "decision_ms": 6.364799999573734
+  },
+  {
+    "tick": 331,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.298499996773899,
+    "decision_ms": 6.337900005746633
+  },
+  {
+    "tick": 332,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 9.790999996766914,
+    "decision_ms": 9.822499996516854
+  },
+  {
+    "tick": 333,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.331300002580974,
+    "decision_ms": 5.367399993701838
+  },
+  {
+    "tick": 334,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.420800000138115,
+    "decision_ms": 5.483000000822358
+  },
+  {
+    "tick": 335,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.78429999970831,
+    "decision_ms": 6.852899998193607
+  },
+  {
+    "tick": 336,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 21,
+    "fallback": null,
+    "solve_ms": 10.03419999324251,
+    "decision_ms": 10.070899996208027
+  },
+  {
+    "tick": 337,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.443100002594292,
+    "decision_ms": 5.4759999984526075
+  },
+  {
+    "tick": 338,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 3.689299999678042,
+    "decision_ms": 3.7243000042508356
+  },
+  {
+    "tick": 339,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.473800003528595,
+    "decision_ms": 5.504400003701448
+  },
+  {
+    "tick": 340,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 10.641900000337046,
+    "decision_ms": 10.682699998142198
+  },
+  {
+    "tick": 341,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.592000001342967,
+    "decision_ms": 5.631400003039744
+  },
+  {
+    "tick": 342,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.17939999938244,
+    "decision_ms": 6.222500000149012
+  },
+  {
+    "tick": 343,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.500600003870204,
+    "decision_ms": 5.530999995244201
+  },
+  {
+    "tick": 344,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 23.04759999969974,
+    "decision_ms": 23.0814000024111
+  },
+  {
+    "tick": 345,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 23.939599996083416,
+    "decision_ms": 23.992900001758244
+  },
+  {
+    "tick": 346,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 22.312600005534478,
+    "decision_ms": 22.345400000631344
+  },
+  {
+    "tick": 347,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 21.333800003048964,
+    "decision_ms": 21.365000000514556
+  },
+  {
+    "tick": 348,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 23.317899998801295,
+    "decision_ms": 23.41800000431249
+  },
+  {
+    "tick": 349,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 21.91030000540195,
+    "decision_ms": 21.944800006167497
+  },
+  {
+    "tick": 350,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 21.326000001863576,
+    "decision_ms": 21.35930000076769
+  },
+  {
+    "tick": 351,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 19.44589999766322,
+    "decision_ms": 19.487600002321415
+  },
+  {
+    "tick": 352,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 18.181499995989725,
+    "decision_ms": 18.217600001662504
+  },
+  {
+    "tick": 353,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 16.20309999998426,
+    "decision_ms": 16.235999995842576
+  },
+  {
+    "tick": 354,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 17.42750000266824,
+    "decision_ms": 17.481700000644196
+  },
+  {
+    "tick": 355,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 15.851000003749505,
+    "decision_ms": 15.89330000570044
+  },
+  {
+    "tick": 356,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 21,
+    "fallback": null,
+    "solve_ms": 14.358299995365087,
+    "decision_ms": 14.39340000069933
+  },
+  {
+    "tick": 357,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.882599998789374,
+    "decision_ms": 6.92949999938719
+  },
+  {
+    "tick": 358,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.252700004552025,
+    "decision_ms": 6.297100000665523
+  },
+  {
+    "tick": 359,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.64610000239918,
+    "decision_ms": 6.680600003164727
+  },
+  {
+    "tick": 360,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 7.288000000698958,
+    "decision_ms": 7.32429999334272
+  },
+  {
+    "tick": 361,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.279499997617677,
+    "decision_ms": 6.3232000029529445
+  },
+  {
+    "tick": 362,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.109199995989911,
+    "decision_ms": 6.150300003355369
+  },
+  {
+    "tick": 363,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.501799998455681,
+    "decision_ms": 5.536600001505576
+  },
+  {
+    "tick": 364,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.658499994955491,
+    "decision_ms": 6.691999995382503
+  },
+  {
+    "tick": 365,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.834200000914279,
+    "decision_ms": 4.869600001256913
+  },
+  {
+    "tick": 366,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.202700002177153,
+    "decision_ms": 6.2353999965125695
+  },
+  {
+    "tick": 367,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.258299996261485,
+    "decision_ms": 6.292500002018642
+  },
+  {
+    "tick": 368,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.355499997676816,
+    "decision_ms": 5.385500000556931
+  },
+  {
+    "tick": 369,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.684100004145876,
+    "decision_ms": 5.714300001272932
+  },
+  {
+    "tick": 370,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.804300006071571,
+    "decision_ms": 4.842599999392405
+  },
+  {
+    "tick": 371,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.253200004517566,
+    "decision_ms": 5.297800002153963
+  },
+  {
+    "tick": 372,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.19130000268342,
+    "decision_ms": 6.223799995495938
+  },
+  {
+    "tick": 373,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.6574999980512075,
+    "decision_ms": 5.688999997801147
+  },
+  {
+    "tick": 374,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 4.161800003203098,
+    "decision_ms": 4.22150000667898
+  },
+  {
+    "tick": 375,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.465099999331869,
+    "decision_ms": 6.628800001635682
+  },
+  {
+    "tick": 376,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 10.55120000091847,
+    "decision_ms": 10.58529999863822
+  },
+  {
+    "tick": 377,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.494199998793192,
+    "decision_ms": 5.5298000006587245
+  },
+  {
+    "tick": 378,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 3.843300000880845,
+    "decision_ms": 3.879600000800565
+  },
+  {
+    "tick": 379,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 10,
+    "fallback": null,
+    "solve_ms": 3.4863000037148595,
+    "decision_ms": 3.5308999940752983
+  },
+  {
+    "tick": 380,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 17.67410000320524,
+    "decision_ms": 17.710000000079162
+  },
+  {
+    "tick": 381,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 20.603400000254624,
+    "decision_ms": 20.64070000051288
+  },
+  {
+    "tick": 382,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 19.685999999637716,
+    "decision_ms": 19.725699996342883
+  },
+  {
+    "tick": 383,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 23,
+    "fallback": null,
+    "solve_ms": 18.292900000233203,
+    "decision_ms": 18.326199999137316
+  },
+  {
+    "tick": 384,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.65609999850858,
+    "decision_ms": 6.695099997159559
+  },
+  {
+    "tick": 385,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.230899998627137,
+    "decision_ms": 6.270000005315524
+  },
+  {
+    "tick": 386,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.656799996155314,
+    "decision_ms": 4.693000002589542
+  },
+  {
+    "tick": 387,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.182600001920946,
+    "decision_ms": 6.221900002856273
+  },
+  {
+    "tick": 388,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.589499993424397,
+    "decision_ms": 6.63939999503782
+  },
+  {
+    "tick": 389,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.241399998543784,
+    "decision_ms": 6.284499999310356
+  },
+  {
+    "tick": 390,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4682999980286695,
+    "decision_ms": 5.514600001333747
+  },
+  {
+    "tick": 391,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.530999999085907,
+    "decision_ms": 6.5627000003587455
+  },
+  {
+    "tick": 392,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 12.132700001529884,
+    "decision_ms": 12.190299996291287
+  },
+  {
+    "tick": 393,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.745999998704065,
+    "decision_ms": 4.7807000009925105
+  },
+  {
+    "tick": 394,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.408199998782948,
+    "decision_ms": 5.442199995741248
+  },
+  {
+    "tick": 395,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 6.0146000032546,
+    "decision_ms": 6.055499994545244
+  },
+  {
+    "tick": 396,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.630800002312753,
+    "decision_ms": 6.685700005618855
+  },
+  {
+    "tick": 397,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.1891000039177015,
+    "decision_ms": 5.230199996731244
+  },
+  {
+    "tick": 398,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.492800002684817,
+    "decision_ms": 5.524100000911858
+  },
+  {
+    "tick": 399,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.688899997039698,
+    "decision_ms": 5.721800000173971
+  },
+  {
+    "tick": 400,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 13.681600001291372,
+    "decision_ms": 13.72589999664342
+  },
+  {
+    "tick": 401,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.046999995305669,
+    "decision_ms": 6.0794000019086525
+  },
+  {
+    "tick": 402,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.907099999603815,
+    "decision_ms": 5.939499998930842
+  },
+  {
+    "tick": 403,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.378499994752929,
+    "decision_ms": 6.414200004655868
+  },
+  {
+    "tick": 404,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 13.27329999912763,
+    "decision_ms": 13.313200004631653
+  },
+  {
+    "tick": 405,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 22,
+    "fallback": null,
+    "solve_ms": 15.53770000464283,
+    "decision_ms": 15.56939999863971
+  },
+  {
+    "tick": 406,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 4.307499999413267,
+    "decision_ms": 4.368299996713176
+  },
+  {
+    "tick": 407,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.611100001260638,
+    "decision_ms": 5.66189999517519
+  },
+  {
+    "tick": 408,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 7.2612000003573485,
+    "decision_ms": 7.311600005778018
+  },
+  {
+    "tick": 409,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.471100004797336,
+    "decision_ms": 5.503799999132752
+  },
+  {
+    "tick": 410,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.9701999998651445,
+    "decision_ms": 6.003399998007808
+  },
+  {
+    "tick": 411,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.510999995749444,
+    "decision_ms": 5.558800003200304
+  },
+  {
+    "tick": 412,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 6.897799998114351,
+    "decision_ms": 6.932100004632957
+  },
+  {
+    "tick": 413,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.493100004969165,
+    "decision_ms": 5.525199994735885
+  },
+  {
+    "tick": 414,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.5052000025170855,
+    "decision_ms": 5.541999998968095
+  },
+  {
+    "tick": 415,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.1230999999679625,
+    "decision_ms": 6.159899996418972
+  },
+  {
+    "tick": 416,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 24,
+    "fallback": null,
+    "solve_ms": 15.48950000142213,
+    "decision_ms": 15.533200006757397
+  },
+  {
+    "tick": 417,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.144999999378342,
+    "decision_ms": 6.182500001159497
+  },
+  {
+    "tick": 418,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.22309999744175,
+    "decision_ms": 6.25910000235308
+  },
+  {
+    "tick": 419,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.451600005675573,
+    "decision_ms": 6.496199996036012
+  },
+  {
+    "tick": 420,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 7.542200000898447,
+    "decision_ms": 7.591000001411885
+  },
+  {
+    "tick": 421,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.2286000029416755,
+    "decision_ms": 6.261100003030151
+  },
+  {
+    "tick": 422,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.72580000536982,
+    "decision_ms": 6.762899996829219
+  },
+  {
+    "tick": 423,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.466300004627556,
+    "decision_ms": 5.499700004293118
+  },
+  {
+    "tick": 424,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 16.860600000654813,
+    "decision_ms": 16.90010000311304
+  },
+  {
+    "tick": 425,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 8.81900000240421,
+    "decision_ms": 8.878399996319786
+  },
+  {
+    "tick": 426,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 4.60190000012517,
+    "decision_ms": 4.641199993784539
+  },
+  {
+    "tick": 427,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.198000002768822,
+    "decision_ms": 6.230899998627137
+  },
+  {
+    "tick": 428,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 7.805799999914598,
+    "decision_ms": 7.838500001525972
+  },
+  {
+    "tick": 429,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.710900001053233,
+    "decision_ms": 6.74089999665739
+  },
+  {
+    "tick": 430,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.368700000166427,
+    "decision_ms": 6.401499995263293
+  },
+  {
+    "tick": 431,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.900199997995514,
+    "decision_ms": 5.933800006459933
+  },
+  {
+    "tick": 432,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 11.883700004545972,
+    "decision_ms": 11.926099999982398
+  },
+  {
+    "tick": 433,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 8.229200000641868,
+    "decision_ms": 8.261099996161647
+  },
+  {
+    "tick": 434,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.595799993898254,
+    "decision_ms": 5.665600001520943
+  },
+  {
+    "tick": 435,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.495100002211984,
+    "decision_ms": 6.533200001285877
+  },
+  {
+    "tick": 436,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 8.546199998818338,
+    "decision_ms": 8.600200002547354
+  },
+  {
+    "tick": 437,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.071999996493105,
+    "decision_ms": 6.102799998188857
+  },
+  {
+    "tick": 438,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.757099999755155,
+    "decision_ms": 5.794100005005021
+  },
+  {
+    "tick": 439,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.641600000672042,
+    "decision_ms": 5.6801000027917325
+  },
+  {
+    "tick": 440,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 11.42200000322191,
+    "decision_ms": 11.492399993585423
+  },
+  {
+    "tick": 441,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 8.63509999908274,
+    "decision_ms": 8.691399998497218
+  },
+  {
+    "tick": 442,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.576799994742032,
+    "decision_ms": 5.625800004054327
+  },
+  {
+    "tick": 443,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.608399995253421,
+    "decision_ms": 5.649500002618879
+  },
+  {
+    "tick": 444,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.726600000343751,
+    "decision_ms": 5.760300002293661
+  },
+  {
+    "tick": 445,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.548000000999309,
+    "decision_ms": 5.5793999999878
+  },
+  {
+    "tick": 446,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.268700006126892,
+    "decision_ms": 5.3043000007164665
+  },
+  {
+    "tick": 447,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.084799999371171,
+    "decision_ms": 6.12859999819193
+  },
+  {
+    "tick": 448,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.1124999992898665,
+    "decision_ms": 6.1451000001397915
+  },
+  {
+    "tick": 449,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.459500003780704,
+    "decision_ms": 5.491099997016136
+  },
+  {
+    "tick": 450,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.443300004117191,
+    "decision_ms": 5.4795000032754615
+  },
+  {
+    "tick": 451,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.435600003693253,
+    "decision_ms": 5.467199996928684
+  },
+  {
+    "tick": 452,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 11.667899998428766,
+    "decision_ms": 11.705300006724428
+  },
+  {
+    "tick": 453,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.335899997793604,
+    "decision_ms": 6.370199997036252
+  },
+  {
+    "tick": 454,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.218100003025029,
+    "decision_ms": 6.26159999956144
+  },
+  {
+    "tick": 455,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.403499995940365,
+    "decision_ms": 6.435000002966262
+  },
+  {
+    "tick": 456,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 21,
+    "fallback": null,
+    "solve_ms": 11.014700001396704,
+    "decision_ms": 11.04769999801647
+  },
+  {
+    "tick": 457,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.223299998964649,
+    "decision_ms": 6.266099997446872
+  },
+  {
+    "tick": 458,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.459100000734907,
+    "decision_ms": 5.495700002938975
+  },
+  {
+    "tick": 459,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.189300002006348,
+    "decision_ms": 6.223700002010446
+  },
+  {
+    "tick": 460,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 10.448199995153118,
+    "decision_ms": 10.482199999387376
+  },
+  {
+    "tick": 461,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.113000003097113,
+    "decision_ms": 6.152200003270991
+  },
+  {
+    "tick": 462,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.2499999985448085,
+    "decision_ms": 6.284500006586313
+  },
+  {
+    "tick": 463,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.208500002685469,
+    "decision_ms": 6.25229999423027
+  },
+  {
+    "tick": 464,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.339999999909196,
+    "decision_ms": 6.374800002959091
+  },
+  {
+    "tick": 465,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.514399999810848,
+    "decision_ms": 5.551500005822163
+  },
+  {
+    "tick": 466,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.578899996180553,
+    "decision_ms": 5.61119999474613
+  },
+  {
+    "tick": 467,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.644199998641852,
+    "decision_ms": 5.681799993908498
+  },
+  {
+    "tick": 468,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.558099994435906,
+    "decision_ms": 6.702500002575107
+  },
+  {
+    "tick": 469,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 12,
+    "fallback": null,
+    "solve_ms": 4.4822999989264645,
+    "decision_ms": 4.51710000197636
+  },
+  {
+    "tick": 470,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.473199998959899,
+    "decision_ms": 5.5042999956640415
+  },
+  {
+    "tick": 471,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 6.0142000002088025,
+    "decision_ms": 6.045000001904555
+  },
+  {
+    "tick": 472,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.356400001095608,
+    "decision_ms": 6.412899994757026
+  },
+  {
+    "tick": 473,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 14,
+    "fallback": null,
+    "solve_ms": 5.012900001020171,
+    "decision_ms": 5.047599996032659
+  },
+  {
+    "tick": 474,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.909799998335075,
+    "decision_ms": 5.942499999946449
+  },
+  {
+    "tick": 475,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.13050000538351,
+    "decision_ms": 6.174099995405413
+  },
+  {
+    "tick": 476,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.760100000770763,
+    "decision_ms": 5.792600000859238
+  },
+  {
+    "tick": 477,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.507800000486895,
+    "decision_ms": 5.546000000322238
+  },
+  {
+    "tick": 478,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 3.9667000019107945,
+    "decision_ms": 3.999500004283618
+  },
+  {
+    "tick": 479,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.494699995324481,
+    "decision_ms": 5.531000002520159
+  },
+  {
+    "tick": 480,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 14.038200002687518,
+    "decision_ms": 14.069700002437457
+  },
+  {
+    "tick": 481,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 20.378599998366553,
+    "decision_ms": 20.412300000316463
+  },
+  {
+    "tick": 482,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 17.850999996881,
+    "decision_ms": 17.885799999930896
+  },
+  {
+    "tick": 483,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 18.30820000031963,
+    "decision_ms": 18.34719999897061
+  },
+  {
+    "tick": 484,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 11.621199999353848,
+    "decision_ms": 11.655199996312149
+  },
+  {
+    "tick": 485,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.905500001972541,
+    "decision_ms": 5.936699999438133
+  },
+  {
+    "tick": 486,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.28409999969881,
+    "decision_ms": 5.323299999872688
+  },
+  {
+    "tick": 487,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.484499997692183,
+    "decision_ms": 5.517400000826456
+  },
+  {
+    "tick": 488,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 13.49290000507608,
+    "decision_ms": 13.524199996027164
+  },
+  {
+    "tick": 489,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 5.186400005186442,
+    "decision_ms": 5.283499995130114
+  },
+  {
+    "tick": 490,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 4.162600002018735,
+    "decision_ms": 4.2097000041394494
+  },
+  {
+    "tick": 491,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4388999997172505,
+    "decision_ms": 5.4898000016692095
+  },
+  {
+    "tick": 492,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.411499998648651,
+    "decision_ms": 6.442300000344403
+  },
+  {
+    "tick": 493,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 6.028700001479592,
+    "decision_ms": 6.063000000722241
+  },
+  {
+    "tick": 494,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 11,
+    "fallback": null,
+    "solve_ms": 4.4602999987546355,
+    "decision_ms": 4.496099994867109
+  },
+  {
+    "tick": 495,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.561999998462852,
+    "decision_ms": 5.60379999660654
+  },
+  {
+    "tick": 496,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 9.800299994822126,
+    "decision_ms": 9.833199997956399
+  },
+  {
+    "tick": 497,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.2649000028613955,
+    "decision_ms": 6.299999993643723
+  },
+  {
+    "tick": 498,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.492600001161918,
+    "decision_ms": 5.533899995498359
+  },
+  {
+    "tick": 499,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.534399995871354,
+    "decision_ms": 6.569500001205597
+  },
+  {
+    "tick": 500,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.08749999810243,
+    "decision_ms": 6.121799997345079
+  },
+  {
+    "tick": 501,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.69309999991674,
+    "decision_ms": 5.72929999907501
+  },
+  {
+    "tick": 502,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.798899994464591,
+    "decision_ms": 6.834799998614471
+  },
+  {
+    "tick": 503,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.088100002671126,
+    "decision_ms": 6.128299995907582
+  },
+  {
+    "tick": 504,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 24,
+    "fallback": null,
+    "solve_ms": 12.522799996077083,
+    "decision_ms": 12.560600000142585
+  },
+  {
+    "tick": 505,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 6.032900004356634,
+    "decision_ms": 6.07089999539312
+  },
+  {
+    "tick": 506,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.509300004632678,
+    "decision_ms": 5.547299995669164
+  },
+  {
+    "tick": 507,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.488800001330674,
+    "decision_ms": 5.522500003280584
+  },
+  {
+    "tick": 508,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.5818000037106685,
+    "decision_ms": 5.628100007015746
+  },
+  {
+    "tick": 509,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.0505000001285225,
+    "decision_ms": 6.109299996751361
+  },
+  {
+    "tick": 510,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.750600001192652,
+    "decision_ms": 5.7813000021269545
+  },
+  {
+    "tick": 511,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.590000000665896,
+    "decision_ms": 5.635599998640828
+  },
+  {
+    "tick": 512,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 7.592299996758811,
+    "decision_ms": 7.636100002855528
+  },
+  {
+    "tick": 513,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.380300001183059,
+    "decision_ms": 6.412200003978796
+  },
+  {
+    "tick": 514,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.322400000295602,
+    "decision_ms": 5.355199995392468
+  },
+  {
+    "tick": 515,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.264400006330106,
+    "decision_ms": 6.2980000002426095
+  },
+  {
+    "tick": 516,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 11.716200002410915,
+    "decision_ms": 11.766799994802568
+  },
+  {
+    "tick": 517,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 5.911400003242306,
+    "decision_ms": 5.943499993009027
+  },
+  {
+    "tick": 518,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.517400000826456,
+    "decision_ms": 5.549399997107685
+  },
+  {
+    "tick": 519,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.205900000873953,
+    "decision_ms": 5.26969999918947
+  },
+  {
+    "tick": 520,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 8.772000001044944,
+    "decision_ms": 8.917099999962375
+  },
+  {
+    "tick": 521,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.145599996671081,
+    "decision_ms": 6.190200001583435
+  },
+  {
+    "tick": 522,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.535799995413981,
+    "decision_ms": 5.586200000834651
+  },
+  {
+    "tick": 523,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4429000010713935,
+    "decision_ms": 5.477800004882738
+  },
+  {
+    "tick": 524,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 6.954000004043337,
+    "decision_ms": 6.993099996179808
+  },
+  {
+    "tick": 525,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.525599997781683,
+    "decision_ms": 5.568799999309704
+  },
+  {
+    "tick": 526,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.795800003397744,
+    "decision_ms": 5.833000002894551
+  },
+  {
+    "tick": 527,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.226599994988646,
+    "decision_ms": 6.262299997615628
+  },
+  {
+    "tick": 528,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.836500000441447,
+    "decision_ms": 5.868300002475735
+  },
+  {
+    "tick": 529,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.574900002102368,
+    "decision_ms": 5.608499996014871
+  },
+  {
+    "tick": 530,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.498200000147335,
+    "decision_ms": 5.53560000116704
+  },
+  {
+    "tick": 531,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.499200000485871,
+    "decision_ms": 5.530300004465971
+  },
+  {
+    "tick": 532,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 7.342699995206203,
+    "decision_ms": 7.375200002570637
+  },
+  {
+    "tick": 533,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.515100001706742,
+    "decision_ms": 6.550099999003578
+  },
+  {
+    "tick": 534,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.0612999950535595,
+    "decision_ms": 6.096299999626353
+  },
+  {
+    "tick": 535,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.812899995362386,
+    "decision_ms": 5.889100000786129
+  },
+  {
+    "tick": 536,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.764300000213552,
+    "decision_ms": 6.798800000979099
+  },
+  {
+    "tick": 537,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.229400001757313,
+    "decision_ms": 6.264499999815598
+  },
+  {
+    "tick": 538,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.346099998860154,
+    "decision_ms": 5.378600006224588
+  },
+  {
+    "tick": 539,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.499999999301508,
+    "decision_ms": 5.532399998628534
+  },
+  {
+    "tick": 540,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 22,
+    "fallback": null,
+    "solve_ms": 9.142000002611894,
+    "decision_ms": 9.17729999491712
+  },
+  {
+    "tick": 541,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.312199999229051,
+    "decision_ms": 6.347000002278946
+  },
+  {
+    "tick": 542,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.489600000146311,
+    "decision_ms": 5.5334999997285195
+  },
+  {
+    "tick": 543,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.633100001432467,
+    "decision_ms": 5.665200005751103
+  },
+  {
+    "tick": 544,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 8.320500004629139,
+    "decision_ms": 8.356399994227104
+  },
+  {
+    "tick": 545,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.49200000386918,
+    "decision_ms": 5.524000000150409
+  },
+  {
+    "tick": 546,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.314300000667572,
+    "decision_ms": 6.3522999989800155
+  },
+  {
+    "tick": 547,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.510399998456705,
+    "decision_ms": 5.54310000006808
+  },
+  {
+    "tick": 548,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 6.5927000032388605,
+    "decision_ms": 6.627399998251349
+  },
+  {
+    "tick": 549,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4143000015756115,
+    "decision_ms": 5.44419999641832
+  },
+  {
+    "tick": 550,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.978799996431917,
+    "decision_ms": 7.00910000159638
+  },
+  {
+    "tick": 551,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.1667999980272725,
+    "decision_ms": 6.199299998115748
+  },
+  {
+    "tick": 552,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 8.703699997568037,
+    "decision_ms": 8.737199997995049
+  },
+  {
+    "tick": 553,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.29159999859985,
+    "decision_ms": 5.322699995303992
+  },
+  {
+    "tick": 554,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 5.974100000457838,
+    "decision_ms": 6.005600000207778
+  },
+  {
+    "tick": 555,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.522700004803482,
+    "decision_ms": 5.568699998548254
+  },
+  {
+    "tick": 556,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 11.55569999536965,
+    "decision_ms": 11.59639999968931
+  },
+  {
+    "tick": 557,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 6.013300000631716,
+    "decision_ms": 6.045900001481641
+  },
+  {
+    "tick": 558,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 16,
+    "fallback": null,
+    "solve_ms": 6.062799999199342,
+    "decision_ms": 6.106299995735753
+  },
+  {
+    "tick": 559,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.820700000389479,
+    "decision_ms": 6.855699997686315
+  },
+  {
+    "tick": 560,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.598700005270075,
+    "decision_ms": 6.63429999985965
+  },
+  {
+    "tick": 561,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.481099997472484,
+    "decision_ms": 6.53980000060983
+  },
+  {
+    "tick": 562,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.4939999972702935,
+    "decision_ms": 5.526300003111828
+  },
+  {
+    "tick": 563,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.288600001425948,
+    "decision_ms": 6.323199995676987
+  },
+  {
+    "tick": 564,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.047599999874365,
+    "decision_ms": 6.078500002331566
+  },
+  {
+    "tick": 565,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.1649999988731,
+    "decision_ms": 6.1960000020917505
+  },
+  {
+    "tick": 566,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 7.530300004873425,
+    "decision_ms": 7.567900000140071
+  },
+  {
+    "tick": 567,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.8683999993954785,
+    "decision_ms": 4.9013000025297515
+  },
+  {
+    "tick": 568,
+    "forced": false,
+    "solver_status": "Maximum_Iterations_Exceeded",
+    "iterations": 24,
+    "fallback": "Maximum_Iterations_Exceeded",
+    "solve_ms": 11.940500000491738,
+    "decision_ms": 11.974599998211488
+  },
+  {
+    "tick": 569,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 22,
+    "fallback": null,
+    "solve_ms": 17.649299996264745,
+    "decision_ms": 17.681199999060482
+  },
+  {
+    "tick": 570,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 5.6614999994053505,
+    "decision_ms": 5.6970000005094334
+  },
+  {
+    "tick": 571,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.362000000081025,
+    "decision_ms": 6.427699998312164
+  },
+  {
+    "tick": 572,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.100200000219047,
+    "decision_ms": 6.132700000307523
+  },
+  {
+    "tick": 573,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.222099997103214,
+    "decision_ms": 6.256599997868761
+  },
+  {
+    "tick": 574,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.637299997033551,
+    "decision_ms": 5.6831999972928315
+  },
+  {
+    "tick": 575,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.389299996953923,
+    "decision_ms": 6.420099998649675
+  },
+  {
+    "tick": 576,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.409699999494478,
+    "decision_ms": 6.4504000038141385
+  },
+  {
+    "tick": 577,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.668500001775101,
+    "decision_ms": 5.699699999240693
+  },
+  {
+    "tick": 578,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.574700000579469,
+    "decision_ms": 5.6067000041366555
+  },
+  {
+    "tick": 579,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.349300005240366,
+    "decision_ms": 6.3808999984757975
+  },
+  {
+    "tick": 580,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 19,
+    "fallback": null,
+    "solve_ms": 13.36069999524625,
+    "decision_ms": 13.393100001849234
+  },
+  {
+    "tick": 581,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.466599999635946,
+    "decision_ms": 5.500400002347305
+  },
+  {
+    "tick": 582,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.612399996607564,
+    "decision_ms": 5.64680000388762
+  },
+  {
+    "tick": 583,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.147300002339762,
+    "decision_ms": 6.183400000736583
+  },
+  {
+    "tick": 584,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.175700003746897,
+    "decision_ms": 5.212500000197906
+  },
+  {
+    "tick": 585,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.63970000075642,
+    "decision_ms": 5.673999999999069
+  },
+  {
+    "tick": 586,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.1600000044563785,
+    "decision_ms": 6.193899993377272
+  },
+  {
+    "tick": 587,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.410399997548666,
+    "decision_ms": 6.441999998060055
+  },
+  {
+    "tick": 588,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.201000003784429,
+    "decision_ms": 6.234499996935483
+  },
+  {
+    "tick": 589,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 5.575200004386716,
+    "decision_ms": 5.610399995930493
+  },
+  {
+    "tick": 590,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.509900001925416,
+    "decision_ms": 5.546000000322238
+  },
+  {
+    "tick": 591,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.173199995828327,
+    "decision_ms": 6.25380000565201
+  },
+  {
+    "tick": 592,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 20,
+    "fallback": null,
+    "solve_ms": 12.660000000323635,
+    "decision_ms": 12.71660000202246
+  },
+  {
+    "tick": 593,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 6.566800002474338,
+    "decision_ms": 6.607799994526431
+  },
+  {
+    "tick": 594,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.822399994940497,
+    "decision_ms": 5.860299999767449
+  },
+  {
+    "tick": 595,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 13,
+    "fallback": null,
+    "solve_ms": 4.917199999908917,
+    "decision_ms": 4.953499999828637
+  },
+  {
+    "tick": 596,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 18,
+    "fallback": null,
+    "solve_ms": 10.116999997990206,
+    "decision_ms": 10.16410000011092
+  },
+  {
+    "tick": 597,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 5.99569999758387,
+    "decision_ms": 6.044000001566019
+  },
+  {
+    "tick": 598,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 17,
+    "fallback": null,
+    "solve_ms": 6.229899998288602,
+    "decision_ms": 6.268699995416682
+  },
+  {
+    "tick": 599,
+    "forced": false,
+    "solver_status": "Solve_Succeeded",
+    "iterations": 15,
+    "fallback": null,
+    "solve_ms": 6.528199999593198,
+    "decision_ms": 6.5700999984983355
+  }
+]

@@ -3,6 +3,7 @@
 How much does respecting angular geometry improve state estimation, and when do correlations between sensors change the answer? This research project uses paired simulations to compare wrapped and ordinary measurement residuals and full and diagonal noise covariance. It is building toward rigid-body attitude estimation and stochastic control.
 
 - [Working paper (PDF)](reports/project_introduction.pdf) and [LaTeX source](reports/project_introduction.tex)
+- [Stochastic MPC comparison and reproduction commands](docs/attitude_stochastic_mpc.md#verified-result-4-december-2026) · [Verified results](results/attitude-stochastic-mpc-verification/)
 - [Milestones and current progress](docs/status.md)
 - [Reproducible release (PDF)](reports/attitude_release.pdf) · [LaTeX source](reports/attitude_release.tex) · [Verification data](results/attitude-release/)
 - [Closed-loop pointing results and reproduction commands](reports/project_report.md#milestone-6--closed-loop-pointing-with-estimated-state)

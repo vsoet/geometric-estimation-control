@@ -1,0 +1,117 @@
+{
+  "iid": {
+    "successful_pairs": 12,
+    "paired_hold_change_deg": 0.001146013236470525,
+    "paired_hold_bootstrap95_deg": [
+      -0.0010395991283257636,
+      0.0044838221647627
+    ],
+    "nominal": {
+      "failed": 0,
+      "settled": 12,
+      "slew_deg": 2.444307603637642,
+      "hold_deg": 0.8366623571426365,
+      "limit_violations": 0,
+      "decisions": 7200,
+      "solve_ms": {
+        "median": 7.166349998442456,
+        "p95": 21.335575003104143,
+        "p99": 32.69406499908656,
+        "max": 59.65449999348493
+      },
+      "decision_ms": {
+        "median": 7.21595000140951,
+        "p95": 21.36720500056978,
+        "p99": 32.73797799942259,
+        "max": 59.694200004742015
+      },
+      "late": 2,
+      "fallbacks": {
+        "Maximum_Iterations_Exceeded": 595
+      }
+    },
+    "scenario": {
+      "failed": 0,
+      "settled": 12,
+      "slew_deg": 2.4448117075438582,
+      "hold_deg": 0.8378083703791069,
+      "limit_violations": 0,
+      "decisions": 7200,
+      "solve_ms": {
+        "median": 14.074800001253607,
+        "p95": 29.64778000423393,
+        "p99": 41.28681800495542,
+        "max": 70.02379999903496
+      },
+      "decision_ms": {
+        "median": 14.12154999707127,
+        "p95": 29.713965000701133,
+        "p99": 41.337037002376746,
+        "max": 70.08350000251085
+      },
+      "late": 20,
+      "fallbacks": {
+        "Maximum_Iterations_Exceeded": 645,
+        "late_solution": 1
+      }
+    }
+  },
+  "constant": {
+    "successful_pairs": 12,
+    "paired_hold_change_deg": 0.0059279606490356684,
+    "paired_hold_bootstrap95_deg": [
+      -0.02646127706135794,
+      0.04143359867443685
+    ],
+    "nominal": {
+      "failed": 0,
+      "settled": 2,
+      "slew_deg": 3.2559910611663008,
+      "hold_deg": 8.678064534066904,
+      "limit_violations": 0,
+      "decisions": 7200,
+      "solve_ms": {
+        "median": 27.8744999995979,
+        "p95": 46.83901499884086,
+        "p99": 57.67652500057011,
+        "max": 80.39560000179335
+      },
+      "decision_ms": {
+        "median": 27.935150003031595,
+        "p95": 46.87597499723778,
+        "p99": 57.71235199514195,
+        "max": 80.46910000120988
+      },
+      "late": 225,
+      "fallbacks": {
+        "Maximum_Iterations_Exceeded": 4073,
+        "late_solution": 3
+      }
+    },
+    "scenario": {
+      "failed": 0,
+      "settled": 2,
+      "slew_deg": 3.2559905222035663,
+      "hold_deg": 8.68399249471594,
+      "limit_violations": 0,
+      "decisions": 7200,
+      "solve_ms": {
+        "median": 35.19594999670517,
+        "p95": 55.51429999759417,
+        "p99": 65.43394900218118,
+        "max": 96.85120000358438
+      },
+      "decision_ms": {
+        "median": 35.235899998951936,
+        "p95": 55.553749994942294,
+        "p99": 65.50641100198845,
+        "max": 96.93330000300193
+      },
+      "late": 892,
+      "fallbacks": {
+        "Maximum_Iterations_Exceeded": 4058,
+        "late_solution": 22
+      }
+    }
+  }
+}

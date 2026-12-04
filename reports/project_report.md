@@ -1,5 +1,9 @@
 # Project report — 4 December 2026
 
+## Stochastic MPC extension — verified paired comparison
+
+The six-scenario controller took longer to solve and showed no clear hold-tracking improvement over nominal MPC. A separate replay reproduced all 48 cases on the same 24 matched pairs. Both controllers settled in all 12 independent-load trials and only 2 of 12 constant-load trials in each archive. In the replay, constant-load decisions exceeded 50 ms **892 times with scenario MPC** and **225 times with nominal MPC**, out of 7,200 per controller. The paired estimates and their uncertainty are in the typeset report. [LaTeX working paper (PDF)](project_introduction.pdf) · [Protocol and reproduction commands](../docs/attitude_stochastic_mpc.md) · [Raw-trace audit](../results/attitude-stochastic-mpc-verification/audit.json)
+
 ## Milestone 7 — reproducible attitude release
 
 An isolated Windows wheel installation passed all 158 tests and ran the pointing demo and frozen 72-trial benchmark. The release verifier checks the trial keys, frozen configuration, individual non-timing results and regenerated summaries. The figure shows mean hold error and solver fallback frequency from the archived trial records. [Typeset release note](attitude_release.pdf) · [Reproduction commands](../README.md#reproduce-the-attitude-release) · [Verification data](../results/attitude-release/)

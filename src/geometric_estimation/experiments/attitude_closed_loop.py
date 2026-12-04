@@ -30,7 +30,11 @@ def streams(seed, samples, controls, sensors, case):
     gyro_noise = draws(2, samples) * sensors["gyro_std_rad_s"]
     orientation_noise = draws(3, samples) * sensors["orientation_std_rad"]
     rng = np.random.Generator(np.random.PCG64(np.random.SeedSequence(seed, spawn_key=(4,))))
-    torque = rng.uniform(-1, 1, (controls, 3)) * case["disturbance_half_width_nm"]
+    temporal_model = case.get("disturbance_temporal_model", "iid")
+    if temporal_model not in ("iid", "constant"):
+        raise ValueError("unknown disturbance temporal model")
+    torque = rng.uniform(-1, 1, (1 if temporal_model == "constant" else controls, 3))
+    torque = np.broadcast_to(torque * case["disturbance_half_width_nm"], (controls, 3)).copy()
     return bias, gyro_noise, orientation_noise, torque
 
 

@@ -2,6 +2,11 @@
 
 Updated 4 December 2026 (Europe/Berlin).
 
+## Stochastic MPC extension complete - verified paired comparison
+
+The shared-input scenario formulation was derived and evaluated against nominal MPC on 24 matched pairs. All 48 simulations were replayed and audited from raw traces. Scenario MPC took longer to solve without a clear hold-tracking gain. Both controllers settled in only 2/12 constant-load trials; nominal remains the comparison baseline, not a robust or real-time guarantee. [Derivation and results](attitude_stochastic_mpc.md#verified-result-4-december-2026)
+
+
 ## Milestone 7 complete — reproducible attitude release
 
 The isolated Windows wheel installation passed all 158 tests and reproduced the pointing demo, frozen 72-trial benchmark and closed-loop figure. The verifier checks each trial's non-timing results against the frozen archive and records observed deadline exceedances separately. [Reproduction commands](../README.md#reproduce-the-attitude-release) · [Typeset release note](../reports/attitude_release.pdf) · [Verification data](../results/attitude-release/)

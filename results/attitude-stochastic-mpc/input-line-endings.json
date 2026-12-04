@@ -1,0 +1,14 @@
+{
+  "attitude_pointing_baseline.json": {
+    "raw_sha256": "92b02a8336a9c9724c64680d3b668136d64ddc22c422d6fffb8167de19edb5a6",
+    "lf_sha256": "a3f44d9872e83e75c5394fdb34c9939bc745e2f33cd65785022ff5a923209052"
+  },
+  "attitude_mpc.json": {
+    "raw_sha256": "af6044e675a10ed5766bfb1508cf1aac3151c728f401fc3258fe1c9554777d2d",
+    "lf_sha256": "91f1447415361c5bbe708865124eaaef360a2d1b16af089a6c12451d0942c026"
+  },
+  "attitude_closed_loop.json": {
+    "raw_sha256": "7bbf5e68a443c77baf941b45202044f18a6607fcd89d96a68ec0ab4cdedc4e80",
+    "lf_sha256": "32809c24ba2425b32aec22a65d5b9b7cac2366149fd7bce84972652997fe9b42"
+  }
+}

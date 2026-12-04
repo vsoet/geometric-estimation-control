@@ -1,5 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb}
+\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \setlength{\textwidth}{6.25in}
 \setlength{\oddsidemargin}{0.02in}
@@ -242,6 +243,37 @@ Tenfold true bias drift & 0.56595 & 0.56604 & 0.56604\\ \hline
 
 The largest UKF excess over the multiplicative EKF was $0.0000125^\circ$ during the slew outage. The pointwise 95\% interval, using the paired trial standard error and Student quantile, was $[0.0000101,0.0000148]^\circ$. With a $60^\circ$ initial error both right-error filters improved on the coordinate EKF by about $0.104^\circ$. All 15,000 runs completed. Under tenfold bias drift UKF joint 95\% ellipsoid coverage fell from 98.29\% to 3.46\%. These conclusions condition on the fixed motion and the declared distributions of noise and initial error.
 
+\newpage
+\section{Scenario MPC under independent and persistent loads}
+The nominal controller optimizes one prediction from the multiplicative EKF estimate. The scenario controller uses the same horizon \(H=24\), tracking weights, torque bounds, optimizer and fallback. For a commanded torque sequence \(u\), it propagates six predictions using the discrete rigid-body step \(F_h\), one for each constant disturbance \(d\in\mathcal D=\{\pm a_i e_i:i=1,2,3\}\), where \(a_i\) is the half-width for axis \(i\). If \(L\) denotes the nominal finite-horizon cost, the optimization is
+\[
+ \min_{|u_{k,i}|\le u_i^{\max}}\ \frac{1}{6}\sum_{d\in\mathcal D} L(x^{d},u),
+ \qquad x^{d}_{k+1}=F_h(x^{d}_k,u_k+d), \quad x^{d}_0=\hat x.
+\]
+The common input sequence is chosen before the realized disturbance is known. The controller applies the first command and replans at the next tick. Replacing the scenario set by one zero load recovers the nominal objective and constraints. Sign pairing gives \(\mathbb E[d]=0\), and summing the six outer products gives \(\mathbb E[dd^T]=\operatorname{diag}(a_i^2/3)\), which matches the one-tick covariance of independent uniform axis loads. The predictions model a held unknown load, while one evaluation condition draws a fresh load at every control tick.
+
+For each disturbance law, 12 held-out seeds pair the controllers on common initial conditions and exogenous draws. The independent verification reran the same 48 simulations and audited both archives against the saved trajectories, sensor draws and solver logs. Table~\ref{tab:scenario-mpc} uses the paired difference in hold RMSE, scenario minus nominal. For each law, the percentile interval resamples 12 whole paired differences with replacement 10,000 times and takes the 2.5th and 97.5th percentiles of the mean. These are descriptive pointwise intervals from 12 pairs. The replay uses the same seeds.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Paired hold RMSE changes in degrees and replay solve times in milliseconds. Timing pairs are nominal and scenario MPC. Each controller made 7,200 decisions per load condition in the replay.}
+\label{tab:scenario-mpc}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Load & Original & Replay & Replay 95\% interval & Median solve\\
+\midrule
+Independent & \(+0.002592\) & \(+0.001146\) & \([-0.001040,\,0.004484]\) & \(7.17,\ 14.07\)\\
+Constant & \(-0.000880\) & \(+0.005928\) & \([-0.026461,\,0.041434]\) & \(27.87,\ 35.20\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both replay intervals include zero, and scenario MPC had higher median solve time in both conditions. In each archive, both controllers settled in 12 of 12 independent-load trials and 2 of 12 constant-load trials. No applied torque exceeded the actuator limits. Under constant load, 225 nominal decisions and 892 scenario decisions exceeded 50\,ms in the replay. The deadline is checked after the solve, so a timing change can select a different fallback command and change the trajectory. The largest original-to-replay difference in individual hold RMSE was \(0.166^\circ\). These results concern this maneuver and these load distributions.
+
+The repository includes the \href{https://github.com/vsoet/geometric-estimation-control/blob/main/docs/attitude_stochastic_mpc.md}{protocol and reproduction commands}, the \href{https://github.com/vsoet/geometric-estimation-control/tree/main/results/attitude-stochastic-mpc}{original archive}, and the \href{https://github.com/vsoet/geometric-estimation-control/tree/main/results/attitude-stochastic-mpc-verification}{replay traces and audit}.
+
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{ukfm} M. Brossard, A. Barrau and S. Bonnabel. \emph{A Code for Unscented Kalman Filtering on Manifolds (UKF-M)}. Algorithms 1 and 2. \href{https://arxiv.org/abs/2002.00878}{arXiv:2002.00878}.
 \bibitem{sola} J. Sol\`a, J. Deray and D. Atchuthan. \emph{A micro Lie theory for state estimation in robotics}. Example 4 and Appendix D. \href{https://arxiv.org/abs/1812.01537}{arXiv:1812.01537}.

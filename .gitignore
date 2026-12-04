@@ -48,3 +48,5 @@ dist/
 /results/attitude-ukf/*.log
 !/results/attitude-closed-loop-evaluation/
 !/results/attitude-release/
+!/results/attitude-stochastic-mpc/
+!/results/attitude-stochastic-mpc-verification/

@@ -28,7 +28,7 @@ def predictor(inertia, dt):
 
 
 class NominalMPC:
-    def __init__(self, plant, reference, baseline, config, *, inject_failure=False):
+    def __init__(self, plant, reference, baseline, config, *, inject_failure=False, disturbance_paths=None):
         import casadi as ca
         self.reference = reference
         self.baseline = baseline
@@ -43,19 +43,25 @@ class NominalMPC:
         self.records = []
         u = ca.SX.sym("u", 3, self.n)
         p = ca.SX.sym("p", 12+15*self.n)
-        r = ca.reshape(p[:9], 3, 3)
-        w = p[9:12]
+        paths = (np.zeros((1, self.n, 3)) if disturbance_paths is None
+                 else np.asarray(disturbance_paths, dtype=float))
+        if (paths.ndim != 3 or paths.shape[1:] != (self.n, 3) or not len(paths)
+                or not np.isfinite(paths).all()):
+            raise ValueError("disturbance_paths must have shape (scenarios, horizon, 3)")
         step = predictor(plant["inertia_kg_m2"], self.dt)
         loss = 0
-        for k in range(self.n):
-            q = 12 + 15*k
-            rd, wd, ud = ca.reshape(p[q:q+9], 3, 3), p[q+9:q+12], p[q+12:q+15]
-            r, w = step(r, w, u[:, k])
-            e = r.T @ rd
-            stage = (config["attitude_weight"]/2 * ca.sumsqr(r-rd)
-                     + config["rate_weight"] * ca.sumsqr(w-e @ wd))
-            loss += stage * (config["terminal_multiplier"] if k == self.n-1 else 1)
-            loss += config["effort_weight"] * ca.sumsqr(u[:, k]-ud)
+        for path in paths:
+            r, w = ca.reshape(p[:9], 3, 3), p[9:12]
+            for k in range(self.n):
+                q = 12 + 15*k
+                rd, wd, ud = ca.reshape(p[q:q+9], 3, 3), p[q+9:q+12], p[q+12:q+15]
+                r, w = step(r, w, u[:, k] + ca.DM(path[k]))
+                e = r.T @ rd
+                stage = (config["attitude_weight"]/2 * ca.sumsqr(r-rd)
+                         + config["rate_weight"] * ca.sumsqr(w-e @ wd))
+                loss += stage * (config["terminal_multiplier"] if k == self.n-1 else 1)
+                loss += config["effort_weight"] * ca.sumsqr(u[:, k]-ud)
+        loss /= len(paths)
         nlp = dict(x=ca.vec(u), p=p, f=loss)
         options = dict(qpsol="qrqp", hessian_approximation="limited-memory",
                        max_iter=config["max_iterations"], tol_pr=config["tolerance"],
