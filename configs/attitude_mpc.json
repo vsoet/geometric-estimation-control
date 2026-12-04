@@ -1,0 +1,11 @@
+{
+  "horizon_steps": 24,
+  "attitude_weight": 70,
+  "rate_weight": 12,
+  "effort_weight": 0.25,
+  "terminal_multiplier": 5,
+  "max_iterations": 24,
+  "tolerance": 1e-7,
+  "deadline_ms": 50,
+  "forced_failure_tick": 2
+}

@@ -1,0 +1,67 @@
+{
+  "seed": 810861,
+  "outage_recovery_band_deg": 0.5,
+  "outage_recovery_dwell_s": 0.5,
+  "scenarios": {
+    "nominal_sensor": {
+      "initial_error_deg": [
+        3,
+        -2,
+        2
+      ],
+      "initial_rate_rad_s": [
+        0.012,
+        -0.007,
+        0.009
+      ],
+      "disturbance_half_width_nm": [
+        0.003,
+        0.003,
+        0.002
+      ],
+      "bias_multiplier": 1,
+      "outage_s": null
+    },
+    "slew_outage": {
+      "initial_error_deg": [
+        3,
+        -2,
+        2
+      ],
+      "initial_rate_rad_s": [
+        0.012,
+        -0.007,
+        0.009
+      ],
+      "disturbance_half_width_nm": [
+        0.003,
+        0.003,
+        0.002
+      ],
+      "bias_multiplier": 1,
+      "outage_s": [
+        2,
+        4
+      ]
+    },
+    "bias_mismatch": {
+      "initial_error_deg": [
+        3,
+        -2,
+        2
+      ],
+      "initial_rate_rad_s": [
+        0.012,
+        -0.007,
+        0.009
+      ],
+      "disturbance_half_width_nm": [
+        0.003,
+        0.003,
+        0.002
+      ],
+      "bias_multiplier": 10,
+      "outage_s": null
+    }
+  }
+}

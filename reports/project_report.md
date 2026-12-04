@@ -1,5 +1,40 @@
 # Project report — 4 December 2026
 
+## Milestone 6 — closed-loop pointing with estimated state
+
+All **72 held-out simulations** met the settling criterion and respected the applied torque limits. The multiplicative EKF and manifold UKF produced nearly identical pointing errors. With either estimator, nominal MPC invoked the proportional–derivative (PD) fallback on **9.14–9.85%** of decisions per condition, compared with **0.10%** with exact-state feedback. [Closed-loop protocol and results](../docs/attitude_closed_loop.md) · [Run archive](../results/attitude-closed-loop-evaluation/)
+
+### Held-out comparison
+
+The plant performs a 30° slew over six seconds and then holds for 24 seconds. The same 24-step constrained controller receives exact simulated attitude and rate, a multiplicative EKF estimate, or a manifold UKF estimate. For each of eight held-out seeds, the three methods share the initial plant state and exogenous draws. Measurements are generated from each method's own trajectory, since feedback changes the applied torque and future state. The gyro runs at 100 Hz, orientation is observed at up to 5 Hz, and the controller runs at 20 Hz. [Controller formulation](../docs/attitude_mpc.md) · [Evaluation configuration](../configs/attitude_closed_loop_evaluation.json)
+
+Hold RMSE uses the principal angle between the simulated plant and the reference at the 100 Hz scoring ticks from 6 to 30 seconds, inclusive. Each table entry averages eight per-run scores or sums the corresponding fallback decisions. Settling requires entering a 2° band within three seconds after the slew, followed by a one-second dwell on the scoring grid.
+
+| Sensor scenario | Hold RMSE (°), exact / EKF / UKF | Fallback decisions out of 4,800, exact / EKF / UKF |
+|---|---:|---:|
+| Nominal | 0.5724 / 0.7432 / 0.7432 | 5 / 444 / 439 |
+| Orientation outage, 2–4 s | 0.5724 / 0.8145 / 0.8145 | 5 / 447 / 447 |
+| Tenfold true gyro-bias drift | 0.5724 / 1.0260 / 1.0255 | 5 / 473 / 443 |
+
+The largest absolute paired mean UKF-minus-EKF difference in hold RMSE was **0.00044°** under tenfold bias drift. Its pointwise 95% interval was [−0.00151°, 0.00063°]. All three pointwise intervals lay inside the configured ±0.01° practical margin. In the bias-mismatch scenario, EKF feedback increased mean hold RMSE by **0.454°** relative to exact-state feedback (paired interval [0.181°, 0.726°]). Each interval uses the Student quantile and the standard error of eight within-seed differences. The scope is one simulated maneuver and eight held-out seeds. [Paired estimates and uncertainty](../results/attitude-closed-loop-evaluation/summary.json)
+
+After orientation readings resumed, both estimators took **0.825 s** on average to recover to their estimator error band. The physical plant took **3.454 s** on average in those estimated-state runs to recover to the same angular band around the reference. Recovery is measured from sensor return to the start of a full 0.5 s dwell within 0.5° on the sampled grid. All recorded fallbacks were solver iteration-limit events. Three estimated-state decisions also exceeded 50 ms, and all three already invoked fallback. [Per-trial metrics](../results/attitude-closed-loop-evaluation/trials.jsonl) · [Example trajectories and solver logs](../results/attitude-closed-loop-evaluation/first-seed/)
+
+### Verification and reproduction
+
+All 158 tests passed. The archived summary and table regenerate exactly from the 72 trial records. The nine first-seed traces include the simulated plant, measurements, applied torque and per-decision solver status. The archived serial evaluation took about 7.5 minutes on the project laptop with CasADi 3.7.2. Solver timing and resulting fallback decisions can vary with machine load. [Saved run metadata](../results/attitude-closed-loop-evaluation/run.json)
+
+From the repository root with the project installed, use a fresh output directory.
+
+```powershell
+python -m pip install -r requirements-mpc.txt
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+python -m geometric_estimation.experiments.attitude_closed_loop_evaluation --output results/my-closed-loop-evaluation
+python -m pytest -q
+```
+
 ## Milestone 4 — does unscented prediction improve attitude estimation?
 
 On the verified 30° slew and hold, the manifold UKF and multiplicative EKF gave almost identical estimates. Their largest mean attitude RMSE difference was **0.0000125°**, during an orientation outage in the slew. The approximate paired 95% interval there was [0.0000101°, 0.0000148°], below the prespecified practical threshold of 0.01°. In contrast, starting the filters 60° from the true attitude gave the UKF a **0.1044°** mean advantage over the coordinate EKF (paired 95% interval for the reduction [0.0994°, 0.1094°]). The multiplicative EKF achieved essentially the same reduction. [Update derivations](../docs/attitude_ukf.md) · [Protocol frozen before evaluation](../docs/attitude_ukf_protocol.md)

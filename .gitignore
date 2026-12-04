@@ -45,3 +45,5 @@ dist/
 !/results/sensors-saved/scoring-bias.npz
 !/results/sensors-slew-hold/scoring-bias.npz
 !/results/attitude-ukf/
+/results/attitude-ukf/*.log
+!/results/attitude-closed-loop-evaluation/

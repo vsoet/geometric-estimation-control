@@ -1,0 +1,52 @@
+{
+  "slew_s": 6,
+  "kp_nm_per_rad": [
+    1.8,
+    2.3,
+    3.1
+  ],
+  "kd_nm_s_per_rad": [
+    3.6,
+    4.6,
+    6.2
+  ],
+  "settle_band_deg": 2,
+  "settle_dwell_s": 1,
+  "settle_deadline_s": 3,
+  "scenarios": {
+    "nominal": {
+      "initial_error_deg": [
+        0,
+        0,
+        0
+      ],
+      "initial_rate_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "disturbance_nm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "perturbed": {
+      "initial_error_deg": [
+        6,
+        -4,
+        3
+      ],
+      "initial_rate_rad_s": [
+        0.025,
+        -0.02,
+        0.015
+      ],
+      "disturbance_nm": [
+        0.003,
+        -0.003,
+        0.002
+      ]
+    }
+  }
+}

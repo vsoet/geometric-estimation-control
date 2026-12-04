@@ -2,11 +2,23 @@
 
 Updated 4 December 2026 (Europe/Berlin).
 
+## Milestone 6 complete: held-out estimated-state feedback
+
+All 72 simulations across eight held-out seeds passed the settling and applied-limit checks. The EKF and UKF tracked practically identically. Both used PD fallback at about 9–10% of decisions, versus 0.1% for exact-state MPC. Bias mismatch increased estimated-state hold error. The full suite passed 158 tests. Milestone 7 is the reproducible release. [Project report](../reports/project_report.md) · [Closed-loop results](attitude_closed_loop.md) · [Run archive](../results/attitude-closed-loop-evaluation/)
+
+## Archived handoff: closed-loop estimated-state pilot
+
+The one-seed pilot compared exact-state, multiplicative EKF and UKF feedback across the same three scenarios. All nine runs passed the settling and actuator checks. The estimated-state runs logged solver fallbacks. [Pilot comparison](attitude_closed_loop.md#first-run-results)
+
+## Archived handoff: exact-state pointing and nominal MPC
+
+Milestone 5 is verified for the simulation-only pilot. The 24-step constrained MPC met the settling target in both cases; PD had lower perturbed hold RMSE (0.137 vs 0.993 degrees) and used less effort. A deliberately failed real solver call invoked PD and the run then resumed MPC, with no applied torque-limit violations. All 155 tests passed. See the [MPC comparison](attitude_mpc.md) and [PD baseline](attitude_pointing_baseline.md). Full pilot outputs are local in `results/attitude-mpc-comparison/`.
+
 ## Published milestone 4 — manifold UKF and paired evaluation
 
 All three filters completed 1,000 held-out seeds in each of five conditions. The largest mean UKF–multiplicative EKF attitude RMSE difference was 0.0000125°. Tenfold bias drift reduced UKF nominal 95% joint ellipsoid coverage from 98.29% to 3.46%. The UKF derivation, raw trial metrics, warmed serial timing and working paper are public. [Report and reproduction commands](../reports/project_report.md) · [Filter derivation](attitude_ukf.md)
 
-## Archived handoff — attitude EKF baselines
+## Archived handoff: attitude EKF baselines
 
 Attitude milestone 3 is complete locally. A coordinate EKF with modified Rodrigues parameters and a right-multiplicative error-state EKF ran on all six saved logs. All twelve runs completed 3,001 posterior events. Their paired attitude RMSE differences were 0.000083°–0.000190° (rounded), with the multiplicative EKF lower on each log. These are two trajectories with shared draws. [Project report and reproduction commands](../reports/project_report.md) · [Per-log metrics](../results/attitude-ekf/metrics.json)
 

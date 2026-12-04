@@ -1,0 +1,326 @@
+{
+  "attitude_truth": {
+    "seed": 41307,
+    "control_intervals": 600,
+    "control_period_s": 0.05,
+    "audit_samples_per_interval": 5,
+    "truth_substeps_per_interval": 20,
+    "inertia_kg_m2": [
+      [
+        1.8,
+        0,
+        0
+      ],
+      [
+        0,
+        2.3,
+        0
+      ],
+      [
+        0,
+        0,
+        3.1
+      ]
+    ],
+    "initial_rotation_vector_rad": [
+      0.22,
+      -0.17,
+      0.31
+    ],
+    "initial_rate_rad_s": [
+      0.08,
+      -0.04,
+      0.06
+    ],
+    "command_amplitude_nm": [
+      0.16,
+      0.12,
+      0.1
+    ],
+    "command_frequency_rad_s": [
+      0.55,
+      0.83,
+      1.31
+    ],
+    "command_phase_rad": [
+      0.1,
+      0.7,
+      -0.4
+    ],
+    "axis_limits_nm": [
+      0.12,
+      0.1,
+      0.08
+    ],
+    "disturbance_half_width_nm": [
+      0.003,
+      0.003,
+      0.002
+    ],
+    "max_attitude_difference_rad": 1e-05,
+    "max_rate_difference_rad_s": 1e-06,
+    "max_group_defect": 1e-12
+  },
+  "attitude_sensors": {
+    "seed": 80921,
+    "truth_hz": 400,
+    "gyro_hz": 100,
+    "orientation_hz": 5,
+    "orientation_phase_ticks": 0,
+    "gyro_std_rad_s": [
+      0.003,
+      0.003,
+      0.004
+    ],
+    "orientation_std_rad": [
+      0.01,
+      0.01,
+      0.01
+    ],
+    "initial_bias_mean_rad_s": [
+      0,
+      0,
+      0
+    ],
+    "initial_bias_std_rad_s": [
+      0.012,
+      0.012,
+      0.012
+    ],
+    "bias_increment_std_rad_s": [
+      2e-05,
+      2e-05,
+      2e-05
+    ],
+    "slew_hold": {
+      "angle_deg": 30,
+      "duration_s": 6,
+      "torque_ramp_s": 0.25
+    },
+    "orientation_outages_ticks": {
+      "nominal": [],
+      "early": [
+        [
+          800,
+          1600
+        ]
+      ],
+      "late": [
+        [
+          4800,
+          5600
+        ]
+      ]
+    }
+  },
+  "attitude_ekf": {
+    "inertia_kg_m2": [
+      [
+        1.8,
+        0,
+        0
+      ],
+      [
+        0,
+        2.3,
+        0
+      ],
+      [
+        0,
+        0,
+        3.1
+      ]
+    ],
+    "prior_rotation_vector_rad": [
+      0.18,
+      -0.12,
+      0.24
+    ],
+    "prior_rate_rad_s": [
+      0,
+      0,
+      0
+    ],
+    "prior_bias_rad_s": [
+      0,
+      0,
+      0
+    ],
+    "prior_std": [
+      0.1,
+      0.1,
+      0.1,
+      0.12,
+      0.12,
+      0.12,
+      0.012,
+      0.012,
+      0.012
+    ],
+    "torque_half_width_nm": [
+      0.003,
+      0.003,
+      0.002
+    ],
+    "torque_hold_s": 0.05,
+    "gyro_std_rad_s": [
+      0.003,
+      0.003,
+      0.004
+    ],
+    "orientation_std_rad": [
+      0.01,
+      0.01,
+      0.01
+    ],
+    "bias_increment_std_rad_s": [
+      2e-05,
+      2e-05,
+      2e-05
+    ]
+  },
+  "attitude_pointing_baseline": {
+    "slew_s": 6,
+    "kp_nm_per_rad": [
+      1.8,
+      2.3,
+      3.1
+    ],
+    "kd_nm_s_per_rad": [
+      3.6,
+      4.6,
+      6.2
+    ],
+    "settle_band_deg": 2,
+    "settle_dwell_s": 1,
+    "settle_deadline_s": 3,
+    "scenarios": {
+      "nominal": {
+        "initial_error_deg": [
+          0,
+          0,
+          0
+        ],
+        "initial_rate_rad_s": [
+          0,
+          0,
+          0
+        ],
+        "disturbance_nm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "perturbed": {
+        "initial_error_deg": [
+          6,
+          -4,
+          3
+        ],
+        "initial_rate_rad_s": [
+          0.025,
+          -0.02,
+          0.015
+        ],
+        "disturbance_nm": [
+          0.003,
+          -0.003,
+          0.002
+        ]
+      }
+    }
+  },
+  "attitude_mpc": {
+    "horizon_steps": 24,
+    "attitude_weight": 70,
+    "rate_weight": 12,
+    "effort_weight": 0.25,
+    "terminal_multiplier": 5,
+    "max_iterations": 24,
+    "tolerance": 1e-07,
+    "deadline_ms": 50,
+    "forced_failure_tick": 2
+  },
+  "attitude_closed_loop": {
+    "seed": 810861,
+    "outage_recovery_band_deg": 0.5,
+    "outage_recovery_dwell_s": 0.5,
+    "scenarios": {
+      "nominal_sensor": {
+        "initial_error_deg": [
+          3,
+          -2,
+          2
+        ],
+        "initial_rate_rad_s": [
+          0.012,
+          -0.007,
+          0.009
+        ],
+        "disturbance_half_width_nm": [
+          0.003,
+          0.003,
+          0.002
+        ],
+        "bias_multiplier": 1,
+        "outage_s": null
+      },
+      "slew_outage": {
+        "initial_error_deg": [
+          3,
+          -2,
+          2
+        ],
+        "initial_rate_rad_s": [
+          0.012,
+          -0.007,
+          0.009
+        ],
+        "disturbance_half_width_nm": [
+          0.003,
+          0.003,
+          0.002
+        ],
+        "bias_multiplier": 1,
+        "outage_s": [
+          2,
+          4
+        ]
+      },
+      "bias_mismatch": {
+        "initial_error_deg": [
+          3,
+          -2,
+          2
+        ],
+        "initial_rate_rad_s": [
+          0.012,
+          -0.007,
+          0.009
+        ],
+        "disturbance_half_width_nm": [
+          0.003,
+          0.003,
+          0.002
+        ],
+        "bias_multiplier": 10,
+        "outage_s": null
+      }
+    }
+  },
+  "attitude_closed_loop_evaluation": {
+    "seeds": [
+      941200,
+      941201,
+      941202,
+      941203,
+      941204,
+      941205,
+      941206,
+      941207
+    ],
+    "primary_metric": "hold_rmse_deg",
+    "descriptive_practical_margin_deg": 0.01
+  }
+}

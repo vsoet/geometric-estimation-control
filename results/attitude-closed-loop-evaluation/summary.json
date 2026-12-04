@@ -1,0 +1,1649 @@
+{
+  "nominal_sensor": {
+    "methods": {
+      "exact": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 5
+        },
+        "decisions": 4800,
+        "late_decisions": 0,
+        "trials_with_fallback": 1,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 0.5723992568976406,
+            "ci95": [
+              0.561683552045569,
+              0.5831149617497122
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.2266100489070766,
+            "ci95": [
+              2.2172750358553146,
+              2.2359450619588386
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.001966991268348696,
+            "ci95": [
+              0.001275819768061194,
+              0.0026581627686361985
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.1323792902771573,
+            "ci95": [
+              0.1317659340114046,
+              0.13299264654291001
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.01,
+            "ci95": [
+              0.9863537574840722,
+              1.0336462425159278
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimation_rmse_deg": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 13.250475249105872,
+            "ci95": [
+              12.74119699761198,
+              13.759753500599764
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.0010416666666666667,
+            "ci95": [
+              -0.00142148359540915,
+              0.003504816928742483
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "multiplicative": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 444
+        },
+        "decisions": 4800,
+        "late_decisions": 0,
+        "trials_with_fallback": 8,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 0.7432237269657342,
+            "ci95": [
+              0.5209303802270172,
+              0.9655170737044513
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.546369872856464,
+            "ci95": [
+              2.1115380661451595,
+              2.9812016795677683
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.1760320162270031,
+            "ci95": [
+              0.12272291768678584,
+              0.22934111476722036
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.15049907698145132,
+            "ci95": [
+              0.14017385982063962,
+              0.160824294142263
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.07625,
+            "ci95": [
+              0.4572889535676419,
+              1.695211046432358
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimation_rmse_deg": {
+            "n": 8,
+            "mean": 0.31589287524672227,
+            "ci95": [
+              0.27469683503056924,
+              0.3570889154628753
+            ]
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 32.13387474798764,
+            "ci95": [
+              27.495920841399716,
+              36.771828654575565
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.0925,
+            "ci95": [
+              0.0651550697811248,
+              0.1198449302188752
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "ukf": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 439
+        },
+        "decisions": 4800,
+        "late_decisions": 0,
+        "trials_with_fallback": 8,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 0.7431921354437889,
+            "ci95": [
+              0.520842291375327,
+              0.9655419795122508
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.546373739133342,
+            "ci95": [
+              2.111542432636454,
+              2.9812050456302304
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.17602947408983233,
+            "ci95": [
+              0.12271971129113249,
+              0.22933923688853217
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.15049589211869635,
+            "ci95": [
+              0.14016253342706358,
+              0.16082925081032912
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.07625,
+            "ci95": [
+              0.4572889535676419,
+              1.695211046432358
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimation_rmse_deg": {
+            "n": 8,
+            "mean": 0.31589310737684506,
+            "ci95": [
+              0.2746993644052535,
+              0.3570868503484366
+            ]
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 31.814059500857176,
+            "ci95": [
+              27.074463856251093,
+              36.55365514546326
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.09145833333333334,
+            "ci95": [
+              0.06353690429853567,
+              0.119379762368131
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "paired": {
+      "multiplicative_minus_exact": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": 0.1708244700680937,
+          "ci95": [
+            -0.05526048734011357,
+            0.396909427476301
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 0.31975982394938707,
+          "ci95": [
+            -0.11799377413795342,
+            0.7575134220367276
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": 0.17406502495865442,
+          "ci95": [
+            0.12129723243922472,
+            0.22683281747808412
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.018119786704293993,
+          "ci95": [
+            0.007877788974914968,
+            0.02836178443367302
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.06624999999999998,
+          "ci95": [
+            -0.5585393162903918,
+            0.6910393162903918
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": 18.88339949888177,
+          "ci95": [
+            14.184472292237684,
+            23.58232670552585
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": 0.09145833333333334,
+          "ci95": [
+            0.06392703076063533,
+            0.11898963590603134
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ukf_minus_exact": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": 0.17079287854614839,
+          "ci95": [
+            -0.05534888977135166,
+            0.39693464686364843
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 0.3197636902262656,
+          "ci95": [
+            -0.11798942201207685,
+            0.7575168024646081
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": 0.17406248282148362,
+          "ci95": [
+            0.12129403864856944,
+            0.2268309269943978
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.01811660184153904,
+          "ci95": [
+            0.007867528199631133,
+            0.028365675483446946
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.06624999999999998,
+          "ci95": [
+            -0.5585393162903918,
+            0.6910393162903918
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": 18.56358425175131,
+          "ci95": [
+            13.650936000855719,
+            23.476232502646898
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": 0.09041666666666667,
+          "ci95": [
+            0.06224492153923083,
+            0.11858841179410251
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ukf_minus_multiplicative": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": -3.159152194531778e-05,
+          "ci95": [
+            -0.00013718935006286175,
+            7.400630617222617e-05
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 3.866276878511377e-06,
+          "ci95": [
+            1.587649779720569e-06,
+            6.144903977302184e-06
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": -2.542137170793296e-06,
+          "ci95": [
+            -6.32520002996685e-06,
+            1.2409256883802584e-06
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": -3.1848627549541098e-06,
+          "ci95": [
+            -2.558645153399958e-05,
+            1.921672602409136e-05
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 8,
+          "mean": 2.3213012279033052e-07,
+          "ci95": [
+            -6.514064231721266e-06,
+            6.978324477301927e-06
+          ]
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": -0.31981524713046294,
+          "ci95": [
+            -1.5465906933198903,
+            0.9069601990589644
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": -0.0010416666666666664,
+          "ci95": [
+            -0.0026966187641548067,
+            0.0006132854308214741
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "slew_outage": {
+    "methods": {
+      "exact": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 5
+        },
+        "decisions": 4800,
+        "late_decisions": 0,
+        "trials_with_fallback": 1,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 0.5723992568976406,
+            "ci95": [
+              0.561683552045569,
+              0.5831149617497122
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.2266100489070766,
+            "ci95": [
+              2.2172750358553146,
+              2.2359450619588386
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.001966991268348696,
+            "ci95": [
+              0.001275819768061194,
+              0.0026581627686361985
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.1323792902771573,
+            "ci95": [
+              0.1317659340114046,
+              0.13299264654291001
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.01,
+            "ci95": [
+              0.9863537574840722,
+              1.0336462425159278
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 8,
+            "mean": 3.7249999999999996,
+            "ci95": [
+              3.6814443071678022,
+              3.768555692832197
+            ]
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimation_rmse_deg": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 13.27141512369053,
+            "ci95": [
+              12.752175518534166,
+              13.790654728846892
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.0010416666666666667,
+            "ci95": [
+              -0.00142148359540915,
+              0.003504816928742483
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "multiplicative": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 447
+        },
+        "decisions": 4800,
+        "late_decisions": 1,
+        "trials_with_fallback": 8,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 0.8145260392424273,
+            "ci95": [
+              0.48390392942917704,
+              1.1451481490556774
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.6094928600747305,
+            "ci95": [
+              2.167246624810627,
+              3.051739095338834
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.17706475723133513,
+            "ci95": [
+              0.12320862828811248,
+              0.2309208861745578
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.15640061007313863,
+            "ci95": [
+              0.14254229362756105,
+              0.1702589265187162
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.14125,
+            "ci95": [
+              0.4373814144586107,
+              1.8451185855413894
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 8,
+            "mean": 3.45375,
+            "ci95": [
+              1.9572095831522573,
+              4.950290416847743
+            ]
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 8,
+            "mean": 0.825,
+            "ci95": [
+              0.32388532560935157,
+              1.3261146743906482
+            ]
+          },
+          "estimation_rmse_deg": {
+            "n": 8,
+            "mean": 0.36762070270374503,
+            "ci95": [
+              0.3138111524274689,
+              0.4214302529800212
+            ]
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 30.4197038735856,
+            "ci95": [
+              24.92741621817919,
+              35.91199152899201
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.09312500000000001,
+            "ci95": [
+              0.06946190264105917,
+              0.11678809735894086
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.00020833333333333335,
+            "ci95": [
+              -0.00028429671908183007,
+              0.0007009633857484968
+            ]
+          }
+        }
+      },
+      "ukf": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 447
+        },
+        "decisions": 4800,
+        "late_decisions": 1,
+        "trials_with_fallback": 8,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 0.8144797406306024,
+            "ci95": [
+              0.4839791242315891,
+              1.1449803570296155
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.609459552315171,
+            "ci95": [
+              2.1672014276182665,
+              3.0517176770120757
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.17753200147763604,
+            "ci95": [
+              0.12325576228559894,
+              0.23180824066967315
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.1565171526747755,
+            "ci95": [
+              0.14260433083068572,
+              0.1704299745188653
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.14125,
+            "ci95": [
+              0.4373814144586107,
+              1.8451185855413894
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 8,
+            "mean": 3.45375,
+            "ci95": [
+              1.9572095831522573,
+              4.950290416847743
+            ]
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 8,
+            "mean": 0.825,
+            "ci95": [
+              0.32388532560935157,
+              1.3261146743906482
+            ]
+          },
+          "estimation_rmse_deg": {
+            "n": 8,
+            "mean": 0.3676026898659371,
+            "ci95": [
+              0.3137920519382877,
+              0.4214133277935865
+            ]
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 29.701414002111044,
+            "ci95": [
+              25.078221356347402,
+              34.32460664787469
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.093125,
+            "ci95": [
+              0.06907822242282921,
+              0.11717177757717079
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.00020833333333333335,
+            "ci95": [
+              -0.00028429671908183007,
+              0.0007009633857484968
+            ]
+          }
+        }
+      }
+    },
+    "paired": {
+      "multiplicative_minus_exact": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": 0.24212678234478663,
+          "ci95": [
+            -0.09400143215751089,
+            0.5782549968470841
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 0.3828828111676541,
+          "ci95": [
+            -0.06258101539574384,
+            0.828346637731052
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": 0.17509776596298643,
+          "ci95": [
+            0.12176292042316109,
+            0.22843261150281177
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.02402131979598131,
+          "ci95": [
+            0.010116051126591488,
+            0.037926588465371135
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.13125,
+          "ci95": [
+            -0.578481153469967,
+            0.8409811534699669
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 8,
+          "mean": -0.27125000000000005,
+          "ci95": [
+            -1.7570266715613168,
+            1.2145266715613168
+          ]
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": 17.14828874989507,
+          "ci95": [
+            11.8483322889097,
+            22.448245210880437
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": 0.09208333333333334,
+          "ci95": [
+            0.07011844032966445,
+            0.11404822633700222
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.00020833333333333335,
+          "ci95": [
+            -0.00028429671908183007,
+            0.0007009633857484968
+          ]
+        }
+      },
+      "ukf_minus_exact": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": 0.24208048373296182,
+          "ci95": [
+            -0.09392704474602254,
+            0.5780880122119462
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 0.3828495034080946,
+          "ci95": [
+            -0.06262599461428092,
+            0.8283250014304702
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": 0.17556501020928733,
+          "ci95": [
+            0.12180722014087446,
+            0.2293228002777002
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.024137862397618167,
+          "ci95": [
+            0.010181592233352552,
+            0.03809413256188378
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.13125,
+          "ci95": [
+            -0.578481153469967,
+            0.8409811534699669
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 8,
+          "mean": -0.27125000000000005,
+          "ci95": [
+            -1.7570266715613168,
+            1.2145266715613168
+          ]
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": 16.429998878420513,
+          "ci95": [
+            12.04339650549212,
+            20.816601251348906
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": 0.09208333333333334,
+          "ci95": [
+            0.06964373896243795,
+            0.11452292770422873
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.00020833333333333335,
+          "ci95": [
+            -0.00028429671908183007,
+            0.0007009633857484968
+          ]
+        }
+      },
+      "ukf_minus_multiplicative": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": -4.6298611824820146e-05,
+          "ci95": [
+            -0.00030777984808138127,
+            0.00021518262443174097
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": -3.330775955950882e-05,
+          "ci95": [
+            -7.479047536594112e-05,
+            8.174956246923476e-06
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": 0.0004672442463009262,
+          "ci95": [
+            -0.0006566007567076081,
+            0.0015910892493094604
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.00011654260163685565,
+          "ci95": [
+            -0.00015888027952336384,
+            0.00039196548279707514
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "estimation_rmse_deg": {
+          "n": 8,
+          "mean": -1.8012837807945825e-05,
+          "ci95": [
+            -4.6644728365052377e-05,
+            1.0619052749160726e-05
+          ]
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": -0.71828987147456,
+          "ci95": [
+            -2.1810982004900055,
+            0.7445184575408856
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": -3.469446951953614e-18,
+          "ci95": [
+            -0.0066615741568929205,
+            0.0066615741568929136
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "bias_mismatch": {
+    "methods": {
+      "exact": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 5
+        },
+        "decisions": 4800,
+        "late_decisions": 0,
+        "trials_with_fallback": 1,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 0.5723992568976406,
+            "ci95": [
+              0.561683552045569,
+              0.5831149617497122
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.2266100489070766,
+            "ci95": [
+              2.2172750358553146,
+              2.2359450619588386
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.001966991268348696,
+            "ci95": [
+              0.001275819768061194,
+              0.0026581627686361985
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.1323792902771573,
+            "ci95": [
+              0.1317659340114046,
+              0.13299264654291001
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.01,
+            "ci95": [
+              0.9863537574840722,
+              1.0336462425159278
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimation_rmse_deg": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 13.103361501161995,
+            "ci95": [
+              12.530929769527967,
+              13.675793232796023
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.0010416666666666667,
+            "ci95": [
+              -0.00142148359540915,
+              0.003504816928742483
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "multiplicative": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 473
+        },
+        "decisions": 4800,
+        "late_decisions": 1,
+        "trials_with_fallback": 8,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 1.0259749448095203,
+            "ci95": [
+              0.7559178423799859,
+              1.2960320472390547
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.636422977209164,
+            "ci95": [
+              2.207783298930295,
+              3.065062655488033
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.522203131565576,
+            "ci95": [
+              0.38305627398556263,
+              0.6613499891455893
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.15349004121329418,
+            "ci95": [
+              0.14187518000766552,
+              0.16510490241892284
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.32625,
+            "ci95": [
+              0.7130423517245106,
+              1.9394576482754893
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimation_rmse_deg": {
+            "n": 8,
+            "mean": 0.5722052453133599,
+            "ci95": [
+              0.5016538125924079,
+              0.6427566780343119
+            ]
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 31.40787475048454,
+            "ci95": [
+              27.12904767813457,
+              35.686701822834515
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.09854166666666667,
+            "ci95": [
+              0.07384620517781268,
+              0.12323712815552065
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.00020833333333333335,
+            "ci95": [
+              -0.00028429671908183007,
+              0.0007009633857484968
+            ]
+          }
+        }
+      },
+      "ukf": {
+        "trials": 8,
+        "complete": 8,
+        "failed": 0,
+        "settling_success": 8,
+        "applied_limit_violations": 0,
+        "solver_fallbacks": {
+          "Maximum_Iterations_Exceeded": 443
+        },
+        "decisions": 4800,
+        "late_decisions": 0,
+        "trials_with_fallback": 8,
+        "metrics": {
+          "hold_rmse_deg": {
+            "n": 8,
+            "mean": 1.0255367794400794,
+            "ci95": [
+              0.7558062058641186,
+              1.2952673530160401
+            ]
+          },
+          "slew_rmse_deg": {
+            "n": 8,
+            "mean": 2.6364269967055165,
+            "ci95": [
+              2.207787381927459,
+              3.065066611483574
+            ]
+          },
+          "terminal_error_deg": {
+            "n": 8,
+            "mean": 0.5221985884564311,
+            "ci95": [
+              0.3830462220012518,
+              0.6613509549116103
+            ]
+          },
+          "effort_nm2_s": {
+            "n": 8,
+            "mean": 0.15365460042253265,
+            "ci95": [
+              0.1418319764385029,
+              0.1654772244065624
+            ]
+          },
+          "settle_after_slew_s": {
+            "n": 8,
+            "mean": 1.32625,
+            "ci95": [
+              0.7130423517245106,
+              1.9394576482754893
+            ]
+          },
+          "pointing_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimator_recovery_after_outage_s": {
+            "n": 0,
+            "mean": null,
+            "ci95": null
+          },
+          "estimation_rmse_deg": {
+            "n": 8,
+            "mean": 0.5722103191778702,
+            "ci95": [
+              0.5016546879084578,
+              0.6427659504472827
+            ]
+          },
+          "decision_p99_ms": {
+            "n": 8,
+            "mean": 29.855483500568873,
+            "ci95": [
+              25.55631666026498,
+              34.15465034087277
+            ]
+          },
+          "fallback_fraction": {
+            "n": 8,
+            "mean": 0.09229166666666666,
+            "ci95": [
+              0.0678956407761063,
+              0.11668769255722702
+            ]
+          },
+          "late_decision_fraction": {
+            "n": 8,
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "paired": {
+      "multiplicative_minus_exact": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": 0.45357568791187974,
+          "ci95": [
+            0.1810176329191125,
+            0.726133742904647
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 0.40981292830208715,
+          "ci95": [
+            -0.02162568532624154,
+            0.8412515419304158
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": 0.5202361402972273,
+          "ci95": [
+            0.3807799541102923,
+            0.6596923264841623
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.02111075093613687,
+          "ci95": [
+            0.00956140243082141,
+            0.03266009944145233
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.31625,
+          "ci95": [
+            -0.3021623345114072,
+            0.9346623345114071
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": 18.30451324932255,
+          "ci95": [
+            13.78301268030037,
+            22.82601381834473
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": 0.0975,
+          "ci95": [
+            0.07206796289399046,
+            0.12293203710600954
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.00020833333333333335,
+          "ci95": [
+            -0.00028429671908183007,
+            0.0007009633857484968
+          ]
+        }
+      },
+      "ukf_minus_exact": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": 0.45313752254243866,
+          "ci95": [
+            0.18093953325890466,
+            0.7253355118259727
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 0.4098169477984402,
+          "ci95": [
+            -0.021621621917004452,
+            0.8412555175138848
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": 0.5202315971880822,
+          "ci95": [
+            0.38076987844962096,
+            0.6596933159265435
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.021275310145375325,
+          "ci95": [
+            0.009508914292956647,
+            0.033041705997794005
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.31625,
+          "ci95": [
+            -0.3021623345114072,
+            0.9346623345114071
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": 16.75212199940688,
+          "ci95": [
+            12.181541699125688,
+            21.322702299688075
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": 0.09125,
+          "ci95": [
+            0.06626077133132097,
+            0.11623922866867903
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ukf_minus_multiplicative": {
+        "hold_rmse_deg": {
+          "n": 8,
+          "mean": -0.0004381653694410792,
+          "ci95": [
+            -0.0015067524265378563,
+            0.0006304216876556979
+          ]
+        },
+        "slew_rmse_deg": {
+          "n": 8,
+          "mean": 4.019496353036001e-06,
+          "ci95": [
+            -4.0978733219726897e-07,
+            8.44878003826927e-06
+          ]
+        },
+        "terminal_error_deg": {
+          "n": 8,
+          "mean": -4.543109145008217e-06,
+          "ci95": [
+            -1.666904236089818e-05,
+            7.582824070881745e-06
+          ]
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "mean": 0.00016455920923845457,
+          "ci95": [
+            -0.0002274788997590261,
+            0.0005565973182359353
+          ]
+        },
+        "settle_after_slew_s": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pointing_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimator_recovery_after_outage_s": {
+          "n": 0,
+          "mean": null,
+          "ci95": null
+        },
+        "estimation_rmse_deg": {
+          "n": 8,
+          "mean": 5.073864510297954e-06,
+          "ci95": [
+            -3.157495817104403e-06,
+            1.3305224837700311e-05
+          ]
+        },
+        "decision_p99_ms": {
+          "n": 8,
+          "mean": -1.5523912499156696,
+          "ci95": [
+            -6.0464206059018855,
+            2.9416381060705463
+          ]
+        },
+        "fallback_fraction": {
+          "n": 8,
+          "mean": -0.00625,
+          "ci95": [
+            -0.020474254812589954,
+            0.007974254812589954
+          ]
+        },
+        "late_decision_fraction": {
+          "n": 8,
+          "mean": -0.00020833333333333335,
+          "ci95": [
+            -0.0007009633857484968,
+            0.00028429671908183007
+          ]
+        }
+      }
+    }
+  }
+}
