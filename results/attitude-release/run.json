@@ -1,0 +1,35 @@
+{
+  "seeds": [
+    941200,
+    941201,
+    941202,
+    941203,
+    941204,
+    941205,
+    941206,
+    941207
+  ],
+  "rows": 72,
+  "cases": [
+    "nominal_sensor",
+    "slew_outage",
+    "bias_mismatch"
+  ],
+  "methods": [
+    "exact",
+    "multiplicative",
+    "ukf"
+  ],
+  "serial": true,
+  "casadi": "3.7.2",
+  "elapsed_s": 494.4107401000001,
+  "config_sha256": {
+    "attitude_truth": "9b9f9d24a3de91e249c4db75e7f59848d77f39510668d0a3edb6d21bce5a713c",
+    "attitude_sensors": "9dff40a69447e75749459ad72c0dc99623cacca72f2b84edf35599b174a32475",
+    "attitude_ekf": "d68f68e76a648c4435470c7bbdd6a6eb3381f0ac560d9d7c81148e3cb3def699",
+    "attitude_pointing_baseline": "92b02a8336a9c9724c64680d3b668136d64ddc22c422d6fffb8167de19edb5a6",
+    "attitude_mpc": "af6044e675a10ed5766bfb1508cf1aac3151c728f401fc3258fe1c9554777d2d",
+    "attitude_closed_loop": "7bbf5e68a443c77baf941b45202044f18a6607fcd89d96a68ec0ab4cdedc4e80",
+    "attitude_closed_loop_evaluation": "f0b7b42c18603d6ee19a91826e009cfda5f1ac93cf4b76f6823bade518a23cbb"
+  }
+}

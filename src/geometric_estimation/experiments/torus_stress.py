@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from geometric_estimation.experiments.torus_benchmark import ALGORITHMS
-from geometric_estimation.experiments.torus_demo import _provenance
+from geometric_estimation.experiments.torus_demo import _protocol_root, _provenance
 from geometric_estimation.filters.torus import covariance_schedule, replay_batch
 from geometric_estimation.geometry.angles import wrap
 from geometric_estimation.noise.circular import sample_von_mises_pair
@@ -64,7 +64,7 @@ def run(config, output):
     (output/"config.json").write_text(json.dumps(config, indent=2)+"\n", encoding="utf8")
     root = Path(__file__).resolve().parents[3]
     metrics = {"config":config, "algorithm_order":ALGORITHMS, "provenance":_provenance(root),
-               "protocol_sha256":hashlib.sha256((root/"docs/torus_stress_protocol.md").read_bytes()).hexdigest(),
+               "protocol_sha256":hashlib.sha256((_protocol_root("torus_stress_protocol.md")/"docs/torus_stress_protocol.md").read_bytes()).hexdigest(),
                "rng":"PCG64 SeedSequence([role,trial,root_seed]); roles 0 prior, 1 process, 2 sensor; bootstrap [3,seed]",
                "conditions":{}}
     indices = np.random.default_rng(np.random.SeedSequence([3,config["seed"]])).integers(

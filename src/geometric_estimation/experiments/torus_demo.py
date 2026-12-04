@@ -22,6 +22,17 @@ def _rms(a):
     return float(np.sqrt(np.mean(np.square(a))))
 
 
+def _protocol_root(*files):
+    """Find checked-out protocol documents without assuming a wheel lives in src."""
+    cwd = Path.cwd().resolve()
+    source = Path(__file__).resolve().parents[3]
+    for candidate in (source, cwd, *cwd.parents):
+        if ((candidate / "pyproject.toml").is_file()
+                and (candidate / "src/geometric_estimation").is_dir()
+                and all((candidate / "docs" / name).is_file() for name in files)):
+            return candidate
+    raise FileNotFoundError("Run the benchmark from the project checkout containing its protocol docs.")
+
 def _provenance(root):
     def git(*args):
         try:

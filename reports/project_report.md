@@ -1,5 +1,9 @@
 # Project report — 4 December 2026
 
+## Milestone 7 — reproducible attitude release
+
+An isolated Windows wheel installation passed all 158 tests and ran the pointing demo and frozen 72-trial benchmark. The release verifier checks the trial keys, frozen configuration, individual non-timing results and regenerated summaries. The figure shows mean hold error and solver fallback frequency from the archived trial records. [Typeset release note](attitude_release.pdf) · [Reproduction commands](../README.md#reproduce-the-attitude-release) · [Verification data](../results/attitude-release/)
+
 ## Milestone 6 — closed-loop pointing with estimated state
 
 All **72 held-out simulations** met the settling criterion and respected the applied torque limits. The multiplicative EKF and manifold UKF produced nearly identical pointing errors. With either estimator, nominal MPC invoked the proportional–derivative (PD) fallback on **9.14–9.85%** of decisions per condition, compared with **0.10%** with exact-state feedback. [Closed-loop protocol and results](../docs/attitude_closed_loop.md) · [Run archive](../results/attitude-closed-loop-evaluation/)

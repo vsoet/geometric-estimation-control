@@ -1,0 +1,11 @@
+{"utc":"2026-12-04T17:58:43.2024560Z","phase":"clean_install","state":"running","detail":""}
+{"utc":"2026-12-04T17:59:33.4280242Z","phase":"clean_install","state":"complete","detail":""}
+{"utc":"2026-12-04T17:59:33.4290290Z","phase":"tests","state":"running","detail":""}
+{"utc":"2026-12-04T17:59:49.7505276Z","phase":"tests","state":"complete","detail":""}
+{"utc":"2026-12-04T17:59:49.7517551Z","phase":"pointing_demo","state":"running","detail":""}
+{"utc":"2026-12-04T18:00:50.9496188Z","phase":"pointing_demo","state":"complete","detail":""}
+{"utc":"2026-12-04T18:00:50.9509106Z","phase":"frozen_evaluation","state":"running","detail":""}
+{"utc":"2026-12-04T18:09:07.2195355Z","phase":"frozen_evaluation","state":"complete","detail":""}
+{"utc":"2026-12-04T18:09:07.2211435Z","phase":"reproducibility","state":"running","detail":""}
+{"utc":"2026-12-04T18:09:08.8787454Z","phase":"reproducibility","state":"complete","detail":""}
+{"utc":"2026-12-04T18:09:08.8808640Z","phase":"release_check","state":"complete","detail":""}

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from geometric_estimation.experiments.torus_demo import _provenance
+from geometric_estimation.experiments.torus_demo import _protocol_root, _provenance
 from geometric_estimation.filters.torus import covariance_schedule, replay_batch
 from geometric_estimation.geometry.angles import wrap
 from geometric_estimation.models.torus import simulate
@@ -172,7 +172,9 @@ def run(config, output, split="smoke"):
                        "streams": {"prior": 0, "process": 1, "measurement": 2, "bootstrap": 3},
                        "root_seed": seed, "split_id": split_id, "trial_ids": list(range(n))},
                "numerical_failures": [], "tuning": "none; specified moments without inflation; equal zero tuning budget"}
-    protocol_files = [root / "docs/filtering_derivations.md", root / "docs/paired_torus_protocol.md"]
+    protocol_names = ("filtering_derivations.md", "paired_torus_protocol.md")
+    protocol = _protocol_root(*protocol_names) / "docs"
+    protocol_files = [protocol / name for name in protocol_names]
     metrics["protocol_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in protocol_files}
     estimates_all, covariances_all, scores_all, failures_all = [], [], [], []
     csv_rows = []

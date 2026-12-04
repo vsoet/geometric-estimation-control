@@ -4,12 +4,51 @@ How much does respecting angular geometry improve state estimation, and when do 
 
 - [Working paper (PDF)](reports/project_introduction.pdf) and [LaTeX source](reports/project_introduction.tex)
 - [Milestones and current progress](docs/status.md)
+- [Reproducible release (PDF)](reports/attitude_release.pdf) · [LaTeX source](reports/attitude_release.tex) · [Verification data](results/attitude-release/)
 - [Closed-loop pointing results and reproduction commands](reports/project_report.md#milestone-6--closed-loop-pointing-with-estimated-state)
 - [Manifold UKF and EKFs on 1,000 paired trials per condition](reports/project_report.md) and [filter derivation](docs/attitude_ukf.md)
 - [Benchmark results and figures](results/torus-stress/report.md)
 - [Attitude EKF comparison on all six saved logs](reports/project_report.md) and [Jacobian and reset derivations](docs/attitude_ekf.md)
 
 The torus experiments cover the tested scenarios at 2, 8, and 32 angles. The attitude testbed now uses verified SO(3) operations to simulate a torque-driven rigid body. Its first 30-second trajectory and step-refinement study are complete. [Attitude pilot report](reports/attitude_truth.md) · [Attitude roadmap](docs/attitude_roadmap.md)
+
+## Reproduce the attitude release
+
+Run these commands from the checkout root in PowerShell 7. The verified environment used Windows 11 x64 and CPython 3.13.5. Use new output paths. The pointing demo runs three feedback methods in three scenarios on one seed. The frozen benchmark uses eight held-out seeds and produces 72 runs. The maneuver is a $30^\circ$ slew over $6\,\mathrm{s}$ followed by a $24\,\mathrm{s}$ hold.
+
+**Clean-environment verification**
+
+The script builds and installs the wheel in a fresh virtual environment, checks the package and runs the tests, demo, frozen benchmark and verification. Supply a working Python executable with the optional **Python** parameter if needed.
+
+~~~powershell
+pwsh -NoProfile -File ./reports/check_release.ps1 -Output results/my-release-check
+~~~
+
+**Individual commands from an installed checkout**
+
+~~~powershell
+python -m pip install -r requirements-lock.txt -r requirements-mpc.txt
+python -m pip install --no-build-isolation --no-deps .
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+
+# Pointing demo
+python -m geometric_estimation.experiments.attitude_closed_loop --output results/my-pointing-demo
+
+# Frozen benchmark and figure verification
+python -m geometric_estimation.experiments.attitude_closed_loop_evaluation --output results/my-attitude-release/evaluation
+python reports/verify_release.py results/my-attitude-release results/attitude-closed-loop-evaluation
+
+# Regenerate the figure directly from the archived trials
+python reports/verify_release.py results/my-release-figure results/attitude-closed-loop-evaluation --plot-only
+~~~
+
+The verifier checks the frozen configuration and all non-timing trial fields before regenerating the figure. Its JSON records timing separately, since solver latency varies with machine load. [Closed-loop protocol](docs/attitude_closed_loop.md) · [Frozen benchmark inputs](configs/attitude_closed_loop_evaluation.json) · [Reference trials](results/attitude-closed-loop-evaluation/trials.jsonl)
+
+![Mean pointing error and fallback rates for the three feedback methods across the frozen benchmark](results/attitude-release/closed-loop-figure.png)
+
+To rebuild the typeset note, run `pdflatex attitude_release.tex` twice from the `reports` directory.
 
 ## Run the rigid-body truth pilot
 
@@ -95,7 +134,7 @@ $env:TMP = $env:TEMP
 .\.venv\Scripts\python.exe -m pytest -q --basetemp=.tmp/pytest
 ```
 
-Use the Python installation path on your machine if the WindowsApps alias fails. Project-local temporary paths avoid an observed Windows long-path error during editable-wheel creation. The clean installation procedure above has not yet been tested on a second environment. Run metadata records loaded dependency versions. The reference environment emitted Matplotlib/pyparsing deprecation warnings.
+Use the Python installation path on your machine if the WindowsApps alias fails. Project-local temporary paths avoid an observed Windows path-length error during editable-wheel creation. The release check verifies the wheel in an isolated virtual environment on the same Windows machine. [Installed package versions](results/attitude-release/installed-versions.txt)
 
 ## Mathematical contract
 
@@ -109,4 +148,4 @@ The inverse CDF has a derived exact-arithmetic discretization bound and independ
 
 Same-environment replay was checked for exact array and metric equality. Across environments, use the explicit deterministic test tolerances (at most 1e-12 for the stated recurrence/residual checks), the configured CDF tolerance, and the derived sampling thresholds; bitwise agreement, identical plot rendering, and cross-version random streams are not promised.
 
-Current filters include local torus estimators, a coordinate attitude EKF and a multiplicative error-state EKF. The next attitude milestone adds a manifold UKF and a paired multi-trial estimation benchmark. Conditional invariant filtering, nominal MPC and stochastic MPC have separate milestones. Licensing is deferred to release preparation.
+The attitude release includes the coordinate EKF, the multiplicative error-state EKF, the manifold UKF, and the simulated pointing comparison with nominal MPC. Invariant filtering and stochastic MPC are separate research milestones.

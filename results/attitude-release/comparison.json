@@ -1,0 +1,26 @@
+{
+  "verified_trial_keys": 72,
+  "verified_non_timing_trial_rows": 72,
+  "config_values_match": true,
+  "raw_config_hashes_match": true,
+  "relative_tolerance": 1e-08,
+  "absolute_tolerance": 1e-09,
+  "rerun_completed": 72,
+  "rerun_settled": 72,
+  "rerun_applied_limit_violations": 0,
+  "same_fallback_counts": 72,
+  "reference_late_decisions": 3,
+  "rerun_late_decisions": 12,
+  "hold_rmse_cell_mean_change_deg": {
+    "nominal_sensor/exact": 0.0,
+    "nominal_sensor/multiplicative": 0.0,
+    "nominal_sensor/ukf": 0.0,
+    "slew_outage/exact": 0.0,
+    "slew_outage/multiplicative": 0.0,
+    "slew_outage/ukf": 0.0,
+    "bias_mismatch/exact": 0.0,
+    "bias_mismatch/multiplicative": 0.0,
+    "bias_mismatch/ukf": 0.0
+  },
+  "max_abs_cell_mean_change_deg": 0.0
+}

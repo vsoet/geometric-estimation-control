@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reproducible Attitude Pointing},pdfauthor={Geometric State Estimation and Stochastic Control}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{7pt}
+\newcommand{\projectlink}[2]{\href{https://github.com/vsoet/geometric-estimation-control/#1}{#2}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Reproducible Attitude Pointing\par}
+  \vspace{2mm}
+  {\large Geometric State Estimation and Stochastic Control\par}
+  \vspace{1mm}
+  Milestone 7 release note \quad\textperiodcentered\quad 4 December 2026
+\end{center}
+
+\section{Closed-loop experiment}
+A simulated rigid body slews through \(30^\circ\) over \(6\,\mathrm{s}\) and holds for \(24\,\mathrm{s}\). A common constrained model predictive controller receives either the exact simulated state, the multiplicative EKF estimate, or the manifold UKF estimate. Three sensor conditions use nominal noise, an orientation outage during the slew, or a tenfold increase in true gyro-bias drift. The eight held-out seeds yield \(8\times3\times3=72\) runs. See the \projectlink{blob/main/reports/project_report.md\#milestone-6--closed-loop-pointing-with-estimated-state}{experiment report and paired comparisons}.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.9\linewidth]{../results/attitude-release/closed-loop-figure.png}
+  \caption{Mean hold RMSE across eight seeds and fraction of the \(4{,}800\) controller decisions that used fallback, by scenario and feedback method.}
+\end{figure}
+
+\section{Reproduction checks}
+The release check built and installed the project wheel in an isolated environment on an AMD Ryzen 9 8945HS running Windows 11 x64 with CPython~3.13.5 and CasADi~3.7.2. The pointing demo, full frozen benchmark and figure regeneration completed.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Result\\
+\midrule
+Automated tests passed & \(158\)\\
+Frozen trials reproduced within numerical tolerances & \(72/72\)\\
+Rerun trials meeting the settling criterion & \(72/72\)\\
+Applied torque-limit violations & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The verifier checks non-timing trial fields and the configuration values. Float comparisons use absolute tolerance \(10^{-9}\) and relative tolerance \(10^{-8}\). Timing is observational. The recorded decision interval covers optimizer preparation and solution handling, with plant simulation and file I/O outside the timed interval. Deadline exceedances are recorded for each measured run. See the \projectlink{tree/main/results/attitude-release}{verification archive}.
+
+\textbf{Reproduce.} Run from the checkout root in PowerShell~7.
+\begin{verbatim}
+pwsh -NoProfile -File ./reports/check_release.ps1
+\end{verbatim}
+The \projectlink{blob/main/README.md\#reproduce-the-attitude-release}{README} gives the individual demo and frozen-benchmark commands.
+\end{document}

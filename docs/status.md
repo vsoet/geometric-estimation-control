@@ -2,6 +2,10 @@
 
 Updated 4 December 2026 (Europe/Berlin).
 
+## Milestone 7 complete — reproducible attitude release
+
+The isolated Windows wheel installation passed all 158 tests and reproduced the pointing demo, frozen 72-trial benchmark and closed-loop figure. The verifier checks each trial's non-timing results against the frozen archive and records observed deadline exceedances separately. [Reproduction commands](../README.md#reproduce-the-attitude-release) · [Typeset release note](../reports/attitude_release.pdf) · [Verification data](../results/attitude-release/)
+
 ## Milestone 6 complete: held-out estimated-state feedback
 
 All 72 simulations across eight held-out seeds passed the settling and applied-limit checks. The EKF and UKF tracked practically identically. Both used PD fallback at about 9–10% of decisions, versus 0.1% for exact-state MPC. Bias mismatch increased estimated-state hold error. The full suite passed 158 tests. Milestone 7 is the reproducible release. [Project report](../reports/project_report.md) · [Closed-loop results](attitude_closed_loop.md) · [Run archive](../results/attitude-closed-loop-evaluation/)
