@@ -4,6 +4,7 @@ How much does respecting angular geometry improve state estimation, and when do 
 
 - [Working paper (PDF)](reports/project_introduction.pdf) and [LaTeX source](reports/project_introduction.tex)
 - [Milestones and current progress](docs/status.md)
+- [Manifold UKF and EKFs on 1,000 paired trials per condition](reports/project_report.md) and [filter derivation](docs/attitude_ukf.md)
 - [Benchmark results and figures](results/torus-stress/report.md)
 - [Attitude EKF comparison on all six saved logs](reports/project_report.md) and [Jacobian and reset derivations](docs/attitude_ekf.md)
 

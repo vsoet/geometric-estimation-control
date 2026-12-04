@@ -17,7 +17,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Tracking a periodic quantity requires choosing how to measure disagreement between a prediction and an observation. A separate choice concerns how to weight measurements whose errors are dependent. We isolate these choices in paired simulations of two to 32 angles. In a ten-second two-angle benchmark, wrapping the innovation reduced mean trial error by about 0.606 rad under dependent sensor noise. We next simulate a torque-driven rigid body with a drifting gyroscope and intermittent orientation readings. A hidden-torque counterexample shows when spin and bias can produce indistinguishable logs. We compare an additive coordinate EKF and a multiplicative error-state EKF on the same observations. Across two motions and three orientation schedules, their attitude RMSEs differed by at most $0.000191^\circ$.
+Tracking a periodic quantity requires choosing how to measure disagreement between a prediction and an observation. A separate choice concerns how to weight measurements whose errors are dependent. We isolate these choices in paired simulations of two to 32 angles. In a ten-second two-angle benchmark, wrapping the innovation reduced mean trial error by about 0.606 rad under dependent sensor noise. We next simulate a torque-driven rigid body with a drifting gyroscope and intermittent orientation readings. A hidden-torque counterexample shows when spin and bias can produce indistinguishable logs. We compare an additive coordinate EKF and a multiplicative error-state EKF on the same observations. Across two motions and three orientation schedules, their attitude RMSEs differed by at most $0.000191^\circ$. A further 1,000 paired trials per condition compare both with a manifold UKF. Its largest mean RMSE difference from the multiplicative EKF was $0.0000125^\circ$ across the five conditions.
 \end{abstract}
 
 \section{Introduction}
@@ -217,9 +217,33 @@ Slew/hold  & Nominal & 0.363739 & 0.363596 & 0.143\\
 The differences in Table~\ref{tab:ekf} are small relative to the changes during the early outages. The coordinate filter switched MRP sheets once on each three-axis log. The multiplicative filter had slightly lower attitude RMSE on every log. These results describe two trajectories with shared sensor draws. A population comparison requires independent trials and paired uncertainty estimates.
 
 \paragraph{Verification.}
-Centered differences at two perturbation sizes tested all nine columns of the native prediction, observation and reset Jacobians. Cases included a noncommuting motion and an MRP branch crossing on both prediction and correction. The largest absolute entrywise Jacobian discrepancy was below $1.34\times10^{-10}$. The largest discrepancy for a dense covariance transformed with the finite-difference reset was below $3.48\times10^{-13}$. Independent processes reproduced all twelve posterior archives byte for byte, and the complete project suite passed 142 tests. The next milestone adds a manifold UKF and a predeclared multi-trial comparison.
+Centered differences at two perturbation sizes tested all nine columns of the native prediction, observation and reset Jacobians. Cases included a noncommuting motion and an MRP branch crossing on both prediction and correction. The largest absolute entrywise Jacobian discrepancy was below $1.34\times10^{-10}$. The largest discrepancy for a dense covariance transformed with the finite-difference reset was below $3.48\times10^{-13}$. Independent processes reproduced all twelve posterior archives byte for byte, and the complete project suite passed 142 tests. The next section evaluates a manifold UKF on held-out trials.
+
+\newpage
+\section{Does unscented prediction help on the slew?}
+Instead of differentiating the rigid-body transition, the manifold UKF propagates a small deterministic cloud through it. As in Algorithm~1 of \cite{ukfm}, the cloud lives in local error coordinates and its points are retracted onto the state manifold. For $LL^T=P$ in the nine right-error coordinates, take the zero vector with weight $1/10$ and each $\pm\sqrt{10}L_{:j}$ with weight $1/20$. Opposite points cancel in the mean and contribute $L_{:j}L_{:j}^T$ per pair to the covariance. Apply each displacement by right-multiplying the attitude by its rotation exponential and adding the other six components to rate and bias.
+
+Pass each point through the midpoint transition of Section~6. Average its Euclidean components. Starting at the central propagated rotation, iterate $\bar R\gets\bar R\Exp(s)$ with $s=\sum_i W_i\Log(\bar R^T R_i)$ until $\|s\|\le10^{-12}$ rad. This enforces a locally centered angular error. Form the weighted outer products of the nine-dimensional deviations around the computed center and add the common process covariance. We record a failure if the mean cannot be centered within 16 evaluations or a required local rotation reaches the principal cut margin.
+
+For an orientation sigma point in the chosen chart, $\Log(\bar R^T\bar R\Exp(v_\theta))=v_\theta$. The gyro departure is exactly $v_w+v_b$. Hence the noiseless observation differences are $Hv_i$ with the two block rows of Section~10. The sigma moment identity gives $PH^T$ and $HPH^T$ for the cross and observation covariance. Adding independent sensor noise in the frozen chart uses the same first-order approximation to the physical rotation noise as the EKFs. Consequently the gain and right-Jacobian reset of Section~10 also implement this unscented regression. Nonlinear propagation is where its estimates can differ from the multiplicative EKF.
+
+\begin{table}[h]
+\centering
+\caption{Mean whole-trial attitude RMSE in degrees. Each row uses the same 1,000 held-out seeds and 3,001 posterior gyro ticks per trial.}
+\begin{tabular}{lrrr}\hline
+Condition & Coordinate EKF & Multiplicative EKF & UKF\\ \hline
+Nominal & 0.31469 & 0.31480 & 0.31480\\
+$60^\circ$ initial error & 0.42477 & 0.32035 & 0.32035\\
+Slew outage & 0.39163 & 0.39179 & 0.39180\\
+Hold outage & 0.32215 & 0.32226 & 0.32226\\
+Tenfold true bias drift & 0.56595 & 0.56604 & 0.56604\\ \hline
+\end{tabular}
+\end{table}
+
+The largest UKF excess over the multiplicative EKF was $0.0000125^\circ$ during the slew outage. The pointwise 95\% interval, using the paired trial standard error and Student quantile, was $[0.0000101,0.0000148]^\circ$. With a $60^\circ$ initial error both right-error filters improved on the coordinate EKF by about $0.104^\circ$. All 15,000 runs completed. Under tenfold bias drift UKF joint 95\% ellipsoid coverage fell from 98.29\% to 3.46\%. These conclusions condition on the fixed motion and the declared distributions of noise and initial error.
 
 \begin{thebibliography}{9}
+\bibitem{ukfm} M. Brossard, A. Barrau and S. Bonnabel. \emph{A Code for Unscented Kalman Filtering on Manifolds (UKF-M)}. Algorithms 1 and 2. \href{https://arxiv.org/abs/2002.00878}{arXiv:2002.00878}.
 \bibitem{sola} J. Sol\`a, J. Deray and D. Atchuthan. \emph{A micro Lie theory for state estimation in robotics}. Example 4 and Appendix D. \href{https://arxiv.org/abs/1812.01537}{arXiv:1812.01537}.
 \bibitem{hoeffding} W. Hoeffding. Probability inequalities for sums of bounded random variables. \emph{Journal of the American Statistical Association}, 58 (1963), 13--30, Theorem 2. \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
 \bibitem{scipy} SciPy Developers. \emph{SciPy 1.15.3 Reference Guide}, \href{https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.integrate.solve_ivp.html}{\texttt{scipy.integrate.solve\_ivp}}, entries for DOP853, \texttt{rtol} and \texttt{atol}.

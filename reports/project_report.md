@@ -1,5 +1,46 @@
 # Project report — 4 December 2026
 
+## Milestone 4 — does unscented prediction improve attitude estimation?
+
+On the verified 30° slew and hold, the manifold UKF and multiplicative EKF gave almost identical estimates. Their largest mean attitude RMSE difference was **0.0000125°**, during an orientation outage in the slew. The approximate paired 95% interval there was [0.0000101°, 0.0000148°], below the prespecified practical threshold of 0.01°. In contrast, starting the filters 60° from the true attitude gave the UKF a **0.1044°** mean advantage over the coordinate EKF (paired 95% interval for the reduction [0.0994°, 0.1094°]). The multiplicative EKF achieved essentially the same reduction. [Update derivations](../docs/attitude_ukf.md) · [Protocol frozen before evaluation](../docs/attitude_ukf_protocol.md)
+
+### Held-out comparison
+
+Each row uses 1,000 independent trial seeds conditional on a single disturbance-free motion. Within each seed all three filters receive the same saved observations, applied torques, prior and noise parameters. Across conditions the same seeds are reused. Each cell in the first three numeric columns is the mean of whole-trial attitude RMSEs over 3,001 posterior gyro ticks. The tail column averages within-trial angular p95s. The last column is the percentage of gyro ticks with the joint nine-state error inside the UKF's nominal 95% ellipsoid, averaged over trials. [All method and paired intervals](../results/attitude-ukf/evaluation/summary.json) · [Per-trial data and observation hashes](../results/attitude-ukf/evaluation/trials.jsonl)
+
+| Condition | Coordinate EKF (°) | Multiplicative EKF (°) | UKF (°) | UKF tail (°) | UKF rate / bias RMSE (rad/s) | UKF coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal | 0.31469 | 0.31480 | 0.31480 | 0.596 | 0.00416 / 0.00417 | 98.29% |
+| 60° initial error | 0.42477 | 0.32035 | 0.32035 | 0.602 | 0.00423 / 0.00424 | 98.06% |
+| Slew outage, 2–4 s | 0.39163 | 0.39179 | 0.39180 | 0.870 | 0.00443 / 0.00445 | 98.20% |
+| Hold outage, 12–14 s | 0.32215 | 0.32226 | 0.32226 | 0.598 | 0.00416 / 0.00418 | 98.22% |
+| Tenfold true bias drift | 0.56595 | 0.56604 | 0.56604 | 0.913 | 0.00522 / 0.00626 | 3.46% |
+
+**Recovery.** The UKF took an average of 0.851 s after the slew outage and 0.060 s after the hold outage to start a continuous 0.50 s run of sampled errors within 0.5°. The UKF-minus-multiplicative recovery difference during the slew was +0.00141 s with a pointwise 95% interval of [−0.00134, 0.00416] s. During the hold their measured recovery times agreed on all 1,000 seeds. The protocol specified 0.10 s as a practically meaningful difference.
+
+**Failures and calibration.** All 15,000 numerical filter runs completed. For each method and condition separately the zero-count one-sided 95% binomial upper failure bound is 0.299%, by solving the zero-event probability equation in the protocol. Severe bias mismatch reduced UKF coverage from 98.29% to 3.46% despite completion of every run. The state estimate and the reliability of its stated uncertainty are distinct experimental outcomes.
+
+**Six archived logs.** On the disturbed three-axis motion the UKF's nominal, slew-period outage and later outage RMSEs were 0.35626°, 0.38425° and 0.37196°. On the reference slew and hold they were 0.36360°, 0.39318° and 0.37114°. These six cases share two trajectories and are separate from the 1,000-seed comparison. [Archived replay scores for all three filters](../results/attitude-ukf/saved.json)
+
+### Verification, latency and reproduction
+
+The UKF checks include Cholesky orientation and weights, full dense predicted covariance against a scalar sigma-point reference, gyro-only/orientation-only/joint regression against explicit sigma measurements and numerical resets, the small-error spin limit, frame equivariance and chart failures. Two independent complete benchmark executions produced byte-identical trial rows and summary JSON on the test machine. The runs took **58.3 and 60.2 minutes** using eight workers each. [Regression tests](../tests/test_attitude_ukf.py) · [Archived run metadata](../results/attitude-ukf/evaluation/run.json)
+
+For a warmed serial replay on an AMD Ryzen 9 8945HS, Windows 11, CPU float64, CPython 3.13.5, NumPy 2.1.3 and SciPy 1.15.3, the combined median / p95 / p99 times were **0.270 / 0.364 / 0.438 ms** for the coordinate EKF, **0.232 / 0.300 / 0.376 ms** for the multiplicative EKF and **0.337 / 0.431 / 0.513 ms** for the UKF. No combined call exceeded 1 ms in these 3,001 events per filter. The timing archive splits prediction, gyro update and joint update and gives call counts, maxima and threshold exceedances. These are observed filter-only costs. [Timing data](../results/attitude-ukf/timing.json)
+
+From an installed checkout, use fresh output directories. The public repository includes the compact scoring truth and bias files for the six archived logs. The held-out command regenerates the per-seed logs and records their hashes. Add `--keep-logs` to retain those archives.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+python -m geometric_estimation.experiments.attitude_ukf saved --output results/my-ukf-saved
+python -m geometric_estimation.experiments.attitude_ukf pilot --output results/my-ukf-pilot --workers 8
+python -m geometric_estimation.experiments.attitude_ukf evaluation --output results/my-ukf-evaluation --workers 8
+python -m geometric_estimation.experiments.attitude_ukf timing --output results/my-ukf-timing
+python -m pytest -q
+```
+
 ## Milestone 3 — two attitude EKFs on six saved logs
 
 Both the additive coordinate EKF in modified Rodrigues parameters (MRPs) and the right-multiplicative error-state EKF completed all six 30-second logs. Both estimated attitude, body angular rate and gyro bias. In this paired pilot, changing the filter changed whole-log attitude RMSE by at most **0.000191°**. Removing orientation measurements during the early outage increased the multiplicative EKF's RMSE by **0.0278°** on the disturbed trajectory and **0.0295°** on the slew and hold, relative to the matching nominal runs. [Derivations](../docs/attitude_ekf.md) · [Machine-readable metrics](../results/attitude-ekf/metrics.json)

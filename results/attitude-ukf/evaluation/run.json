@@ -1,0 +1,10 @@
+{
+  "phase": "evaluation",
+  "workers": 8,
+  "elapsed_s": 3610.3736776999976,
+  "config_sha256": {
+    "attitude_ukf_benchmark": "19fc8bd8b0ed5184a7c5ec98496459b6b3bd7d373cb09dc7789bd22a6fed9d5f",
+    "attitude_ekf": "eeef892718ab7e8a67602c2b895cf7e83e429f3f7e895de3f893b30951e96872",
+    "attitude_sensors": "24a62caf100dbe6c6a99a9a7d32cbcde56912d4e0c7184625be0624991f1765b"
+  }
+}

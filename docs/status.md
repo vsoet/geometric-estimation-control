@@ -2,7 +2,11 @@
 
 Updated 4 December 2026 (Europe/Berlin).
 
-## Current milestone — attitude EKF baselines
+## Published milestone 4 — manifold UKF and paired evaluation
+
+All three filters completed 1,000 held-out seeds in each of five conditions. The largest mean UKF–multiplicative EKF attitude RMSE difference was 0.0000125°. Tenfold bias drift reduced UKF nominal 95% joint ellipsoid coverage from 98.29% to 3.46%. The UKF derivation, raw trial metrics, warmed serial timing and working paper are public. [Report and reproduction commands](../reports/project_report.md) · [Filter derivation](attitude_ukf.md)
+
+## Archived handoff — attitude EKF baselines
 
 Attitude milestone 3 is complete locally. A coordinate EKF with modified Rodrigues parameters and a right-multiplicative error-state EKF ran on all six saved logs. All twelve runs completed 3,001 posterior events. Their paired attitude RMSE differences were 0.000083°–0.000190° (rounded), with the multiplicative EKF lower on each log. These are two trajectories with shared draws. [Project report and reproduction commands](../reports/project_report.md) · [Per-log metrics](../results/attitude-ekf/metrics.json)
 
