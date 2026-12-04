@@ -15,11 +15,12 @@ from scipy.stats import chi2
 from geometric_estimation.experiments.attitude_ekf_checks import audit
 from geometric_estimation.experiments.torus_demo import _provenance
 from geometric_estimation.filters.attitude import AttitudeEKF, FilterFailure, METHODS
+from geometric_estimation.filters.attitude_ukf import AttitudeUKF
 from geometric_estimation.models.attitude_sensors import SensorReplay
 
 
 def replay(log, config, method, *, timing=None, limit=None, store=True):
-    ekf = AttitudeEKF(method, config)
+    ekf = AttitudeUKF(config) if method == "ukf" else AttitudeEKF(method, config)
     ticks, attitudes, rates, biases, covariances = [], [], [], [], []
     previous_tick, torque, failure = 0, None, None
     for event in islice(log.events(), limit):
@@ -97,9 +98,9 @@ def score(arrays, truth, bias, log):
             "max_body_covariance_asymmetry": float(abs(covariance-covariance.transpose(0, 2, 1)).max())}
 
 
-def timings(log, config):
+def timings(log, config, methods=METHODS):
     result = {}
-    for method in METHODS:
+    for method in methods:
         _, warm = replay(log, config, method, limit=200, store=False)
         elapsed = {name: [] for name in ("prediction", "gyro", "orientation", "joint", "combined")}
         _, measured = replay(log, config, method, timing=elapsed, store=False)

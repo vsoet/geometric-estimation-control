@@ -136,8 +136,8 @@ def checked_covariance(p):
     return symmetric
 
 
-class AttitudeEKF:
-    """One physical process and measurement model with two native attitude charts."""
+class AttitudeFilter:
+    """Shared prior, additive process noise, local sensor regression and output."""
 
     def __init__(self, method, config):
         if method not in METHODS:
@@ -176,11 +176,7 @@ class AttitudeEKF:
         self.p = checked_covariance(c @ diagonal_noise("prior_std", 9, positive=True) @ c.T)
         self.switches = 0
 
-    def predict(self, torque, h, *, bias_tick):
-        if not np.isfinite(h) or h <= 0:
-            raise ValueError("prediction requires a positive finite interval")
-        mean, f, switched = transition(self.mean, self.inertia, torque, h)
-        c = mean.basis()
+    def process_covariance(self, h, c, bias_tick):
         d = self.rate_density
         q = np.zeros((9, 9))
         q[:3, :3] = (h**3/3) * c @ d @ c.T
@@ -189,9 +185,7 @@ class AttitudeEKF:
         q[3:6, 3:6] = h*d
         if bias_tick:
             q[6:, 6:] = self.bias_increment
-        self.p = checked_covariance(f @ self.p @ f.T + q)
-        self.mean = mean
-        self.switches += switched
+        return q
 
     def update(self, gyro, orientation):
         if gyro is None and orientation is None:
@@ -209,3 +203,16 @@ class AttitudeEKF:
     def body_covariance(self):
         d = block_diag(np.linalg.solve(self.mean.basis(), I3), I3, I3)
         return d @ self.p @ d.T
+
+
+class AttitudeEKF(AttitudeFilter):
+    """Two native charts for the Jacobian-based midpoint prediction."""
+
+    def predict(self, torque, h, *, bias_tick):
+        if not np.isfinite(h) or h <= 0:
+            raise ValueError("prediction requires a positive finite interval")
+        mean, f, switched = transition(self.mean, self.inertia, torque, h)
+        q = self.process_covariance(h, mean.basis(), bias_tick)
+        self.p = checked_covariance(f @ self.p @ f.T + q)
+        self.mean = mean
+        self.switches += switched

@@ -1,0 +1,12 @@
+{
+  "conditions": ["nominal", "large_initial", "slew_outage", "hold_outage", "bias_mismatch"],
+  "pilot_seeds": [120400, 120401, 120402, 120403, 120404, 120405, 120406, 120407],
+  "evaluation_seed_start": 712400,
+  "evaluation_trials": 1000,
+  "large_initial_right_error_deg": 60,
+  "bias_drift_multiplier": 10,
+  "recovery_band_deg": 0.5,
+  "recovery_dwell_s": 0.5,
+  "practical_attitude_rmse_deg": 0.01,
+  "practical_recovery_s": 0.1
+}

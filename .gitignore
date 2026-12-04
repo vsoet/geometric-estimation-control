@@ -40,3 +40,8 @@ dist/
 !/results/attitude-ekf/timing.json
 !/results/attitude-ekf/report.md
 !/results/attitude-ekf/comparison.png
+!/results/attitude-pilot/truth.npz
+!/results/sensors-slew-hold/scoring-truth.npz
+!/results/sensors-saved/scoring-bias.npz
+!/results/sensors-slew-hold/scoring-bias.npz
+!/results/attitude-ukf/

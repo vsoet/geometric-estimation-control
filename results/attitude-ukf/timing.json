@@ -1,0 +1,116 @@
+{
+  "coordinate": {
+    "prediction": {
+      "median_ms": 0.195,
+      "p95_ms": 0.22710499999999997,
+      "p99_ms": 0.2959479999999989,
+      "calls": 3000,
+      "max_ms": 0.6951,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "gyro": {
+      "median_ms": 0.073,
+      "p95_ms": 0.086,
+      "p99_ms": 0.11705499999999988,
+      "calls": 2850,
+      "max_ms": 0.234,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "joint": {
+      "median_ms": 0.1769,
+      "p95_ms": 0.24280000000000002,
+      "p99_ms": 0.27925,
+      "calls": 151,
+      "max_ms": 0.3432,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "combined": {
+      "median_ms": 0.2703,
+      "p95_ms": 0.3635,
+      "p99_ms": 0.4375,
+      "calls": 3001,
+      "max_ms": 0.8119,
+      "above_1ms": 0,
+      "above_10ms": 0
+    }
+  },
+  "multiplicative": {
+    "prediction": {
+      "median_ms": 0.1382,
+      "p95_ms": 0.15860499999999997,
+      "p99_ms": 0.2070339999999992,
+      "calls": 3000,
+      "max_ms": 0.4612,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "gyro": {
+      "median_ms": 0.0915,
+      "p95_ms": 0.1074,
+      "p99_ms": 0.14705299999999993,
+      "calls": 2850,
+      "max_ms": 0.3653,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "joint": {
+      "median_ms": 0.1685,
+      "p95_ms": 0.22260000000000002,
+      "p99_ms": 0.30700000000000005,
+      "calls": 151,
+      "max_ms": 0.309,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "combined": {
+      "median_ms": 0.2315,
+      "p95_ms": 0.2997,
+      "p99_ms": 0.3759,
+      "calls": 3001,
+      "max_ms": 0.6777,
+      "above_1ms": 0,
+      "above_10ms": 0
+    }
+  },
+  "ukf": {
+    "prediction": {
+      "median_ms": 0.2332,
+      "p95_ms": 0.2757,
+      "p99_ms": 0.34140099999999995,
+      "calls": 3000,
+      "max_ms": 0.6194,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "gyro": {
+      "median_ms": 0.1007,
+      "p95_ms": 0.12,
+      "p99_ms": 0.15802399999999944,
+      "calls": 2850,
+      "max_ms": 0.571,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "joint": {
+      "median_ms": 0.1985,
+      "p95_ms": 0.2833,
+      "p99_ms": 0.32235,
+      "calls": 151,
+      "max_ms": 0.3247,
+      "above_1ms": 0,
+      "above_10ms": 0
+    },
+    "combined": {
+      "median_ms": 0.3367,
+      "p95_ms": 0.431,
+      "p99_ms": 0.5125,
+      "calls": 3001,
+      "max_ms": 0.9001,
+      "above_1ms": 0,
+      "above_10ms": 0
+    }
+  }
+}
