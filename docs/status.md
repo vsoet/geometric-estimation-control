@@ -1,8 +1,32 @@
 # Project status
 
-Updated: 2 December 2026 (Europe/Berlin).
+Updated 4 December 2026 (Europe/Berlin).
 
-## Current milestone — SO(3) geometry
+## Current milestone — attitude EKF baselines
+
+Attitude milestone 3 is complete locally. A coordinate EKF with modified Rodrigues parameters and a right-multiplicative error-state EKF ran on all six saved logs. All twelve runs completed 3,001 posterior events. Their paired attitude RMSE differences were 0.000083°–0.000190° (rounded), with the multiplicative EKF lower on each log. These are two trajectories with shared draws. [Project report and reproduction commands](../reports/project_report.md) · [Per-log metrics](../results/attitude-ekf/metrics.json)
+
+The [derivations](attitude_ekf.md) cover the discrete state and sensor Jacobians, MRP shadow and multiplicative injection resets, process approximation and shared prior. Centered differences agreed within 1.34 × 10⁻¹⁰ entrywise for all Jacobians and within 3.48 × 10⁻¹³ for dense covariance transport. The full suite passed 142 cases. Independent replays reproduced the deterministic outputs. Next is a manifold UKF and a frozen multi-trial estimator benchmark. Filter-only pilot latency is recorded in the report; closed-loop behavior awaits the controller milestones.
+
+## Archived handoff — attitude sensors and replay
+
+Milestone 2 of the [attitude roadmap](attitude_roadmap.md) is complete locally. Six estimator-facing logs cover the verified open-loop motion and a six-second 30° slew followed by a hold. Each motion has nominal, early-outage and late-outage versions. Each log includes 3,001 gyro readings and 600 applied commands. There are 151 nominal orientation readings and 141 with either two-second outage. Bias scoring truth is separate. [Report and reproduction commands](../reports/attitude_sensors.md) · [Slew/hold figure](../results/sensors-slew-hold/sensor_replay.png)
+
+The torque-limited slew peaked at 0.114240 N m versus the 0.120 N m limit. Separate processes reproduced all six observation logs byte for byte. The full suite passed 124 cases, including 16 new ones. Under fixed known total torque and noiseless measurements, the derived local distinguishability condition held on every adjacent orientation pair on both motions. The proof includes a counterexample when hidden torque and bias paths can vary. [Derivation](attitude_sensors.md) · [Original motion metrics](../results/sensors-saved/metrics.json) · [Slew/hold metrics](../results/sensors-slew-hold/metrics.json)
+
+Next is milestone 3. Implement a named-chart coordinate EKF and a multiplicative/error-state EKF, derive the prediction, observation and reset Jacobians, and compare both on identical saved logs. Estimator accuracy, stochastic bias recovery and latency are open measurements.
+
+## Archived handoff — rigid-body truth simulator
+
+Milestone 1 of the [attitude roadmap](attitude_roadmap.md) is complete locally. The simulator integrates body angular rate and body-to-inertial rotation under sampled actuator limits and separate external disturbances. The [pilot report](../reports/attitude_truth.md) gives the derivations, tolerance definitions, results, archive schema and reproduction commands. The [working paper](../reports/project_introduction.pdf) introduces the dynamics and numerical evidence in sections 6–7.
+
+The 30-second seed-41307 pilot saved 12,001 states and 600 input intervals. Halving its 2.5 ms step changed the principal attitude angle by at most 6.50 × 10⁻⁸ rad and the rate by at most 1.59 × 10⁻⁹ rad/s, below the respective 10⁻⁵ rad and 10⁻⁶ rad/s budgets. A separate inertial-momentum solver confirmed agreement on the 100 Hz grid. The full suite passed 108 cases, including 22 new ones. A second full run reproduced the trajectory archive, config, metrics and figure byte for byte on the same machine. [Metrics](../results/attitude-pilot/metrics.json) · [Derivations](mathematical_model.md)
+
+Run `python -m geometric_estimation.experiments.attitude_truth --config configs/attitude_truth.json --output results/my-attitude-pilot` from the installed checkout. Run `python -m pytest -q` for verification. The saved truth path in the working checkout is `results/attitude-pilot/truth.npz`.
+
+Next is milestone 2, sensors and replay. Implement separate gyro, orientation and bias-drift streams, deterministic outage schedules and timestamp tests. Establish what is distinguishable from the selected measurements and motion. New forcing histories and closed-loop trajectories need their own numerical budget checks. The final benchmark, filter latency and nominal or stochastic control results remain open.
+
+## Archived handoff — SO(3) geometry
 
 The float64 hat, vee, exponential and shortest-vector logarithm are implemented in geometry/so3.py. The [working paper](../reports/project_introduction.pdf) derives the behavior at zero and the sign ambiguity at a half-turn, with the numerical thresholds in section 5. Its [LaTeX source](../reports/project_introduction.tex) is self-contained.
 

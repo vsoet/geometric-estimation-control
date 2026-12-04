@@ -1,0 +1,18 @@
+{
+  "seed": 80921,
+  "truth_hz": 400,
+  "gyro_hz": 100,
+  "orientation_hz": 5,
+  "orientation_phase_ticks": 0,
+  "gyro_std_rad_s": [0.003, 0.003, 0.004],
+  "orientation_std_rad": [0.010, 0.010, 0.010],
+  "initial_bias_mean_rad_s": [0, 0, 0],
+  "initial_bias_std_rad_s": [0.012, 0.012, 0.012],
+  "bias_increment_std_rad_s": [0.00002, 0.00002, 0.00002],
+  "slew_hold": {"angle_deg": 30, "duration_s": 6, "torque_ramp_s": 0.25},
+  "orientation_outages_ticks": {
+    "nominal": [],
+    "early": [[800, 1600]],
+    "late": [[4800, 5600]]
+  }
+}

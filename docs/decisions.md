@@ -1,5 +1,21 @@
 # Decision record
 
+## 4 December 2026 — attitude EKF baselines
+
+Choose an additive MRP chart with shadow switching and a rotation-matrix mean with right multiplicative errors. Use a shared physical prior, body-frame observation residual, stacked simultaneous update, event-step midpoint prediction and effective white acceleration model. Compare posteriors from identical saved measurements and torque inputs. Record a local-chart or numerical failure with its event and stop that replay. Keep posteriors and scoring data local and the compact results reproducible. [Equations and branch policy](attitude_ekf.md) · [Six-log comparison](../reports/project_report.md)
+
+## 3 December 2026 — attitude sensors and replay
+
+Use integer truth ticks for all joins. Generate each scheduled gyro and orientation reading before applying deterministic orientation outages. Separate random streams govern initial bias, bias increments, gyro errors and orientation errors. The applied torque takes effect after readings at its timestamp. Save estimator inputs in standalone archives, and bias/plant truth separately for scoring.
+
+The original open-loop trajectory provides a disturbed three-axis test. A second torque-feasible, principal-axis slew supplies distinct moving and stationary outage cases. Its analytic solution checks the physical fixture. Per-tick noise scales and the 2–4 s and 12–14 s outages are pilot choices. The local distinguishability result conditions on fixed total torque, while an estimator receives the applied command. [Derivations](attitude_sensors.md) · [Results and replay contract](../reports/attitude_sensors.md)
+
+## 3 December 2026 — open-loop attitude truth
+
+Use 600 actuator intervals of 50 ms, with 20 truth substeps per interval. Store all states and each requested, clipped and disturbance torque separately. The 100 Hz audit grid and 400 Hz saved grid align to the actuator ticks by integer index. The open-loop excitation deliberately varies three axes and clips each during part of the pilot. The later 30° commanded slew belongs to the controller experiment. Inertia, torque levels and disturbance amplitudes are synthetic pilot settings with units in the [configuration and results](../reports/attitude_truth.md).
+
+Use explicit midpoint for body rate and a right-multiplied exponential of the midpoint rate for orientation. Pair every refinement with the same sampled inputs. Compare with a separate adaptive solver in inertial momentum coordinates and with analytic free/forced cases. The configuration declares peak numerical budgets before the pilot runs. Recheck the budgets under later motions. Sensor noise, bias, observability and filter latency measurements have their own roadmap gates. [Physical model and accuracy derivation](mathematical_model.md)
+
 ## 2026-12-02: paired torus filter milestone
 
 Implemented a 2x2 comparison: wrapped/ordinary innovations and full/diagonal covariance inputs. Ordinary innovations are explicitly a coordinate ablation, while the wrapped update is also the additive torus manifold correction; adding a separately named identical manifold algorithm would create a duplicate baseline. The linear gain, Joseph covariance, identity local reset, and joint-noise covariance are derived in filtering_derivations.md. No IEKF theorem, UKF, or global Gaussian posterior claim is imported.

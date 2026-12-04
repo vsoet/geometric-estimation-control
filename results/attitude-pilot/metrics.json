@@ -1,0 +1,66 @@
+{
+  "reference_method": "DOP853 in (R, inertial angular momentum)",
+  "reference_rtol": 1e-12,
+  "reference_atol": 1e-14,
+  "audit_states": 3001,
+  "saved_states": 12001,
+  "clipped_intervals_per_axis": [
+    264,
+    227,
+    236
+  ],
+  "versus_reference_on_audit_grid": [
+    {
+      "substeps": 5,
+      "step_s": 0.01,
+      "attitude_rms_rad": 8.238295520745017e-07,
+      "attitude_max_rad": 1.3863154307921465e-06,
+      "rate_rms_rad_s": 2.0087642318610294e-08,
+      "rate_max_rad_s": 3.381164553342441e-08,
+      "orthogonality_fro_max": 1.6352240445566097e-14,
+      "determinant_abs_max": 6.5503158452884236e-15
+    },
+    {
+      "substeps": 10,
+      "step_s": 0.005,
+      "attitude_rms_rad": 2.0595097695917247e-07,
+      "attitude_max_rad": 3.465761828040138e-07,
+      "rate_rms_rad_s": 5.021151193075044e-09,
+      "rate_max_rad_s": 8.451484789847643e-09,
+      "orthogonality_fro_max": 1.8860090279876434e-14,
+      "determinant_abs_max": 1.3766765505351941e-14
+    },
+    {
+      "substeps": 20,
+      "step_s": 0.0025,
+      "attitude_rms_rad": 5.1486942038350295e-08,
+      "attitude_max_rad": 8.664370955908989e-08,
+      "rate_rms_rad_s": 1.2551934114557682e-09,
+      "rate_max_rad_s": 2.112693906568664e-09,
+      "orthogonality_fro_max": 2.230226853603187e-14,
+      "determinant_abs_max": 1.2878587085651816e-14
+    },
+    {
+      "substeps": 40,
+      "step_s": 0.00125,
+      "attitude_rms_rad": 1.2871623233215917e-08,
+      "attitude_max_rad": 2.166085570125412e-08,
+      "rate_rms_rad_s": 3.1378556075310036e-10,
+      "rate_max_rad_s": 5.2815046745524e-10,
+      "orthogonality_fro_max": 5.254832671960213e-14,
+      "determinant_abs_max": 3.0309088572266774e-14
+    }
+  ],
+  "reference_group_defects": {
+    "orthogonality_fro_max": 3.627138187411683e-15,
+    "determinant_abs_max": 2.55351295663786e-15
+  },
+  "selected_vs_half_step_on_saved_grid": {
+    "attitude_rms_rad": 3.8613866508932594e-08,
+    "attitude_max_rad": 6.498285392042293e-08,
+    "rate_rms_rad_s": 9.414402312755516e-10,
+    "rate_max_rad_s": 1.5845434405764957e-09
+  },
+  "group_checks_passed": true,
+  "error_budgets_passed": true
+}

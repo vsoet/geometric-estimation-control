@@ -1,0 +1,100 @@
+{
+  "motion": "slew-hold",
+  "template_truth_sha256": "70af8a313646bf0d8e1f1cc056a4bdfe1a94e506aa66efcdb4160bc95a64b1c3",
+  "slew_hold": {
+    "angle_at_slew_end_deg": 29.999999999999996,
+    "peak_x_command_nm": 0.11423973285781064,
+    "x_limit_nm": 0.12,
+    "hold_max_rate_rad_s": 1.712870025937646e-17,
+    "analytic_angle_max_error_rad": 7.066252641482657e-15,
+    "analytic_rate_max_error_rad_s": 2.3037127760972e-15
+  },
+  "truth_npz_sha256": "6e9b95d71d510c7babb0052bc59c214bd260734ae736eaaa695a8ef15840d614",
+  "truth_config_sha256": "e55e3620bd4c2fedda099947021d82e2c4922df706e2de229f544cbeecd94807",
+  "rng": "PCG64 / SeedSequence",
+  "source_step_defects": {
+    "rate_step_max_abs_rad_s": 2.168404344971009e-19,
+    "rotation_step_max_abs": 2.220446049250313e-16
+  },
+  "gyro_samples": 3001,
+  "input_intervals": 600,
+  "scheduled_orientations": 151,
+  "scenarios": {
+    "nominal": {
+      "orientation_samples": 151,
+      "coincident_sensor_ticks": 151,
+      "first_available_tick_at_or_after_outage_end": [],
+      "longest_orientation_spacing_s": 0.2,
+      "adjacent_orientation_pairs": 150,
+      "nine_state_condition_count": 150,
+      "max_relative_derivative_bound": 0.030299984920351755,
+      "first_longest_window_finite_difference": {
+        "first_tick": 0,
+        "last_tick": 80,
+        "rate_steps_rad_s": [
+          1e-05,
+          5e-06
+        ],
+        "relative_derivative_distance_from_identity": 0.00025109939883518093,
+        "step_halving_change": 1.985480984680833e-10,
+        "relative_singular_values": [
+          1.00001216488833,
+          1.0000000000184013,
+          0.9999878332592192
+        ]
+      }
+    },
+    "early": {
+      "orientation_samples": 141,
+      "coincident_sensor_ticks": 141,
+      "first_available_tick_at_or_after_outage_end": [
+        1600
+      ],
+      "longest_orientation_spacing_s": 2.2,
+      "adjacent_orientation_pairs": 140,
+      "nine_state_condition_count": 140,
+      "max_relative_derivative_bound": 0.35277977979560493,
+      "first_longest_window_finite_difference": {
+        "first_tick": 720,
+        "last_tick": 1600,
+        "rate_steps_rad_s": [
+          1e-05,
+          5e-06
+        ],
+        "relative_derivative_distance_from_identity": 0.2533191668183325,
+        "step_halving_change": 8.71372699894027e-11,
+        "relative_singular_values": [
+          1.0305118517450886,
+          1.0000000000281095,
+          0.9669524245292717
+        ]
+      }
+    },
+    "late": {
+      "orientation_samples": 141,
+      "coincident_sensor_ticks": 141,
+      "first_available_tick_at_or_after_outage_end": [
+        5600
+      ],
+      "longest_orientation_spacing_s": 2.2,
+      "adjacent_orientation_pairs": 140,
+      "nine_state_condition_count": 140,
+      "max_relative_derivative_bound": 0.030299984920351755,
+      "first_longest_window_finite_difference": {
+        "first_tick": 4720,
+        "last_tick": 5600,
+        "rate_steps_rad_s": [
+          1e-05,
+          5e-06
+        ],
+        "relative_derivative_distance_from_identity": 1.364690908918636e-11,
+        "step_halving_change": 1.7196110845118945e-11,
+        "relative_singular_values": [
+          1.000000000012899,
+          1.0000000000029414,
+          0.9999999999975753
+        ]
+      }
+    }
+  }
+}

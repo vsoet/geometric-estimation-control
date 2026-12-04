@@ -11,13 +11,13 @@
 \newcommand{\Log}{\operatorname{Log}}
 \newcommand{\SO}{\mathrm{SO}(3)}
 \title{Geometric State Estimation and Stochastic Control\\[4pt]
-\large Paired experiments on angular noise and a numerical foundation for attitude estimation}
+\large Paired experiments on angular noise and rigid-body attitude estimation}
 \author{Geometric Estimation and Control Project}
-\date{Working paper \quad 2 December 2026}
+\date{Working paper \quad 4 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Tracking a periodic quantity requires choosing how to measure disagreement between a prediction and an observation. A separate choice concerns how to weight measurements whose errors are dependent. We isolate these choices in paired simulations of two to 32 angles. In a ten-second two-angle benchmark, wrapping the innovation reduced mean trial error by about 0.606 rad under dependent sensor noise. In a shorter stress experiment, retaining the full covariance gave its largest observed benefit when process and sensor cross-covariances had opposite signs. We then derive rotation-vector coordinates for three-dimensional attitude, including a reproducible convention for a half-turn, and verify the maps against independent numerical constructions. These primitives support the project's next stage of rigid-body simulation.
+Tracking a periodic quantity requires choosing how to measure disagreement between a prediction and an observation. A separate choice concerns how to weight measurements whose errors are dependent. We isolate these choices in paired simulations of two to 32 angles. In a ten-second two-angle benchmark, wrapping the innovation reduced mean trial error by about 0.606 rad under dependent sensor noise. We next simulate a torque-driven rigid body with a drifting gyroscope and intermittent orientation readings. A hidden-torque counterexample shows when spin and bias can produce indistinguishable logs. We compare an additive coordinate EKF and a multiplicative error-state EKF on the same observations. Across two motions and three orientation schedules, their attitude RMSEs differed by at most $0.000191^\circ$.
 \end{abstract}
 
 \section{Introduction}
@@ -102,17 +102,127 @@ For $c<0$ the logarithm uses the symmetric matrix
 Choose the largest diagonal entry, breaking exact ties by lowest index $j$. The $j$th column is $(1-c)u_j u$ with norm at least $(1-c)/\sqrt3$, since $\sum_j u_j^2=1$. Its normalization therefore gives the axis with positive pivot component without dividing by a vanishing sine. If $s>8\epsilon$, choose its sign by the dot product with $b$. Otherwise return $\pi$ times the positive-pivot axis. Here $\epsilon=2^{-52}$ is float64 machine epsilon. This last rule deliberately treats a narrow band around the half-turn as unresolved. For an exact rotation in that band, snapping changes its physical angle by at most $\arcsin(8\epsilon)$ because $\pi-\alpha=\arcsin s$. This bound concerns that branch decision in exact arithmetic. Roundoff in the input or in the computed axis can also affect the output. The logarithm checks proper rotation membership to absolute tolerance $10^{-12}$ in Frobenius orthogonality defect and determinant defect.
 
 \paragraph{Independent checks.}
-The suite compares \eqref{eq:exp} with a general matrix exponential and a quaternion-based rotation implementation. Analytic half-turn matrices $2uu^T-I$ exercise mixed signs and tied pivots. Inputs just below and above $\pi$ test the reversal of the principal axis and the numerical tie policy. Tiny-angle tests compare rotation vectors directly, down to $10^{-310}$ rad on one test axis. A matrix-only absolute tolerance would also accept identity there. A seeded sample of 256 quaternion rotations checks reconstruction, inversion and change of frame. The last identity follows from $R\widehat vR^T=\widehat{Rv}$ (proper rotations preserve the oriented cross product) applied termwise to the exponential series. Known quarter-turns check the side of a body-frame correction. The project suite passed all 86 test cases in the recorded Windows float64 environment.
+The suite compares \eqref{eq:exp} with a general matrix exponential and a quaternion-based rotation implementation. Analytic half-turn matrices $2uu^T-I$ exercise mixed signs and tied pivots. Inputs just below and above $\pi$ test the reversal of the principal axis and the numerical tie policy. Tiny-angle tests compare rotation vectors directly, down to $10^{-310}$ rad on one test axis. A matrix-only absolute tolerance would also accept identity there. A seeded sample of 256 quaternion rotations checks reconstruction, inversion and change of frame. The last identity follows from $R\widehat vR^T=\widehat{Rv}$ (proper rotations preserve the oriented cross product) applied termwise to the exponential series. Known quarter-turns check the side of a body-frame correction. At the geometry milestone all 86 then-current project tests passed in the recorded Windows float64 environment.
 
-\paragraph{Reproduction and next experiment.}
+\paragraph{Reproduction.}
 The README gives the commands for reproducing the torus experiments. To run the geometry suite from the installed checkout, use
 \begin{verbatim}
 python -m pytest tests/test_so3.py -q
 \end{verbatim}
-The next experiment concerns attitude dynamics. For constant body angular velocity $\omega$, differentiating $R_0\Exp(t\omega)$ gives $\dot R=R\widehat\omega$. This identity supplies an analytic reference trajectory for a future rigid-body integrator. The longer-term control question is whether uncertainty in attitude and disturbances changes the torque selected by a constrained controller. Addressing it requires a plant, a nominal controller, and an explicit model for uncertainty in the optimization.
+The same exponential now advances the simulated body on every integration step. The new question is how accurately the resulting trajectory can serve as truth when an estimator is scored against it.
+
+\newpage
+\section{From body torque to a truth trajectory}
+Consider a rigid body about its center of mass, with constant symmetric positive-definite body inertia $J$. Angular velocity $\omega$ and torque $u$ have body coordinates. A body-fixed vector $e$ has inertial velocity $(R\omega)\times(Re)=R(\omega\times e)$ because proper rotations preserve oriented cross products. Applying this to each basis vector gives $\dot R=R\widehat\omega$. With inertial angular momentum $H=RJ\omega$, the physical balance law is $\dot H=Ru$. Differentiate the product and multiply by $R^T$ to obtain
+\[
+  J\dot\omega=u-\omega\times J\omega .
+\]
+An ideal actuator clips each component of the sampled command to its axis limit. A separate hidden disturbance torque is then added to obtain $u$. The two inputs remain fixed in body coordinates until the next actuator tick. Saving both will let a future estimator use the applied command, while the simulator alone receives the disturbance.
+
+\paragraph{Advancing one hold.}
+Define $f(\omega,u)=J^{-1}(u-\omega\times J\omega)$. For a substep $h$ entirely inside one hold we take
+\[
+  v=\omega+\tfrac h2 f(\omega,u),\qquad
+  \omega^+=\omega+h f(v,u),\qquad R^+=R\Exp(hv).
+\]
+We solve the linear system with $J$ at each rate evaluation. The exponential preserves the group in exact arithmetic by Section~\ref{sec:so3}. To see the local accuracy, write $W=\widehat\omega$ and $F=\widehat{f(\omega,u)}$. Differentiation gives $\ddot R=R(W^2+F)$. Expanding the exponential yields $R^+=R[I+hW+\tfrac{h^2}{2}(W^2+F)]+O(h^3)$. The rate step gives $\omega^+=\omega+hf+\tfrac{h^2}{2}D_\omega f\,f+O(h^3)$, also matching the exact Taylor expansion. On a bounded neighborhood the step has derivative $I+O(h)$ in state entries. Over $n$ steps with $nh\le T$, the accumulated local defects are bounded by $Knh^3\exp(CT)=O(h^2)$, for constants uniform on that neighborhood. Aligning every input jump with a step boundary is essential to this argument.
+
+\paragraph{Physical checks.}
+An unforced principal-axis spin has $\omega\times J\omega=0$, hence constant rate. Direct differentiation then gives the solution $R(t)=R_0\Exp(t\omega)$. Tests start away from the identity and include a principal axis oblique to the stored coordinate axes. A freely tumbling asymmetric body provides another check. Its inertial momentum stays fixed by the balance law. Its kinetic energy satisfies $\dot E=\omega^TJ\dot\omega=\omega^Tu$ since $\omega^T(\omega\times J\omega)=0$. In a six-second asymmetric-body test at a 1 ms step, the observed peak drifts were $1.51\times10^{-7}$ kg\,m$^2$/s or less in the momentum vector norm and $4.05\times10^{-8}$ J or less in energy.
+
+\newpage
+\section{How finely must truth be integrated?}
+The open-loop pilot spans 30 seconds. Three sinusoids with different frequencies request torque at 20 Hz. Axis clipping and a small independently sampled bounded disturbance exercise changes in acceleration. Every solver receives exactly the same 600 held input pairs. The saved trajectory uses 20 substeps per hold and includes its initial and terminal states, giving 12,001 samples. The initial attitude, rates, inertia, limits, disturbance law and seed are specified in \texttt{configs/attitude\_truth.json}.
+
+An independent reference evolves the entries of $R$ and the inertial momentum $H$. It recovers $\omega=J^{-1}R^T H$ and integrates $\dot R=R\widehat\omega$, $\dot H=Ru$ with adaptive DOP853 \cite{scipy}, restarting at input switches. We use relative tolerance $10^{-12}$ and absolute tolerance $10^{-14}$ in the stored SI coordinates. Table~\ref{tab:truth} compares the solutions at 3,001 shared 100 Hz timestamps. Attitude discrepancy is the principal angle of $R_1^T R_2$. Rate discrepancy is $\|\omega_1-\omega_2\|_2$.
+
+\begin{table}[h]
+\centering
+\caption{Maximum discrepancy from the inertial-momentum reference over the pilot. The saved trajectory uses a 2.5 ms step.}\label{tab:truth}
+\begin{tabular}{rrr}\hline
+Step (ms) & Attitude (rad) & Body rate (rad/s)\\ \hline
+10   & $1.3863\times10^{-6}$ & $3.3812\times10^{-8}$\\
+5    & $3.4658\times10^{-7}$ & $8.4515\times10^{-9}$\\
+2.5  & $8.6644\times10^{-8}$ & $2.1127\times10^{-9}$\\
+1.25 & $2.1661\times10^{-8}$ & $5.2815\times10^{-10}$\\ \hline
+\end{tabular}
+\end{table}
+
+Direct comparison of the 2.5 and 1.25 ms runs at every saved tick gave peak differences of $6.50\times10^{-8}$ rad and $1.59\times10^{-9}$ rad/s (rounded upward). Both were below the pilot numerical budgets of $10^{-5}$ rad and $10^{-6}$ rad/s. The root-mean-square differences were $3.86\times10^{-8}$ rad and $9.41\times10^{-10}$ rad/s. These comparisons measure numerical sensitivity for one forcing history. Future experiments that change the motion or feed estimates back into a controller require fresh checks.
+
+At the truth milestone all 108 then-current project tests passed, including the 22 rigid-body and pilot tests. A second full invocation reproduced the saved trajectory and numerical metrics byte for byte on the same machine. We next use that trajectory to generate observations that different estimators can replay.
+
+\newpage
+\section{What a drifting gyro and an orientation sensor measure}
+The gyro records $y_k=\omega_k+b_k+\eta_k$ in body coordinates at 100 Hz. Its bias evolves by $b_{k+1}=b_k+\xi_k$. At 5 Hz the orientation sensor records $Z_j=R_j\Exp(\epsilon_j)$. We assume independent centered Gaussian noise vectors across times and sources, with diagonal covariances in the displayed coordinates. The initial bias has per-axis standard deviation 0.012 rad/s. One bias increment has standard deviation $2\times10^{-5}$ rad/s per axis. Thus after 3,000 intervals the per-axis end-to-start variance is 3,000 times the increment variance, by expansion of the variance of a sum of independent increments. The gyro standard deviations are $(0.003,0.003,0.004)$ rad/s. Orientation noise has standard deviation 0.010 rad per rotation-vector component.
+
+We replay two 30-second motions. One follows the disturbed three-axis trajectory in Section~7. The other slews $30^\circ$ about a principal axis in six seconds and then holds. An open-loop torque sequence accelerates and brakes symmetrically. Its peak of 0.11424 N\,m is within the modeled 0.12 N\,m axis limit. The piecewise quadratic angle obtained by integrating the held angular accelerations agrees with the simulated attitude to within $7.1\times10^{-15}$ rad over all saved ticks. The observations, common to all estimators, are generated before outages are applied. Separate scenarios remove orientation samples on $[2,4)$ or $[12,14)$ seconds. Both retain 141 of 151 orientation readings and all 3,001 gyro readings.
+
+\paragraph{An instantaneous ambiguity.}
+Every choice $(\omega+c,b-c)$ gives the same ideal gyro reading. An exact orientation observation gives $R$ directly and still leaves $c$ free. Over time the motion supplies another constraint. If $\omega$ is constant and $T\|\omega\|<\pi$, the two attitudes at the ends of a window give $\omega=\Log(R_0^TR_T)/T$ because $R_T=R_0\Exp(T\omega)$. At a gyro tick $b=y-\omega$. Without the short-arc condition an extra whole turn about the spin axis gives the same orientation endpoint.
+
+\paragraph{When hidden torque can also change.}
+Compare a body at rest with one that spins about its principal x axis. In each $T=0.2$ s orientation period its rate goes linearly from $v$ to $-v$ and back to $v$, where $v=5\times10^{-5}$ rad/s. The mean rate is zero on each half-period, so every sampled attitude equals the resting attitude. The necessary torque magnitude $J_{xx}4v/T=0.0018$ N\,m is within the modeled disturbance bound, and each sign change aligns with an actuator tick. Choosing $b_k=-\omega_k$ makes every ideal gyro reading zero as well. The finite increments have support under the Gaussian drift model. This is an ambiguity between input and state paths. Their probabilities need not be equal.
+
+\newpage
+\section{Distinguishability with fixed total torque}
+Consider the midpoint truth step in Section~6 with exact endpoint attitudes, a starting gyro reading, and fixed inertia and total torque history. Let $T=nh$ and let $M$ bound the starting and midpoint speeds on all $n$ substeps. With $\lambda_-$ and $\lambda_+$ the extreme eigenvalues of $J$, define
+\[
+ L=(\lambda_+-\lambda_-)M/\lambda_-,\qquad B=(e^{LT}-1+MT)/2.
+\]
+When $B<1$ these observations locally distinguish all nine starting coordinates.
+
+\paragraph{Proof.}
+Let $G$ be the derivative of ending attitude in right rotation coordinates with respect to initial rate. Subtract $(\lambda_-+\lambda_+)I/2$ from $J$ inside $\omega\times J\omega$. This preserves the cross product and bounds $\|D_\omega f\|$ by $L$ since each differentiated cross-product term has norm at most $(\lambda_+-\lambda_-)M/2$ before the solve. Each rate step has derivative $I+hD f(v)(I+hD f(\omega)/2)$, differing from $I$ by at most $e^{hL}-1$. Expanding products of these factors shows that the midpoint-rate derivative at step $j$ differs from $I$ by at most $e^{L(j+1/2)h}-1$.
+
+Differentiate the product of step rotations. Its normalized derivative $G/T$ averages those midpoint derivatives, each premultiplied by the remaining inverse rotations and by $\int_0^1\Exp(-shv_j)\,ds$. The integral is the right derivative of the step exponential: differentiating $\Exp(sa)$ in direction $p$ gives a right perturbation satisfying $z'=-a\times z+p$, $z(0)=0$. These premultipliers have norm at most one. Using $\|\Exp(a)-I\|\le\|a\|$ by integration, their distances from $I$ are at most $(n-j-1/2)hM$. This term averages to $TM/2$. By convexity, $e^{Ls}-1\le(s/T)(e^{LT}-1)$, and the midpoint times average to $T/2$. Adding the two bounds gives $\|G/T-I\|\le B$. If $B<1$, $G$ is invertible. The local inverse function theorem applied in the shortest-log chart then recovers initial rate locally. The first attitude fixes $R_0$ and the first gyro gives $b_0=y_0-\omega_0$.
+
+\paragraph{Pilot evidence.}
+Evaluated on the stored trajectories, the largest $B$ over the original motion and all three schedules was 0.681 (rounded upward), and for the slew and hold it was 0.353. Every adjacent pair satisfied the sufficient condition, including each pair spanning an outage. Finite differences of the endpoint supplied a separate numerical check on the longest gaps. These calculations condition on the external torque as well as the command. A filter only receives the applied command and the noisy sensors. The following sections evaluate two filters on these archived observations. The sensor milestone brought the passing test count to 124.
+
+\newpage
+\section{Two attitude filters with a common physical model}
+How much does the choice of attitude coordinates matter once both filters respect the rotation measurement? We give both EKFs the same physical prior, applied torques, midpoint mean dynamics and sensor observations. In the multiplicative EKF the nominal rotation is a matrix and the true attitude is written $R\Exp(\delta\theta)$. The coordinate EKF instead stores modified Rodrigues parameters (MRPs) $p=v/(1+s)$ for a unit quaternion with vector part $v$ and scalar part $s$, and adds corrections directly to $p$. The local error about a reference rotation is also the principle underlying Markley's multiplicative formulation \cite{markley}.
+
+\paragraph{Prediction.}
+For the step in Section~6 write $a=hv$, $E=\Exp(a)$ and $A(w)=J^{-1}(\widehat{Jw}-\widehat w J)$. The formula for $A$ follows by differentiating $-w\times Jw$ in the rate equation. Put $V=I+hA(w)/2$, $W=I+hA(v)V$. The right perturbation of the old rotation is transported through $E$ by $E^T$, and the midpoint rate perturbation contributes $J_r(a)hV$, with $J_r(a)=\int_0^1\Exp(-ta)\,dt$ as derived in Section~9. The resulting physical error transition is
+\[
+ F_r=\begin{pmatrix}E^T&J_r(a)hV&0\\0&W&0\\0&0&I\end{pmatrix}.
+\]
+For the coordinate filter, a small right rotation gives $dp=C\,d\theta$, where $4C=(1-p^Tp)I+2\widehat p+2pp^T$. Indeed, quaternion multiplication gives $dv=(sI+\widehat v)d\theta/2$ and $ds=-v^Td\theta/2$; substitute these in the quotient derivative of $p$ using $v=2p/(1+p^Tp)$ and $s=(1-p^Tp)/(1+p^Tp)$. Thus $D=\mathrm{diag}(C,I,I)$ maps physical errors to chart errors, and the coordinate transition is $D_{\rm new}F_rD_{\rm old}^{-1}$ by the chain rule. The same coordinate change maps the prior and process covariances. Both filters approximate the disturbance by white angular acceleration matched to rate-increment variance over one actuator hold.
+
+\paragraph{Observations and injection.}
+The gyro observes $w+b$. In a chart frozen at the predicted attitude the orientation residual is $\Log(R^TZ)$. To first order $\Log(\Exp(\delta\theta)\Exp(\epsilon))=\delta\theta+\epsilon$, by expanding the exponentials at zero. The two physical measurement Jacobians are therefore $[0,I,I]$ and $[I,0,0]$. The coordinate filter multiplies them by $D^{-1}$. We stack simultaneous observations, use their independent noise covariances and compute a Joseph covariance update as in Section~2.
+
+After a multiplicative correction $d$, the new right error of an old perturbation $d+e$ is $\Log(\Exp(-d)\Exp(d+e))=J_r(d)e+O(\|e\|^2)$ by the exponential derivative. After an additive correction the reset derivative is identity while the MRP sheet stays fixed. For a raw corrected $p$ with $p^Tp>1$ we negate its quaternion, representing the same rotation by $-p/(p^Tp)$. Its derivative is $-I/(p^Tp)+2pp^T/(p^Tp)^2$. In either method the full covariance is transformed by $\mathrm{diag}(G_\theta,I,I)$ and its transpose, preserving the mapping of cross-covariances.
+
+\newpage
+\section{Results on identical sensor logs}
+The common prior had rotation vector $(0.18,-0.12,0.24)$ rad, zero rate and bias, and local per-axis standard deviations of 0.10 rad, 0.12 rad/s and 0.012 rad/s respectively. Each of the six archived logs was replayed once per method, using only applied torque and the available measurements for estimation. All twelve runs completed the 3,001 posterior gyro ticks. The early orientation outage was $[2,4)$ s and the late outage $[12,14)$ s.
+
+\begin{table}[h]
+\centering
+\caption{Attitude RMSE in degrees. The final column shows coordinate minus multiplicative RMSE in millidegrees. Each row compares the same motion and sensor draws.}\label{tab:ekf}
+\begin{tabular}{llrrr}\hline
+Motion & Schedule & Coordinate & Multiplicative & Difference\\ \hline
+Three-axis & Nominal & 0.356335 & 0.356214 & 0.121\\
+           & Early    & 0.384129 & 0.383979 & 0.150\\
+           & Late     & 0.371994 & 0.371911 & 0.083\\
+Slew/hold  & Nominal & 0.363739 & 0.363596 & 0.143\\
+           & Early    & 0.393306 & 0.393116 & 0.190\\
+           & Late     & 0.371272 & 0.371130 & 0.142\\ \hline
+\end{tabular}
+\end{table}
+
+The differences in Table~\ref{tab:ekf} are small relative to the changes during the early outages. The coordinate filter switched MRP sheets once on each three-axis log. The multiplicative filter had slightly lower attitude RMSE on every log. These results describe two trajectories with shared sensor draws. A population comparison requires independent trials and paired uncertainty estimates.
+
+\paragraph{Verification.}
+Centered differences at two perturbation sizes tested all nine columns of the native prediction, observation and reset Jacobians. Cases included a noncommuting motion and an MRP branch crossing on both prediction and correction. The largest absolute entrywise Jacobian discrepancy was below $1.34\times10^{-10}$. The largest discrepancy for a dense covariance transformed with the finite-difference reset was below $3.48\times10^{-13}$. Independent processes reproduced all twelve posterior archives byte for byte, and the complete project suite passed 142 tests. The next milestone adds a manifold UKF and a predeclared multi-trial comparison.
 
 \begin{thebibliography}{9}
 \bibitem{sola} J. Sol\`a, J. Deray and D. Atchuthan. \emph{A micro Lie theory for state estimation in robotics}. Example 4 and Appendix D. \href{https://arxiv.org/abs/1812.01537}{arXiv:1812.01537}.
 \bibitem{hoeffding} W. Hoeffding. Probability inequalities for sums of bounded random variables. \emph{Journal of the American Statistical Association}, 58 (1963), 13--30, Theorem 2. \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+\bibitem{scipy} SciPy Developers. \emph{SciPy 1.15.3 Reference Guide}, \href{https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.integrate.solve_ivp.html}{\texttt{scipy.integrate.solve\_ivp}}, entries for DOP853, \texttt{rtol} and \texttt{atol}.
+\bibitem{markley} F. L. Markley. \emph{Multiplicative versus additive filtering for spacecraft attitude determination}. Section on the multiplicative EKF, discussion following Eq.~(22). \href{https://ntrs.nasa.gov/citations/20040037784}{NASA NTRS 20040037784}.
 \end{thebibliography}
 \end{document}

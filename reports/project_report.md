@@ -1,14 +1,86 @@
-# Project report — 2 December 2026
+# Project report — 4 December 2026
+
+## Milestone 3 — two attitude EKFs on six saved logs
+
+Both the additive coordinate EKF in modified Rodrigues parameters (MRPs) and the right-multiplicative error-state EKF completed all six 30-second logs. Both estimated attitude, body angular rate and gyro bias. In this paired pilot, changing the filter changed whole-log attitude RMSE by at most **0.000191°**. Removing orientation measurements during the early outage increased the multiplicative EKF's RMSE by **0.0278°** on the disturbed trajectory and **0.0295°** on the slew and hold, relative to the matching nominal runs. [Derivations](../docs/attitude_ekf.md) · [Machine-readable metrics](../results/attitude-ekf/metrics.json)
+
+![Absolute attitude error for both EKFs and the paired difference on each log](../results/attitude-ekf/comparison.png)
+
+### Paired results
+
+Each entry is **coordinate / multiplicative**. RMSE uses the norm of the post-update physical error at all 3,001 gyro ticks, including the initial and terminal ticks. Attitude error is the principal relative angle. Rate and bias use body-coordinate vector differences. The early and late outages remove orientation samples on [2,4) s and [12,14) s, respectively.
+
+| Motion | Orientation schedule | Attitude RMSE (°) | Rate RMSE (rad/s) | Bias RMSE (rad/s) |
+|---|---|---:|---:|---:|
+| Disturbed three-axis | Nominal | 0.356335 / 0.356214 | 0.003221 / 0.003217 | 0.003246 / 0.003242 |
+| Disturbed three-axis | Early outage | 0.384129 / 0.383979 | 0.003199 / 0.003195 | 0.003246 / 0.003241 |
+| Disturbed three-axis | Late outage | 0.371994 / 0.371911 | 0.003242 / 0.003238 | 0.003267 / 0.003264 |
+| 30° slew and hold | Nominal | 0.363739 / 0.363596 | 0.003795 / 0.003790 | 0.003853 / 0.003848 |
+| 30° slew and hold | Early outage | 0.393306 / 0.393116 | 0.003796 / 0.003790 | 0.003881 / 0.003875 |
+| 30° slew and hold | Late outage | 0.371272 / 0.371130 | 0.003794 / 0.003789 | 0.003852 / 0.003847 |
+
+The multiplicative filter had the lower observed attitude RMSE on all six logs. Those logs share one set of sensor draws and two motion histories, so the six differences supply descriptive evidence only. The three-axis runs each exercised one MRP shadow switch. The slew runs exercised none. Across the twelve runs the smallest posterior eigenvalue in right-body error coordinates was 2.635 × 10⁻⁸, and the largest entrywise covariance asymmetry was 2.033 × 10⁻²⁰. The fraction of ticks inside the nominal 95% nine-dimensional error ellipsoid ranged from 93.87% to 99.63%. Time correlation and the local Gaussian approximation limit the interpretation of this diagnostic. [Per-run scores, paired deltas and input hashes](../results/attitude-ekf/metrics.json)
+
+### What was held equal
+
+The common prior rotation vector was (0.18, −0.12, 0.24) rad, with zero mean rate and bias. Initial physical standard deviations were 0.10 rad for local angle, 0.12 rad/s for rate and 0.012 rad/s for bias on every axis. Both received identical applied commands and sensor events, processed simultaneous gyro and orientation readings together, used the same midpoint dynamics and assumed the same disturbance and sensor statistics. The coordinate EKF mapped the prior and process uncertainty into its current chart. Both used a fixed process approximation matching the rate-increment variance of a complete actuator hold. Bias increments were applied only at the gyro clock. No parameter was tuned per filter or log. Scoring truth, hidden torques and realized biases stayed outside the estimator interface. [Pilot settings](../configs/attitude_ekf.json) · [Model, chart policy and proofs](../docs/attitude_ekf.md)
+
+### Derivative and covariance checks
+
+The centered-difference audit used two perturbation sizes, all nine native coordinates, and four cases per method. It covered zero, a noncommuting motion, a near-half-turn and a crossing that forced the MRP shadow representation in both prediction and correction. The maximum absolute entrywise discrepancies over the audit were 1.079 × 10⁻¹⁰ for prediction, 1.334 × 10⁻¹⁰ for observation and 7.030 × 10⁻¹¹ for reset. The maximum discrepancy in a transported dense covariance against the finite-difference reset was 3.473 × 10⁻¹³. Separate end-to-end tests checked the actual simultaneous update with attitude/rate/bias correlations, matched physical priors, analytic noise-free rotation, asynchronous torque and sensor timing, small-error agreement and time-stamped failure at the relative half-turn. All 142 project tests passed, including 18 new cases. [Numerical audit](../results/attitude-ekf/jacobian_checks.json) · [Tests](../tests/test_attitude_ekf.py)
+
+### Serial filter latency
+
+The nominal disturbed log was replayed serially after a 200-event warm-up per method, using a fresh filter for timing. Hardware was an AMD Ryzen 9 8945HS on Windows 11, with CPython 3.13.5, NumPy 2.1.3, SciPy 1.15.3 and float64 CPU arrays. OpenBLAS, OpenMP and MKL thread limits were set to one. Times include method-local allocation, linear solves, covariance checks and reset. File loading, creation of replay events, posterior storage, truth scoring and plotting are outside the timed interval. Combined timing covers the prediction and available update for a tick, including the initial update-only tick. [Exact timings and call counts](../results/attitude-ekf/timing.json)
+
+| Method | Timed operation | Calls | Median (ms) | p95 (ms) | p99 (ms) | Max (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| Coordinate | Prediction | 3,000 | 0.216 | 0.354 | 0.459 | 1.211 |
+| Coordinate | Gyro update | 2,850 | 0.082 | 0.143 | 0.188 | 0.666 |
+| Coordinate | Joint update | 151 | 0.210 | 0.329 | 0.442 | 0.471 |
+| Coordinate | Combined | 3,001 | 0.303 | 0.502 | 0.681 | 1.779 |
+| Multiplicative | Prediction | 3,000 | 0.144 | 0.206 | 0.289 | 1.261 |
+| Multiplicative | Gyro update | 2,850 | 0.095 | 0.140 | 0.200 | 0.754 |
+| Multiplicative | Joint update | 151 | 0.172 | 0.220 | 0.341 | 0.444 |
+| Multiplicative | Combined | 3,001 | 0.241 | 0.356 | 0.473 | 1.726 |
+
+All measured sensor updates took under 1 ms. Two combined steps per method exceeded 1 ms. Neither method exceeded the 10 ms gyro interval in this run. Future closed-loop latency measurements must also include the controller and surrounding loop.
+
+### Reproduce the comparison
+
+From the prepared checkout, choose a fresh output directory. A second process reproduced all 12 posterior archives, the configuration, numerical scores, finite-difference audit and generated results table byte for byte. The plotting dependencies emitted deprecation warnings in the full test run.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+.\.venv\Scripts\python.exe -m geometric_estimation.experiments.attitude_ekf --config configs/attitude_ekf.json --data-dir results --output results/my-ekf --timing
+.\.venv\Scripts\python.exe reports/render_attitude_ekf.py results/my-ekf
+.\.venv\Scripts\python.exe -m pytest -q --basetemp=.tmp/pytest-my-ekf
+```
+
+If the local scoring truth and bias archives are absent, first generate `attitude-pilot`, `sensors-saved` and `sensors-slew-hold` under a fresh data directory. Then pass that directory to `--data-dir`.
+
+```powershell
+$ekfData='results/rebuilt-ekf-inputs'
+.\.venv\Scripts\python.exe -m geometric_estimation.experiments.attitude_truth --config configs/attitude_truth.json --output "$ekfData/attitude-pilot"
+.\.venv\Scripts\python.exe -m geometric_estimation.experiments.attitude_sensors --config configs/attitude_sensors.json --truth-dir "$ekfData/attitude-pilot" --motion saved --output "$ekfData/sensors-saved"
+.\.venv\Scripts\python.exe -m geometric_estimation.experiments.attitude_sensors --config configs/attitude_sensors.json --truth-dir "$ekfData/attitude-pilot" --motion slew-hold --output "$ekfData/sensors-slew-hold"
+```
+
+Next is the manifold UKF and a paired, multi-trial estimator benchmark with predeclared conditions and trial-level uncertainty. Invariant filtering and the two control milestones remain separate research questions.
+
+## Archived report — paired torus benchmark, 2 December 2026
 
 The [new project introduction](project_introduction.pdf) extends the two-angle results below with the nine-condition stress comparison at 2, 8, and 32 angles. The [complete stress table](../results/torus-stress/report.md) includes all four estimators and paired intervals.
 
-## Outcome
+### Outcome
 
 The project now has a reproducible circular-noise simulator and a paired two-angle local-filter benchmark. The requested four-way comparison is implemented, mathematically documented, and evaluated on 1,000 independent trial streams per noise condition. Every method sees the same prior and observations within each trial. The project is still an estimation testbed; rigid-body estimation and control are future releases.
 
 The package, configuration, tests, derivations, and generated outputs remain local to `geometric-estimation-control`. Nothing was published externally. No new heavy dependencies were introduced for this milestone.
 
-## Mathematical work completed
+### Mathematical work completed
 
 The [filtering derivations](../docs/filtering_derivations.md) specify the uniform local prior, derive the covariance of the cosine-copula von Mises pair, and prove the gain's minimum-variance property within the linear surrogate. They derive the Joseph covariance update and explain why the additive torus needs an identity local reset Jacobian away from the cut. They also show the equivalence between wrapped additive correction and coordinatewise circle multiplication.
 
@@ -23,7 +95,7 @@ Quadrature orders 128 and 256 differed by at most 1.56e-15 rad^2 for these covar
 
 The local linear model is not an exact global torus posterior: finite-concentration noise can cross the local chart cut. Ordinary innovations are deliberately a coordinate ablation. These experiments do not imply that every EKF suffers the same failure or that a manifold UKF/invariant EKF would perform better.
 
-## Evaluation results
+### Evaluation results
 
 The [predeclared protocol](../docs/paired_torus_protocol.md) uses 200 transitions over 10 s, independent process noise, measurement dependence lambda=0 or 0.8, and four algorithms. Smoke, pilot, and evaluation use distinct seed domains. The 64-trial pilot was followed by an unchanged 1,000-trial evaluation; no result-based tuning occurred.
 
@@ -55,7 +127,7 @@ These are counts for a defined event, distinct from numerical failure. There wer
 
 The [generated report](../results/torus-evaluation/report.md) records the full comparison. Reproduce the run to obtain the metrics JSON, trial CSV, and raw NPZ with truth, noises, measurements, estimates, and failure ticks.
 
-## Verification and reproducibility
+### Verification and reproducibility
 
 **54 tests passed**, with no failed or skipped tests. The 14 visible warnings originate from the existing Matplotlib/pyparsing dependency combination. Checks include:
 
@@ -77,7 +149,7 @@ From the project directory in PowerShell:
 
 Choose a fresh output directory. Use `--split smoke` or `--split pilot` for smaller workloads. Installation and the working Windows interpreter path are documented in [README.md](../README.md).
 
-## Remaining work and next milestone
+### Remaining work and next milestone
 
 The requested two-angle comparison is complete. The broader torus benchmark still needs predeclared stress conditions and dimensions 8/32 using explicitly independent dependent-pair blocks. A useful next gate is to test whether the small covariance effect persists under those changes without changing information or tuning budgets.
 

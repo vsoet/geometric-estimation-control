@@ -5,8 +5,33 @@ How much does respecting angular geometry improve state estimation, and when do 
 - [Working paper (PDF)](reports/project_introduction.pdf) and [LaTeX source](reports/project_introduction.tex)
 - [Milestones and current progress](docs/status.md)
 - [Benchmark results and figures](results/torus-stress/report.md)
+- [Attitude EKF comparison on all six saved logs](reports/project_report.md) and [Jacobian and reset derivations](docs/attitude_ekf.md)
 
-The torus experiments are complete for the tested scenarios at 2, 8, and 32 angles. The SO(3) exponential and logarithm are implemented and verified. Rigid-body truth simulation is the next milestone.
+The torus experiments cover the tested scenarios at 2, 8, and 32 angles. The attitude testbed now uses verified SO(3) operations to simulate a torque-driven rigid body. Its first 30-second trajectory and step-refinement study are complete. [Attitude pilot report](reports/attitude_truth.md) · [Attitude roadmap](docs/attitude_roadmap.md)
+
+## Run the rigid-body truth pilot
+
+From the installed checkout, choose a fresh output directory.
+
+```powershell
+.\.venv\Scripts\python.exe -m geometric_estimation.experiments.attitude_truth --config configs/attitude_truth.json --output results/my-attitude-pilot
+.\.venv\Scripts\python.exe -m pytest tests/test_rigid_body.py tests/test_attitude_truth.py -q --basetemp=.tmp/pytest-attitude
+```
+
+The runner saves every attitude and body rate, the requested and applied torques, and the hidden disturbances. It compares four time steps with an adaptive inertial-momentum reference. At the selected 2.5 ms step, halving the step changed attitude by at most 6.50 × 10⁻⁸ rad on this pilot. [Diagnostic figure](results/attitude-pilot/diagnostic.png) · [Numerical metrics](results/attitude-pilot/metrics.json)
+
+## Replay the attitude sensors
+
+Six ready-to-use logs pair a 100 Hz gyro and a 5 Hz orientation sensor on two motions. One motion performs a 30° slew over six seconds and then holds. Separate logs remove the orientation readings during the slew or during the hold. The gyro continues through both outages. [Sensor report and reproduction commands](reports/attitude_sensors.md) · [Distinguishability proof](docs/attitude_sensors.md) · [Slew-outage log](results/sensors-slew-hold/measurements-early.npz)
+
+```python
+from geometric_estimation.models.attitude_sensors import SensorReplay
+
+log = SensorReplay.load("results/sensors-slew-hold/measurements-early.npz")
+print(sum(e.orientation_b_to_i is not None for e in log.events()))  # 141
+```
+
+## Torus stress experiments
 
 ![Effect of retaining noise cross-covariances across the three tested dimensions](results/torus-stress/covariance_effect.png)
 
@@ -72,7 +97,7 @@ Use the Python installation path on your machine if the WindowsApps alias fails.
 
 ## Mathematical contract
 
-- [Model and conventions](docs/mathematical_model.md): domains, branch choices, units, proofs, future rigid-body conventions.
+- [Model and conventions](docs/mathematical_model.md) covers domains, branch choices, frame and torque conventions, the truth-step derivation and bounds on changes in error scores.
 - [Noise models](docs/noise_models.md): rejection proof, theoretical moments, inverse-CDF error bound, statistical thresholds, exact references read.
 - [Decisions](docs/decisions.md): scope, dependency and configuration choices, unresolved issues.
 - [Benchmark protocol](docs/benchmark_protocol.md): fair comparisons and latency requirements for subsequent work.
@@ -82,4 +107,4 @@ The inverse CDF has a derived exact-arithmetic discretization bound and independ
 
 Same-environment replay was checked for exact array and metric equality. Across environments, use the explicit deterministic test tolerances (at most 1e-12 for the stated recurrence/residual checks), the configured CDF tolerance, and the derived sampling thresholds; bitwise agreement, identical plot rendering, and cross-version random streams are not promised.
 
-Current filters are local linear torus estimators. The SO(3) geometry primitives are ready for rigid-body simulation. Subsequent milestones cover rigid-body filters, conditional invariant filtering, nominal MPC, stochastic MPC and performance measurements. Licensing is deferred to release preparation.
+Current filters include local torus estimators, a coordinate attitude EKF and a multiplicative error-state EKF. The next attitude milestone adds a manifold UKF and a paired multi-trial estimation benchmark. Conditional invariant filtering, nominal MPC and stochastic MPC have separate milestones. Licensing is deferred to release preparation.

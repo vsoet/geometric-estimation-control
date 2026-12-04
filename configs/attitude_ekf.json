@@ -1,0 +1,12 @@
+{
+  "inertia_kg_m2": [[1.8, 0, 0], [0, 2.3, 0], [0, 0, 3.1]],
+  "prior_rotation_vector_rad": [0.18, -0.12, 0.24],
+  "prior_rate_rad_s": [0, 0, 0],
+  "prior_bias_rad_s": [0, 0, 0],
+  "prior_std": [0.1, 0.1, 0.1, 0.12, 0.12, 0.12, 0.012, 0.012, 0.012],
+  "torque_half_width_nm": [0.003, 0.003, 0.002],
+  "torque_hold_s": 0.05,
+  "gyro_std_rad_s": [0.003, 0.003, 0.004],
+  "orientation_std_rad": [0.010, 0.010, 0.010],
+  "bias_increment_std_rad_s": [0.00002, 0.00002, 0.00002]
+}
