@@ -1,0 +1,236 @@
+{
+  "results": {
+    "iid": {
+      "pairs": 8,
+      "ok": 8,
+      "failed": [
+        0,
+        0
+      ],
+      "hold_rmse_deg": [
+        0.7731354880087493,
+        0.6303649255633473
+      ],
+      "delta_deg": -0.14277056244540198,
+      "bootstrap_95": [
+        -0.21477773861205265,
+        -0.06602930157444513
+      ],
+      "settled": [
+        8,
+        8
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "fallback": [
+        0.10062499999999999,
+        0.14895833333333336
+      ],
+      "filter_p95": [
+        0.3740025102160871,
+        0.43931749096373085
+      ],
+      "solver_p95": [
+        23.606652503804067,
+        25.671107494053988
+      ],
+      "torque_rmse": [
+        0.01620586838982422,
+        0.01632706232524373
+      ],
+      "bias_rmse": [
+        0.0042714429923138095,
+        0.0038739678086306766
+      ],
+      "attitude_rmse": [
+        0.4875646741468744,
+        0.35662437765298155
+      ],
+      "paired_settling_losses": [],
+      "iterative_fallbacks": [
+        483,
+        715
+      ],
+      "deadline_fallbacks": [
+        0,
+        0
+      ],
+      "iteration_limits": [
+        483,
+        715
+      ],
+      "late_decisions": [
+        3,
+        3
+      ]
+    },
+    "constant": {
+      "pairs": 8,
+      "ok": 8,
+      "failed": [
+        0,
+        0
+      ],
+      "hold_rmse_deg": [
+        9.308833566928303,
+        0.7029156121434783
+      ],
+      "delta_deg": -8.605917954784825,
+      "bootstrap_95": [
+        -9.842604860892608,
+        -7.4591370571812385
+      ],
+      "settled": [
+        1,
+        8
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "fallback": [
+        0.5997916666666666,
+        0.39979166666666666
+      ],
+      "filter_p95": [
+        0.3903724962583509,
+        0.44657000216830045
+      ],
+      "solver_p95": [
+        41.280269999333534,
+        36.82559249828046
+      ],
+      "torque_rmse": [
+        0.017230138280833033,
+        0.0023095516970485846
+      ],
+      "bias_rmse": [
+        0.027192286397305192,
+        0.003869461589505143
+      ],
+      "attitude_rmse": [
+        6.056205248363568,
+        0.3559675221449702
+      ],
+      "paired_settling_losses": [],
+      "iterative_fallbacks": [
+        2878,
+        1919
+      ],
+      "deadline_fallbacks": [
+        1,
+        0
+      ],
+      "iteration_limits": [
+        2878,
+        1919
+      ],
+      "late_decisions": [
+        35,
+        0
+      ]
+    },
+    "constant-outage": {
+      "pairs": 8,
+      "ok": 8,
+      "failed": [
+        0,
+        0
+      ],
+      "hold_rmse_deg": [
+        9.601621075336757,
+        0.8419461855881429
+      ],
+      "delta_deg": -8.759674889748613,
+      "bootstrap_95": [
+        -10.444861510019681,
+        -7.240548045356074
+      ],
+      "settled": [
+        1,
+        8
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "fallback": [
+        0.49645833333333333,
+        0.3066666666666667
+      ],
+      "filter_p95": [
+        0.38355250253516715,
+        0.45996250228199637
+      ],
+      "solver_p95": [
+        41.387622500769794,
+        36.60618750473077
+      ],
+      "torque_rmse": [
+        0.017230138280833033,
+        0.002309514146590074
+      ],
+      "bias_rmse": [
+        0.029322045655302737,
+        0.004338339116350691
+      ],
+      "attitude_rmse": [
+        6.192282912843446,
+        0.45503903985479016
+      ],
+      "pointing_recovered_after_outage": [
+        0,
+        8
+      ],
+      "paired_settling_losses": [],
+      "iterative_fallbacks": [
+        2383,
+        1472
+      ],
+      "deadline_fallbacks": [
+        0,
+        0
+      ],
+      "iteration_limits": [
+        2383,
+        1472
+      ],
+      "late_decisions": [
+        48,
+        6
+      ]
+    }
+  },
+  "gates": {
+    "iid": {
+      "complete": true,
+      "hold": true,
+      "settling": true,
+      "torque": true,
+      "fallback": false,
+      "filter_latency": false,
+      "solver_latency": true
+    },
+    "constant": {
+      "complete": true,
+      "hold": true,
+      "settling": true,
+      "torque": true,
+      "fallback": true,
+      "filter_latency": true,
+      "solver_latency": true
+    },
+    "constant-outage": {
+      "complete": true,
+      "hold": null,
+      "settling": true,
+      "torque": true,
+      "fallback": true,
+      "filter_latency": false,
+      "solver_latency": true
+    }
+  },
+  "passes": false
+}

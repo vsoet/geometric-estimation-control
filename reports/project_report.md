@@ -1,5 +1,9 @@
 # Project report — 4 December 2026
 
+## Final disturbance-estimation decision: 5 December 2026
+
+The project closed with the released multiplicative EKF and nominal MPC. The candidate reduced mean hold error from 9.309° to 0.703° under constant load, but increased fallback under independent loads beyond the release limit and exceeded the filter-latency limit in two scenarios. [Verified 48-run results and complete gate table](../results/attitude-disturbance-final/report.md)
+
 ## Stochastic MPC extension — verified paired comparison
 
 The six-scenario controller took longer to solve and showed no clear hold-tracking improvement over nominal MPC. A separate replay reproduced all 48 cases on the same 24 matched pairs. Both controllers settled in all 12 independent-load trials and only 2 of 12 constant-load trials in each archive. In the replay, constant-load decisions exceeded 50 ms **892 times with scenario MPC** and **225 times with nominal MPC**, out of 7,200 per controller. The paired estimates and their uncertainty are in the typeset report. [LaTeX working paper (PDF)](project_introduction.pdf) · [Protocol and reproduction commands](../docs/attitude_stochastic_mpc.md) · [Raw-trace audit](../results/attitude-stochastic-mpc-verification/audit.json)

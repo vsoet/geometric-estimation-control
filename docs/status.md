@@ -2,6 +2,10 @@
 
 Updated 4 December 2026 (Europe/Berlin).
 
+## Final closeout: 5 December 2026
+
+The simulation project is complete with the released multiplicative EKF and nominal MPC unchanged. All 48 final traces were audited and 165 regression tests passed. The candidate improved constant-load tracking but missed the independent-load fallback gate and two filter-latency gates. [Final results and decision](../results/attitude-disturbance-final/report.md)
+
 ## Stochastic MPC extension complete - verified paired comparison
 
 The shared-input scenario formulation was derived and evaluated against nominal MPC on 24 matched pairs. All 48 simulations were replayed and audited from raw traces. Scenario MPC took longer to solve without a clear hold-tracking gain. Both controllers settled in only 2/12 constant-load trials; nominal remains the comparison baseline, not a robust or real-time guarantee. [Derivation and results](attitude_stochastic_mpc.md#verified-result-4-december-2026)
