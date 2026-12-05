@@ -240,3 +240,8 @@ The requested two-angle comparison is complete. The broader torus benchmark stil
 SO(3) primitives and their zero/pi branch tests remain unfinished. They precede rigid-body truth integration, sensors, observability analysis, strong geometric filters, and any justified invariant-filter workstream. Nominal constrained MPC and an explicit stochastic MPC formulation remain separate later releases.
 
 Serial prediction/update/combined latency has not been measured. Batched evaluation throughput is not used to claim the <1 ms target. The environment remains a project venv sharing existing numerical packages; clean cross-platform installation, dependency warning cleanup, licensing, and a dedicated version-controlled release remain engineering gates. Numerical quadrature/inversion rounding is audited rather than formally certified. No publication or deployment is part of this milestone.
+
+
+## Final disturbance-estimation decision
+
+The simulation follow-up is closed. The optimized disturbance estimator reduced constant-load hold RMSE from 9.31° to 0.703° and improved settling from 1/8 to 8/8. It exceeded the filter latency limit under independent loads and during the constant-load outage, and the fallback limit under independent loads. The released EKF and nominal MPC remain the defaults. [Verified closeout and failed gates](../results/attitude-disturbance-final/report.md).

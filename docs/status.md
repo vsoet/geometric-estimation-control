@@ -1,6 +1,19 @@
 # Project status
 
-Updated 4 December 2026 (Europe/Berlin).
+Updated 5 December 2026 (Europe/Berlin).
+
+## Steps 14–16 complete — final disturbance-estimation decision
+
+The optimized sensor-only EKF preserved the constant-load benefit but missed the filter latency and independent-load fallback gates. The original EKF and nominal MPC remain the release defaults. All 48 runs were audited and 165 tests passed. [Final report](../results/attitude-disturbance-final/report.md) · [Reproduction protocol](attitude_disturbance_final.md)
+
+## Steps 9–10 complete — persistent-load sensitivity
+
+The local audit verified all 92 scheduled runs. In eight held-out constant-load diagnostic pairs, feeding the true load to the EKF reduced mean hold RMSE from 8.666° to 0.788° and improved settling from 4/8 to 8/8. The tenfold gyro-bias random-walk adjustment worsened hold RMSE and failed the declared screen. The existing release defaults are retained. The follow-up continued with disturbance identifiability and a sensor-only EKF. [Results](../results/attitude-load-sensitivity/report.md) · [Working plan](attitude_roadmap.md#active-working-plan)
+
+## Step 8 complete - persistent-load diagnosis
+
+All 72 matched simulations completed. Exact-state feedback settled in every case; EKF feedback settled in only 1/12 with PD and 2/12 with nominal MPC. Disabling the deadline-only fallback changed no tracking results. This diagnosis informed the completed Steps 9–10 sensitivity study. [Diagnostic and frozen table](attitude_persistent_load_diagnosis.md)
+
 
 ## Stochastic MPC extension complete - verified paired comparison
 

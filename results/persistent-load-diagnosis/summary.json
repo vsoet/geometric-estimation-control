@@ -1,0 +1,121 @@
+{
+  "cells": {
+    "exact/pd": {
+      "n": 12,
+      "settled": 12,
+      "applied_limit_violations": 0,
+      "feasible_at_reference": 12,
+      "hold_rmse_deg": 0.4856746494685152,
+      "last5_rmse_deg": 0.46574151501253874,
+      "fraction_hold_outside_band": 0.0,
+      "iteration_limits": 0.0,
+      "late_decisions": 0.0,
+      "fallback_count": 0.0
+    },
+    "exact/mpc_deadline": {
+      "n": 12,
+      "settled": 12,
+      "applied_limit_violations": 0,
+      "feasible_at_reference": 12,
+      "hold_rmse_deg": 0.5465228817299036,
+      "last5_rmse_deg": 0.10112310370918633,
+      "fraction_hold_outside_band": 0.03644314868804665,
+      "iteration_limits": 38.166666666666664,
+      "late_decisions": 0.0,
+      "fallback_count": 38.166666666666664
+    },
+    "exact/mpc_iterations": {
+      "n": 12,
+      "settled": 12,
+      "applied_limit_violations": 0,
+      "feasible_at_reference": 12,
+      "hold_rmse_deg": 0.5465228817299036,
+      "last5_rmse_deg": 0.10112310370918633,
+      "fraction_hold_outside_band": 0.03644314868804665,
+      "iteration_limits": 38.166666666666664,
+      "late_decisions": 0.0,
+      "fallback_count": 38.166666666666664
+    },
+    "multiplicative/pd": {
+      "n": 12,
+      "settled": 1,
+      "applied_limit_violations": 0,
+      "feasible_at_reference": 12,
+      "hold_rmse_deg": 9.923827658828474,
+      "last5_rmse_deg": 13.768713553878143,
+      "fraction_hold_outside_band": 0.9799389143412468,
+      "iteration_limits": 0.0,
+      "late_decisions": 0.0,
+      "fallback_count": 0.0
+    },
+    "multiplicative/mpc_deadline": {
+      "n": 12,
+      "settled": 2,
+      "applied_limit_violations": 0,
+      "feasible_at_reference": 12,
+      "hold_rmse_deg": 8.683791185710405,
+      "last5_rmse_deg": 11.900989431130958,
+      "fraction_hold_outside_band": 0.965222823823407,
+      "iteration_limits": 338.1666666666667,
+      "late_decisions": 10.25,
+      "fallback_count": 338.1666666666667
+    },
+    "multiplicative/mpc_iterations": {
+      "n": 12,
+      "settled": 2,
+      "applied_limit_violations": 0,
+      "feasible_at_reference": 12,
+      "hold_rmse_deg": 8.683791185710405,
+      "last5_rmse_deg": 11.900989431130958,
+      "fraction_hold_outside_band": 0.965222823823407,
+      "iteration_limits": 338.1666666666667,
+      "late_decisions": 13.083333333333334,
+      "fallback_count": 338.1666666666667
+    }
+  },
+  "paired": {
+    "exact/mpc_deadline -> exact/mpc_iterations": {
+      "mean_hold_delta_deg": 0.0,
+      "settled_a": 12,
+      "settled_b": 12,
+      "n": 12
+    },
+    "multiplicative/mpc_deadline -> multiplicative/mpc_iterations": {
+      "mean_hold_delta_deg": 0.0,
+      "settled_a": 2,
+      "settled_b": 2,
+      "n": 12
+    },
+    "exact/pd -> multiplicative/pd": {
+      "mean_hold_delta_deg": 9.438153009359956,
+      "settled_a": 12,
+      "settled_b": 1,
+      "n": 12
+    },
+    "exact/mpc_deadline -> multiplicative/mpc_deadline": {
+      "mean_hold_delta_deg": 8.1372683039805,
+      "settled_a": 12,
+      "settled_b": 2,
+      "n": 12
+    },
+    "exact/mpc_iterations -> multiplicative/mpc_iterations": {
+      "mean_hold_delta_deg": 8.1372683039805,
+      "settled_a": 12,
+      "settled_b": 2,
+      "n": 12
+    },
+    "exact/pd -> exact/mpc_iterations": {
+      "mean_hold_delta_deg": 0.06084823226138835,
+      "settled_a": 12,
+      "settled_b": 12,
+      "n": 12
+    },
+    "multiplicative/pd -> multiplicative/mpc_iterations": {
+      "mean_hold_delta_deg": -1.2400364731180684,
+      "settled_a": 1,
+      "settled_b": 2,
+      "n": 12
+    }
+  },
+  "failures": 0
+}

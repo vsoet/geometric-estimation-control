@@ -1,8 +1,6 @@
 # Roadmap for 3D attitude estimation and closed-loop pointing
 
-The next release will show a simulated rigid body pointing at a commanded orientation while estimating its attitude from noisy gyroscope readings and intermittent orientation measurements. It will answer two questions: which estimator gives better attitude estimates under the tested conditions, and whether the difference changes closed-loop pointing performance.
-
-The completed torus benchmark and verified `SO(3)` operations are the starting point. The simulator, attitude filters, and controller are planned deliverables. See [current project status](status.md) and the [original brief](../../Geometric_Estimation_Project_Brief.md).
+As of 5 December 2026, the published portfolio release and the local evaluation of the sensor-only disturbance EKF are complete. The [active working plan](#active-working-plan) defines one final optimization pass, one fresh paired evaluation, and the decision that closes the project. See [current project status](status.md) and the [original brief](../../Geometric_Estimation_Project_Brief.md).
 
 ## Common pilot scenario
 
@@ -34,7 +32,7 @@ Proposed pilot settings are a 30-second run, gyro at 100 Hz, orientation measure
 
 Milestones 1–7 complete the **simulation-based 3D estimation and nominal pointing release**. The main deliverable is a defensible comparison of estimator performance and its consequences for pointing. Comparable performance between two estimators can be a useful result when the experiment is precise enough to constrain the difference.
 
-The **stochastic-control release** adds a separate milestone. Choose one explicit formulation, such as minimizing sample-average tracking cost across simulated disturbance and initial-state scenarios. Compare it with nominal MPC on fresh evaluation trials and report its cost in solve time as well as any tracking or recovery benefit. A probabilistic constraint guarantee requires a separate argument with stated assumptions.
+The **stochastic-control extension** compared shared-input scenario MPC with nominal MPC on 24 matched pairs. The scenario method took longer to solve and produced no clear hold-error improvement. Under constant loads, each controller met the settling gate in 2 of 12 trials in both the original evaluation and the audit replay. The replay reused the frozen cases. [Stochastic comparison and verification](attitude_stochastic_mpc.md#verified-result-4-december-2026)
 
 Three optional branches can follow the core release:
 
@@ -42,8 +40,63 @@ Three optional branches can follow the core release:
 - **Hardware-oriented validation.** Use a benchtop test or an independently checkable sensor replay to examine which assumptions survive contact with real measurements. Document which aspects of pointing or estimation the setup can verify.
 - **Robotics application or performance.** Extend the project to an encoder-equipped articulated mechanism, or profile the current implementation and accelerate the measured bottleneck with one backend. Use reference agreement as the acceptance check for optimized code.
 
-## First implementation task
+## Closeout of Steps 8–10
 
-Build the rigid-body truth simulator and its analytic reference tests. Record the frame, torque, units, and integration conventions in the existing model documentation. Produce one reproducible open-loop trajectory and a step-refinement report. This supplies the independent truth reference needed for the sensor and estimator milestones.
+- **Step 8, persistent-load diagnosis.** Across 72 archived-load simulations, exact-state feedback settled in all 12 cases per controller and policy. EKF feedback settled in 1/12 with PD and 2/12 with nominal MPC. Removing deadline-only fallback left tracking and settling unchanged in the paired comparisons. This points to state estimation under load as the priority for the tested cases. [Diagnosis and traces](attitude_persistent_load_diagnosis.md)
+- **Step 9, estimator sensitivity.** In eight fresh constant-load diagnostic pairs, providing the true load to the EKF predictor reduced mean hold RMSE from 8.666° to 0.788° and increased settling from 4/8 to 8/8. Increasing the assumed gyro-bias random-walk standard deviation tenfold increased hold RMSE to 11.579° and reduced settling to 3/8 in both policies. The known-load arm used privileged simulation truth and establishes the value of correcting that model input in this experiment. Estimating the load from sensors is the next question. [Protocol](attitude_load_sensitivity.md) · [Verified results](../results/attitude-load-sensitivity/report.md)
+- **Step 10, closeout.** The trace audit verified all 92 scheduled runs, including development runs, and the regression record reports 163 passing tests. The bias adjustment failed the screening gates. The multiplicative EKF and nominal MPC remain the release defaults. [Trace audit](../results/attitude-load-sensitivity/audit.json) · [Closeout](../results/attitude-load-sensitivity/closeout.json)
 
-Method references for the technical notes include [Markley on multiplicative attitude filtering](https://ntrs.nasa.gov/citations/20040037784), the [UKF-M implementation](https://caor-mines-paristech.github.io/ukfm/), and [Mesbah, Kolmanovsky, and Di Cairano on stochastic MPC](https://merl.com/publications/docs/TR2017-217.pdf). Cite precise passages or supply derivations for mathematical claims introduced during implementation.
+## Steps 11-13: frozen working plan
+
+| Step | Work | Acceptance evidence |
+|---|---|---|
+| **11. Check what the sensors can distinguish** | Treat an unknown constant body torque as three additional coordinates over a declared analysis window. Derive the sampled input-to-observation sensitivities for the augmented deterministic model, with initial angular velocity and gyro bias also unknown. Use applied torque and actual gyro/orientation schedules. Compare slew, hold, and outage windows separately. | Document the assumptions that distinguish a constant torque and the bias model from freely varying hidden paths. Validate the derivatives against independent finite differences. Report ranks, weak directions and singular values with stated scaling and window lengths. If a configuration is poorly conditioned, identify the unresolved combinations and test what an additional orientation fix or a different maneuver could resolve. |
+| **12. Pilot a sensor-only disturbance estimate** | If Step 11 supports a well-conditioned case, prototype one candidate, such as an augmented multiplicative EKF with a constant or slowly varying torque state. Tune on a new development split. Keep the existing controller fixed and compare the baseline, the candidate and the known-load oracle using matched inputs and self-generated sensor trajectories. | The candidate receives only measurements and applied commands. Verify the zero-load and known synthetic-load cases, covariance handling, and verified torque and bias scoring. Report torque recovery, attitude and bias errors, and pointing recovery. Freeze candidate settings and evaluation criteria before fresh-seed runs. |
+| **13. Evaluate and decide whether to release it** | Use fresh paired independent-load and constant-load trials, including the original deadline policy. Add an outage condition if the pilot shows that orientation gaps materially affect identifiability. Use the Step 9 practical gates as a starting proposal and predeclare any changes. | Report paired hold RMSE, settling counts, applied torque violations, fallbacks, and filter and solver tail latency. Include exact denominators and trial-level uncertainty. Archive inputs, traces and verification output. Retain the frozen defaults until the candidate passes the declared screen. Publish a scoped result even if the candidate fails. |
+
+The work started with **Step 11**. Its first deliverable is a short mathematical note and an independently checked numerical sensitivity table. The existing [sensor analysis](attitude_sensors.md) supplies the fixed-input starting point and an example of ambiguity when hidden paths vary freely. The known-load oracle supplies a diagnostic reference for Step 12. A second stochastic MPC design or solver change becomes a separate follow-up if new evidence identifies a planning or solver bottleneck.
+
+
+## Closeout of Steps 11-13
+
+- [Observability and estimator note](attitude_disturbance_identifiability.md).
+- [Verified held-out results](../results/attitude-disturbance-extension/report.md). Failed one or more gates. Retain the released EKF and nominal MPC defaults.
+
+## Frozen final working plan
+
+The augmented EKF brought constant-load hold RMSE from about 10° to 0.76° and settling from 0/8 to 8/8 in the held-out simulations. It missed the filter timing and independent-load fallback gates. Use the [Step 13 results](../results/attitude-disturbance-extension/report.md) as the reference for this final pass.
+
+### Step 14. One final optimization pass
+
+Profile the baseline and augmented EKF on identical saved measurement and command logs after warm-up. Inspect the archived independent-load solver traces and classify iteration-limit and wall-clock events separately. Use those traces to explain the fallback increase alongside the filter profile.
+
+Choose **one implementation change** based on the measured filter bottleneck. Keep the estimator equations, noise settings, MPC, and fallback policy fixed. Check numerical agreement with the original augmented filter for attitude, rate, bias, torque and covariance on deterministic and noisy replay, including an outage. Freeze tolerances before checking and run the regression suite. Record the before-and-after profile. If the change fails correctness or gives no repeatable speed benefit, revert it and freeze the original augmented filter as the candidate for Step 15.
+
+### Step 15. One fresh paired evaluation
+
+Freeze the baseline and candidate revisions, configurations, new seed list, arm order, metrics and gates before opening evaluation results. Run **eight fresh matched seeds** in each of three scenarios: independent interval loads, constant body loads, and constant body loads with the existing orientation outage. This gives **24 pairs and 48 scored runs**. Compare the released EKF and the frozen sensor-only candidate with identical MPC and the original wall-clock deadline. Share initial conditions and exogenous draws by pair, and generate measurements from each arm's own trajectory. Counterbalance execution order on the same recorded hardware and software environment.
+
+Report paired differences and descriptive uncertainty by scenario, with exact counts including failures. For latency, use the median across trials of the per-trial p95, separately for filter and solver, with the Step 13 timing boundaries. Record iteration-limit and deadline fallbacks separately and apply the following practical release gates.
+
+| Gate | Requirement to promote the candidate |
+|---|---|
+| Completion | All eight matched pairs complete in each scenario. |
+| Hold pointing error | Mean paired hold RMSE drops by at least 0.25° with constant loads without an outage. Under independent loads, mean paired hold RMSE rises by at most 0.10°. Report the outage effect separately. |
+| Settling and applied torque | In each scenario the candidate meets the frozen settling criterion in at least as many runs as the baseline, with zero applied torque-limit violations. Report individual paired settling losses. |
+| Fallback | The mean per-run fallback rate rises by at most 2 percentage points in each scenario. |
+| Latency | The candidate-to-baseline p95 ratio is at most 1.15 for the filter and at most 1.15 for the solver in each scenario. |
+
+### Step 16. Close the project
+
+- **All gates pass and verification succeeds.** Promote the candidate, document the released configuration and measured trade-offs, and close the follow-up.
+- **Any gate fails.** Close the follow-up with the current release defaults and publish the verified result and failed gates in the project report.
+
+Closeout requires a passing regression record for the accepted code, the frozen protocol and configs, raw trace audit, paired metrics, a gate-by-gate decision, and reproduction commands. Predeclare any rule for repeating a run interrupted by infrastructure. A replay on the same seeds is a verification check. The final evaluation ends this workstream. A new estimator, controller or hardware study can be scoped as a separate project.
+
+
+## Final closeout of Steps 14-16
+
+Simulation research is closed at the frozen evaluation. No further tuning cycle is included. Failed one or more gates. Retain the released EKF and nominal MPC defaults.
+
+- [Profile and reproduction](attitude_disturbance_final.md).
+- [Final gate-by-gate report](../results/attitude-disturbance-final/report.md).

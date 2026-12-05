@@ -1,0 +1,1199 @@
+{
+  "timing": {
+    "heldout-944101-iid-baseline": {
+      "baseline": [
+        0.3872199999999999,
+        0.3598,
+        0.34400999999999937,
+        0.300855,
+        0.30050999999999994
+      ],
+      "original": [
+        0.46135499999999996,
+        0.49703499999999956,
+        0.5000949999999997,
+        0.4401199999999999,
+        0.4206049999999997
+      ]
+    },
+    "heldout-944104-constant-outage-baseline": {
+      "baseline": [
+        0.3032099999999999,
+        0.326,
+        0.30755499999999997,
+        0.3185849999999998,
+        0.3596499999999992
+      ],
+      "original": [
+        0.43005499999999997,
+        0.48031999999999936,
+        0.46202999999999983,
+        0.43000999999999995,
+        0.4784749999999999
+      ]
+    }
+  },
+  "profile": {
+    "heldout-944101-iid-baseline/baseline": [
+      {
+        "file": "profile_attitude_disturbance.py",
+        "line": 22,
+        "name": "replay",
+        "self_s": 0.0078586,
+        "cum_s": 1.2225109,
+        "calls": 1
+      },
+      {
+        "file": "attitude.py",
+        "line": 211,
+        "name": "predict",
+        "self_s": 0.0164696,
+        "cum_s": 0.7312621,
+        "calls": 3000
+      },
+      {
+        "file": "attitude.py",
+        "line": 64,
+        "name": "transition",
+        "self_s": 0.051890900000000004,
+        "cum_s": 0.5709291000000001,
+        "calls": 3000
+      },
+      {
+        "file": "attitude.py",
+        "line": 190,
+        "name": "update",
+        "self_s": 0.046459600000000004,
+        "cum_s": 0.4787641,
+        "calls": 3001
+      },
+      {
+        "file": "attitude.py",
+        "line": 68,
+        "name": "acceleration",
+        "self_s": 0.0187118,
+        "cum_s": 0.24347380000000002,
+        "calls": 6000
+      },
+      {
+        "file": "attitude.py",
+        "line": 128,
+        "name": "checked_covariance",
+        "self_s": 0.025387700000000003,
+        "cum_s": 0.23983390000000002,
+        "calls": 6001
+      },
+      {
+        "file": "_linalg.py",
+        "line": 320,
+        "name": "solve",
+        "self_s": 0.0811823,
+        "cum_s": 0.1824089,
+        "calls": 18152
+      },
+      {
+        "file": "attitude.py",
+        "line": 115,
+        "name": "inject",
+        "self_s": 0.014636900000000001,
+        "cum_s": 0.17110940000000002,
+        "calls": 3001
+      },
+      {
+        "file": "numeric.py",
+        "line": 1528,
+        "name": "cross",
+        "self_s": 0.0653759,
+        "cum_s": 0.16327060000000002,
+        "calls": 6000
+      },
+      {
+        "file": "numeric.py",
+        "line": 2253,
+        "name": "allclose",
+        "self_s": 0.0088029,
+        "cum_s": 0.15343110000000001,
+        "calls": 6152
+      },
+      {
+        "file": "attitude.py",
+        "line": 71,
+        "name": "slope",
+        "self_s": 0.0218414,
+        "cum_s": 0.14620940000000002,
+        "calls": 6000
+      },
+      {
+        "file": "so3.py",
+        "line": 23,
+        "name": "hat",
+        "self_s": 0.0271862,
+        "cum_s": 0.12899380000000002,
+        "calls": 24002
+      },
+      {
+        "file": "numeric.py",
+        "line": 2349,
+        "name": "isclose",
+        "self_s": 0.07554190000000001,
+        "cum_s": 0.1254203,
+        "calls": 6152
+      },
+      {
+        "file": "so3.py",
+        "line": 14,
+        "name": "_real_array",
+        "self_s": 0.040503300000000006,
+        "cum_s": 0.10331380000000001,
+        "calls": 30305
+      },
+      {
+        "file": "attitude.py",
+        "line": 98,
+        "name": "observation",
+        "self_s": 0.0148915,
+        "cum_s": 0.1024342,
+        "calls": 3001
+      },
+      {
+        "file": "so3.py",
+        "line": 37,
+        "name": "exp_so3",
+        "self_s": 0.0323104,
+        "cum_s": 0.10030330000000001,
+        "calls": 6001
+      },
+      {
+        "file": "_special_matrices.py",
+        "line": 407,
+        "name": "block_diag",
+        "self_s": 0.047539500000000005,
+        "cum_s": 0.09282030000000001,
+        "calls": 6002
+      },
+      {
+        "file": "numeric.py",
+        "line": 1452,
+        "name": "moveaxis",
+        "self_s": 0.0275718,
+        "cum_s": 0.0835512,
+        "calls": 18000
+      },
+      {
+        "file": "attitude.py",
+        "line": 22,
+        "name": "right_jacobian",
+        "self_s": 0.0292817,
+        "cum_s": 0.0831263,
+        "calls": 6001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'all' of 'numpy.ndarray' objects>",
+        "self_s": 0.011919200000000001,
+        "cum_s": 0.0578019,
+        "calls": 36306
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'reduce' of 'numpy.ufunc' objects>",
+        "self_s": 0.0553335,
+        "cum_s": 0.0553335,
+        "calls": 48617
+      },
+      {
+        "file": "_linalg.py",
+        "line": 746,
+        "name": "cholesky",
+        "self_s": 0.026675400000000002,
+        "cum_s": 0.0529456,
+        "calls": 6001
+      },
+      {
+        "file": "_linalg.py",
+        "line": 148,
+        "name": "_commonType",
+        "self_s": 0.0225542,
+        "cum_s": 0.048556,
+        "calls": 24304
+      },
+      {
+        "file": "_methods.py",
+        "line": 68,
+        "name": "_all",
+        "self_s": 0.007394100000000001,
+        "cum_s": 0.045882700000000005,
+        "calls": 36306
+      },
+      {
+        "file": "numeric.py",
+        "line": 1388,
+        "name": "normalize_axis_tuple",
+        "self_s": 0.031096600000000002,
+        "cum_s": 0.0426394,
+        "calls": 36000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 2624,
+        "name": "norm",
+        "self_s": 0.0168365,
+        "cum_s": 0.0310075,
+        "calls": 9304
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.array>",
+        "self_s": 0.028595400000000003,
+        "cum_s": 0.028595400000000003,
+        "calls": 36155
+      },
+      {
+        "file": "_ufunc_config.py",
+        "line": 441,
+        "name": "__enter__",
+        "self_s": 0.0137175,
+        "cum_s": 0.026878500000000003,
+        "calls": 30305
+      },
+      {
+        "file": "_twodim_base_impl.py",
+        "line": 163,
+        "name": "eye",
+        "self_s": 0.0181161,
+        "cum_s": 0.024407,
+        "calls": 12153
+      },
+      {
+        "file": "attitude.py",
+        "line": 179,
+        "name": "process_covariance",
+        "self_s": 0.0226517,
+        "cum_s": 0.0235862,
+        "calls": 3000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 123,
+        "name": "_makearray",
+        "self_s": 0.014162200000000002,
+        "cum_s": 0.0221065,
+        "calls": 42305
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 2349,
+        "name": "sum",
+        "self_s": 0.0043471000000000004,
+        "cum_s": 0.020538,
+        "calls": 6002
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 2611,
+        "name": "all",
+        "self_s": 0.0033891000000000004,
+        "cum_s": 0.0179946,
+        "calls": 6152
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 69,
+        "name": "_wrapreduction",
+        "self_s": 0.0059319,
+        "cum_s": 0.0161065,
+        "calls": 6153
+      },
+      {
+        "file": "_linalg.py",
+        "line": 128,
+        "name": "isComplexType",
+        "self_s": 0.0109709,
+        "cum_s": 0.0160956,
+        "calls": 76064
+      }
+    ],
+    "heldout-944101-iid-baseline/original": [
+      {
+        "file": "profile_attitude_disturbance.py",
+        "line": 22,
+        "name": "replay",
+        "self_s": 0.0093786,
+        "cum_s": 1.7550008000000001,
+        "calls": 1
+      },
+      {
+        "file": "attitude_disturbance.py",
+        "line": 15,
+        "name": "predict",
+        "self_s": 0.024651000000000003,
+        "cum_s": 1.0458595000000002,
+        "calls": 3000
+      },
+      {
+        "file": "attitude_load_observability.py",
+        "line": 12,
+        "name": "augmented_transition",
+        "self_s": 0.048809000000000005,
+        "cum_s": 0.8041719,
+        "calls": 3000
+      },
+      {
+        "file": "attitude_disturbance.py",
+        "line": 23,
+        "name": "update",
+        "self_s": 0.0633602,
+        "cum_s": 0.6977713000000001,
+        "calls": 3001
+      },
+      {
+        "file": "attitude.py",
+        "line": 64,
+        "name": "transition",
+        "self_s": 0.054138200000000004,
+        "cum_s": 0.5969404,
+        "calls": 3000
+      },
+      {
+        "file": "attitude.py",
+        "line": 128,
+        "name": "checked_covariance",
+        "self_s": 0.028397000000000002,
+        "cum_s": 0.26831740000000004,
+        "calls": 6001
+      },
+      {
+        "file": "attitude.py",
+        "line": 68,
+        "name": "acceleration",
+        "self_s": 0.0196943,
+        "cum_s": 0.25477140000000004,
+        "calls": 6000
+      },
+      {
+        "file": "numeric.py",
+        "line": 1528,
+        "name": "cross",
+        "self_s": 0.0995994,
+        "cum_s": 0.2487321,
+        "calls": 9000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 320,
+        "name": "solve",
+        "self_s": 0.0898197,
+        "cum_s": 0.19678610000000002,
+        "calls": 18152
+      },
+      {
+        "file": "_special_matrices.py",
+        "line": 407,
+        "name": "block_diag",
+        "self_s": 0.0959552,
+        "cum_s": 0.1890013,
+        "calls": 12003
+      },
+      {
+        "file": "attitude.py",
+        "line": 115,
+        "name": "inject",
+        "self_s": 0.0157559,
+        "cum_s": 0.188095,
+        "calls": 3001
+      },
+      {
+        "file": "so3.py",
+        "line": 23,
+        "name": "hat",
+        "self_s": 0.0385274,
+        "cum_s": 0.1833023,
+        "calls": 33002
+      },
+      {
+        "file": "numeric.py",
+        "line": 2253,
+        "name": "allclose",
+        "self_s": 0.009805900000000001,
+        "cum_s": 0.17014010000000002,
+        "calls": 6152
+      },
+      {
+        "file": "attitude.py",
+        "line": 71,
+        "name": "slope",
+        "self_s": 0.022881400000000003,
+        "cum_s": 0.1526868,
+        "calls": 6000
+      },
+      {
+        "file": "numeric.py",
+        "line": 2349,
+        "name": "isclose",
+        "self_s": 0.0847119,
+        "cum_s": 0.1404686,
+        "calls": 6152
+      },
+      {
+        "file": "so3.py",
+        "line": 14,
+        "name": "_real_array",
+        "self_s": 0.0546938,
+        "cum_s": 0.1400449,
+        "calls": 39305
+      },
+      {
+        "file": "numeric.py",
+        "line": 1452,
+        "name": "moveaxis",
+        "self_s": 0.042255400000000005,
+        "cum_s": 0.1275637,
+        "calls": 27000
+      },
+      {
+        "file": "attitude.py",
+        "line": 22,
+        "name": "right_jacobian",
+        "self_s": 0.044891200000000006,
+        "cum_s": 0.1262123,
+        "calls": 9001
+      },
+      {
+        "file": "_arraypad_impl.py",
+        "line": 545,
+        "name": "pad",
+        "self_s": 0.018395500000000002,
+        "cum_s": 0.11525200000000001,
+        "calls": 3001
+      },
+      {
+        "file": "so3.py",
+        "line": 37,
+        "name": "exp_so3",
+        "self_s": 0.0362052,
+        "cum_s": 0.1105522,
+        "calls": 6001
+      },
+      {
+        "file": "attitude.py",
+        "line": 98,
+        "name": "observation",
+        "self_s": 0.0159724,
+        "cum_s": 0.10391790000000001,
+        "calls": 3001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'reduce' of 'numpy.ufunc' objects>",
+        "self_s": 0.083105,
+        "cum_s": 0.083105,
+        "calls": 66619
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'all' of 'numpy.ndarray' objects>",
+        "self_s": 0.0152709,
+        "cum_s": 0.07530250000000001,
+        "calls": 45306
+      },
+      {
+        "file": "numeric.py",
+        "line": 1388,
+        "name": "normalize_axis_tuple",
+        "self_s": 0.0475727,
+        "cum_s": 0.0648214,
+        "calls": 54000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 746,
+        "name": "cholesky",
+        "self_s": 0.0318572,
+        "cum_s": 0.06109270000000001,
+        "calls": 6001
+      },
+      {
+        "file": "_methods.py",
+        "line": 68,
+        "name": "_all",
+        "self_s": 0.009598500000000001,
+        "cum_s": 0.060031600000000004,
+        "calls": 45306
+      },
+      {
+        "file": "_arraypad_impl.py",
+        "line": 470,
+        "name": "_as_pairs",
+        "self_s": 0.0122591,
+        "cum_s": 0.0556837,
+        "calls": 6002
+      },
+      {
+        "file": "_linalg.py",
+        "line": 148,
+        "name": "_commonType",
+        "self_s": 0.024535400000000002,
+        "cum_s": 0.051779200000000004,
+        "calls": 24304
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.array>",
+        "self_s": 0.0463702,
+        "cum_s": 0.0463702,
+        "calls": 63159
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 2349,
+        "name": "sum",
+        "self_s": 0.0094071,
+        "cum_s": 0.043574,
+        "calls": 12003
+      },
+      {
+        "file": "_linalg.py",
+        "line": 2624,
+        "name": "norm",
+        "self_s": 0.022972700000000002,
+        "cum_s": 0.042407400000000005,
+        "calls": 12304
+      },
+      {
+        "file": "_twodim_base_impl.py",
+        "line": 163,
+        "name": "eye",
+        "self_s": 0.026979600000000003,
+        "cum_s": 0.038000900000000004,
+        "calls": 18154
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 69,
+        "name": "_wrapreduction",
+        "self_s": 0.012500200000000001,
+        "cum_s": 0.0332802,
+        "calls": 12154
+      },
+      {
+        "file": "_ufunc_config.py",
+        "line": 441,
+        "name": "__enter__",
+        "self_s": 0.0149396,
+        "cum_s": 0.029455400000000003,
+        "calls": 30305
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.zeros>",
+        "self_s": 0.025674100000000002,
+        "cum_s": 0.025674100000000002,
+        "calls": 39309
+      }
+    ],
+    "heldout-944104-constant-outage-baseline/baseline": [
+      {
+        "file": "profile_attitude_disturbance.py",
+        "line": 22,
+        "name": "replay",
+        "self_s": 0.0080082,
+        "cum_s": 1.233028,
+        "calls": 1
+      },
+      {
+        "file": "attitude.py",
+        "line": 211,
+        "name": "predict",
+        "self_s": 0.0167688,
+        "cum_s": 0.7416388,
+        "calls": 3000
+      },
+      {
+        "file": "attitude.py",
+        "line": 64,
+        "name": "transition",
+        "self_s": 0.053169100000000004,
+        "cum_s": 0.5796466,
+        "calls": 3000
+      },
+      {
+        "file": "attitude.py",
+        "line": 190,
+        "name": "update",
+        "self_s": 0.046936500000000006,
+        "cum_s": 0.4814642,
+        "calls": 3001
+      },
+      {
+        "file": "attitude.py",
+        "line": 68,
+        "name": "acceleration",
+        "self_s": 0.019045000000000003,
+        "cum_s": 0.24673530000000002,
+        "calls": 6000
+      },
+      {
+        "file": "attitude.py",
+        "line": 128,
+        "name": "checked_covariance",
+        "self_s": 0.025589300000000002,
+        "cum_s": 0.24180400000000002,
+        "calls": 6001
+      },
+      {
+        "file": "_linalg.py",
+        "line": 320,
+        "name": "solve",
+        "self_s": 0.08223950000000001,
+        "cum_s": 0.18474390000000002,
+        "calls": 18142
+      },
+      {
+        "file": "attitude.py",
+        "line": 115,
+        "name": "inject",
+        "self_s": 0.014775700000000001,
+        "cum_s": 0.17244210000000001,
+        "calls": 3001
+      },
+      {
+        "file": "numeric.py",
+        "line": 1528,
+        "name": "cross",
+        "self_s": 0.06620730000000001,
+        "cum_s": 0.1653813,
+        "calls": 6000
+      },
+      {
+        "file": "numeric.py",
+        "line": 2253,
+        "name": "allclose",
+        "self_s": 0.0088956,
+        "cum_s": 0.154308,
+        "calls": 6142
+      },
+      {
+        "file": "attitude.py",
+        "line": 71,
+        "name": "slope",
+        "self_s": 0.0223636,
+        "cum_s": 0.1485062,
+        "calls": 6000
+      },
+      {
+        "file": "so3.py",
+        "line": 23,
+        "name": "hat",
+        "self_s": 0.027489000000000003,
+        "cum_s": 0.1306981,
+        "calls": 24002
+      },
+      {
+        "file": "numeric.py",
+        "line": 2349,
+        "name": "isclose",
+        "self_s": 0.0759655,
+        "cum_s": 0.1261301,
+        "calls": 6142
+      },
+      {
+        "file": "so3.py",
+        "line": 14,
+        "name": "_real_array",
+        "self_s": 0.0413245,
+        "cum_s": 0.10483840000000001,
+        "calls": 30285
+      },
+      {
+        "file": "attitude.py",
+        "line": 98,
+        "name": "observation",
+        "self_s": 0.014959100000000001,
+        "cum_s": 0.10218740000000001,
+        "calls": 3001
+      },
+      {
+        "file": "so3.py",
+        "line": 37,
+        "name": "exp_so3",
+        "self_s": 0.0328736,
+        "cum_s": 0.1016287,
+        "calls": 6001
+      },
+      {
+        "file": "_special_matrices.py",
+        "line": 407,
+        "name": "block_diag",
+        "self_s": 0.0483448,
+        "cum_s": 0.0941164,
+        "calls": 6002
+      },
+      {
+        "file": "numeric.py",
+        "line": 1452,
+        "name": "moveaxis",
+        "self_s": 0.0280859,
+        "cum_s": 0.08472500000000001,
+        "calls": 18000
+      },
+      {
+        "file": "attitude.py",
+        "line": 22,
+        "name": "right_jacobian",
+        "self_s": 0.0294288,
+        "cum_s": 0.08361110000000001,
+        "calls": 6001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'all' of 'numpy.ndarray' objects>",
+        "self_s": 0.012067900000000001,
+        "cum_s": 0.05860050000000001,
+        "calls": 36286
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'reduce' of 'numpy.ufunc' objects>",
+        "self_s": 0.0559694,
+        "cum_s": 0.0559694,
+        "calls": 48577
+      },
+      {
+        "file": "_linalg.py",
+        "line": 746,
+        "name": "cholesky",
+        "self_s": 0.0268503,
+        "cum_s": 0.0532786,
+        "calls": 6001
+      },
+      {
+        "file": "_linalg.py",
+        "line": 148,
+        "name": "_commonType",
+        "self_s": 0.0230984,
+        "cum_s": 0.049218000000000005,
+        "calls": 24284
+      },
+      {
+        "file": "_methods.py",
+        "line": 68,
+        "name": "_all",
+        "self_s": 0.007432200000000001,
+        "cum_s": 0.0465326,
+        "calls": 36286
+      },
+      {
+        "file": "numeric.py",
+        "line": 1388,
+        "name": "normalize_axis_tuple",
+        "self_s": 0.0315461,
+        "cum_s": 0.0431969,
+        "calls": 36000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 2624,
+        "name": "norm",
+        "self_s": 0.0167861,
+        "cum_s": 0.031053400000000002,
+        "calls": 9284
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.array>",
+        "self_s": 0.0287764,
+        "cum_s": 0.0287764,
+        "calls": 36145
+      },
+      {
+        "file": "_ufunc_config.py",
+        "line": 441,
+        "name": "__enter__",
+        "self_s": 0.013740200000000001,
+        "cum_s": 0.026833500000000003,
+        "calls": 30285
+      },
+      {
+        "file": "_twodim_base_impl.py",
+        "line": 163,
+        "name": "eye",
+        "self_s": 0.0178859,
+        "cum_s": 0.024250400000000002,
+        "calls": 12143
+      },
+      {
+        "file": "attitude.py",
+        "line": 179,
+        "name": "process_covariance",
+        "self_s": 0.0228707,
+        "cum_s": 0.023819,
+        "calls": 3000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 123,
+        "name": "_makearray",
+        "self_s": 0.014389,
+        "cum_s": 0.022536,
+        "calls": 42285
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 2349,
+        "name": "sum",
+        "self_s": 0.0043194,
+        "cum_s": 0.0207039,
+        "calls": 6002
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 2611,
+        "name": "all",
+        "self_s": 0.0034532,
+        "cum_s": 0.018098,
+        "calls": 6142
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 69,
+        "name": "_wrapreduction",
+        "self_s": 0.0060028,
+        "cum_s": 0.0162355,
+        "calls": 6143
+      },
+      {
+        "file": "_linalg.py",
+        "line": 128,
+        "name": "isComplexType",
+        "self_s": 0.0110495,
+        "cum_s": 0.0161786,
+        "calls": 75994
+      }
+    ],
+    "heldout-944104-constant-outage-baseline/original": [
+      {
+        "file": "profile_attitude_disturbance.py",
+        "line": 22,
+        "name": "replay",
+        "self_s": 0.0092113,
+        "cum_s": 1.7562645000000001,
+        "calls": 1
+      },
+      {
+        "file": "attitude_disturbance.py",
+        "line": 15,
+        "name": "predict",
+        "self_s": 0.025085200000000002,
+        "cum_s": 1.0549793,
+        "calls": 3000
+      },
+      {
+        "file": "attitude_load_observability.py",
+        "line": 12,
+        "name": "augmented_transition",
+        "self_s": 0.049560200000000006,
+        "cum_s": 0.8115485,
+        "calls": 3000
+      },
+      {
+        "file": "attitude_disturbance.py",
+        "line": 23,
+        "name": "update",
+        "self_s": 0.0630933,
+        "cum_s": 0.6902318000000001,
+        "calls": 3001
+      },
+      {
+        "file": "attitude.py",
+        "line": 64,
+        "name": "transition",
+        "self_s": 0.0548278,
+        "cum_s": 0.6017538,
+        "calls": 3000
+      },
+      {
+        "file": "attitude.py",
+        "line": 128,
+        "name": "checked_covariance",
+        "self_s": 0.0286074,
+        "cum_s": 0.2681603,
+        "calls": 6001
+      },
+      {
+        "file": "attitude.py",
+        "line": 68,
+        "name": "acceleration",
+        "self_s": 0.019875800000000002,
+        "cum_s": 0.25718820000000003,
+        "calls": 6000
+      },
+      {
+        "file": "numeric.py",
+        "line": 1528,
+        "name": "cross",
+        "self_s": 0.10047220000000001,
+        "cum_s": 0.2514537,
+        "calls": 9000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 320,
+        "name": "solve",
+        "self_s": 0.08933440000000001,
+        "cum_s": 0.1964371,
+        "calls": 18142
+      },
+      {
+        "file": "_special_matrices.py",
+        "line": 407,
+        "name": "block_diag",
+        "self_s": 0.0951752,
+        "cum_s": 0.1879256,
+        "calls": 12003
+      },
+      {
+        "file": "attitude.py",
+        "line": 115,
+        "name": "inject",
+        "self_s": 0.015656200000000002,
+        "cum_s": 0.18609530000000002,
+        "calls": 3001
+      },
+      {
+        "file": "so3.py",
+        "line": 23,
+        "name": "hat",
+        "self_s": 0.0384774,
+        "cum_s": 0.18417630000000002,
+        "calls": 33002
+      },
+      {
+        "file": "numeric.py",
+        "line": 2253,
+        "name": "allclose",
+        "self_s": 0.009810300000000001,
+        "cum_s": 0.1693995,
+        "calls": 6142
+      },
+      {
+        "file": "attitude.py",
+        "line": 71,
+        "name": "slope",
+        "self_s": 0.023101,
+        "cum_s": 0.15356540000000002,
+        "calls": 6000
+      },
+      {
+        "file": "so3.py",
+        "line": 14,
+        "name": "_real_array",
+        "self_s": 0.055074000000000005,
+        "cum_s": 0.1400742,
+        "calls": 39285
+      },
+      {
+        "file": "numeric.py",
+        "line": 2349,
+        "name": "isclose",
+        "self_s": 0.0846167,
+        "cum_s": 0.1399,
+        "calls": 6142
+      },
+      {
+        "file": "numeric.py",
+        "line": 1452,
+        "name": "moveaxis",
+        "self_s": 0.0433945,
+        "cum_s": 0.1293424,
+        "calls": 27000
+      },
+      {
+        "file": "attitude.py",
+        "line": 22,
+        "name": "right_jacobian",
+        "self_s": 0.045311800000000006,
+        "cum_s": 0.1267347,
+        "calls": 9001
+      },
+      {
+        "file": "_arraypad_impl.py",
+        "line": 545,
+        "name": "pad",
+        "self_s": 0.0186746,
+        "cum_s": 0.11443980000000001,
+        "calls": 3001
+      },
+      {
+        "file": "so3.py",
+        "line": 37,
+        "name": "exp_so3",
+        "self_s": 0.0360336,
+        "cum_s": 0.1098659,
+        "calls": 6001
+      },
+      {
+        "file": "attitude.py",
+        "line": 98,
+        "name": "observation",
+        "self_s": 0.0159221,
+        "cum_s": 0.10193100000000001,
+        "calls": 3001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'reduce' of 'numpy.ufunc' objects>",
+        "self_s": 0.0827359,
+        "cum_s": 0.0827359,
+        "calls": 66579
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'all' of 'numpy.ndarray' objects>",
+        "self_s": 0.015210000000000001,
+        "cum_s": 0.0751425,
+        "calls": 45286
+      },
+      {
+        "file": "numeric.py",
+        "line": 1388,
+        "name": "normalize_axis_tuple",
+        "self_s": 0.048177500000000005,
+        "cum_s": 0.0655932,
+        "calls": 54000
+      },
+      {
+        "file": "_linalg.py",
+        "line": 746,
+        "name": "cholesky",
+        "self_s": 0.031876800000000004,
+        "cum_s": 0.061129800000000005,
+        "calls": 6001
+      },
+      {
+        "file": "_methods.py",
+        "line": 68,
+        "name": "_all",
+        "self_s": 0.0094582,
+        "cum_s": 0.05993250000000001,
+        "calls": 45286
+      },
+      {
+        "file": "_arraypad_impl.py",
+        "line": 470,
+        "name": "_as_pairs",
+        "self_s": 0.0122039,
+        "cum_s": 0.0544892,
+        "calls": 6002
+      },
+      {
+        "file": "_linalg.py",
+        "line": 148,
+        "name": "_commonType",
+        "self_s": 0.024749300000000002,
+        "cum_s": 0.0519772,
+        "calls": 24284
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.array>",
+        "self_s": 0.046668600000000005,
+        "cum_s": 0.046668600000000005,
+        "calls": 63149
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 2349,
+        "name": "sum",
+        "self_s": 0.0093393,
+        "cum_s": 0.043409500000000004,
+        "calls": 12003
+      },
+      {
+        "file": "_linalg.py",
+        "line": 2624,
+        "name": "norm",
+        "self_s": 0.0228414,
+        "cum_s": 0.042156200000000005,
+        "calls": 12284
+      },
+      {
+        "file": "_twodim_base_impl.py",
+        "line": 163,
+        "name": "eye",
+        "self_s": 0.0269846,
+        "cum_s": 0.0380539,
+        "calls": 18144
+      },
+      {
+        "file": "fromnumeric.py",
+        "line": 69,
+        "name": "_wrapreduction",
+        "self_s": 0.0124822,
+        "cum_s": 0.0331339,
+        "calls": 12144
+      },
+      {
+        "file": "_ufunc_config.py",
+        "line": 441,
+        "name": "__enter__",
+        "self_s": 0.014990100000000001,
+        "cum_s": 0.029525500000000003,
+        "calls": 30285
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method numpy.zeros>",
+        "self_s": 0.0255605,
+        "cum_s": 0.0255605,
+        "calls": 39289
+      }
+    ]
+  },
+  "fallback": {
+    "baseline": {
+      "ticks": 4800,
+      "fallbacks": 476,
+      "iteration_events": 476,
+      "deadline_events": 6,
+      "overlap_events": 6,
+      "reason:Maximum_Iterations_Exceeded": 476,
+      "status:Maximum_Iterations_Exceeded": 476
+    },
+    "candidate": {
+      "ticks": 4800,
+      "fallbacks": 662,
+      "iteration_events": 662,
+      "deadline_events": 0,
+      "overlap_events": 0,
+      "reason:Maximum_Iterations_Exceeded": 662,
+      "status:Maximum_Iterations_Exceeded": 662
+    }
+  },
+  "tolerances": {
+    "rotation_entry": 2e-11,
+    "rate": 2e-11,
+    "bias": 2e-11,
+    "load": 2e-11,
+    "covariance": 2e-11
+  },
+  "warmup_ticks": 150,
+  "equivalence": {},
+  "minimum_median_speedup": 0.05,
+  "speedup": {},
+  "repeatable": false,
+  "accepted": false
+}

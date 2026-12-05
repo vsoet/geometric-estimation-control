@@ -1,0 +1,481 @@
+{
+  "cells": {
+    "dev/iterations/iid/known_load": {
+      "n": 2,
+      "n_success_pairs": 2,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": -0.2154428122552212,
+      "descriptive_bootstrap_95_deg": [
+        -0.2945268087920108,
+        -0.13635881571843156
+      ],
+      "hold_rmse_deg": [
+        0.6761205876037575,
+        0.4606777753485364
+      ],
+      "settled": [
+        2,
+        2
+      ],
+      "fallback_fraction": [
+        0.1,
+        0.0525
+      ],
+      "filter_p95_ms": [
+        0.5441099992822274,
+        0.6522150000819238
+      ],
+      "solve_p95_ms": [
+        22.672074998627064,
+        24.61667499774191
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.005410698501147082,
+        0.004878307371032096
+      ],
+      "bias_rmse_rad_s": [
+        0.0051278573063260145,
+        0.004900940177457888
+      ]
+    },
+    "dev/iterations/iid/bias_rw_x10": {
+      "n": 2,
+      "n_success_pairs": 2,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": 0.14466639313035123,
+      "descriptive_bootstrap_95_deg": [
+        0.07943633372956549,
+        0.20989645253113698
+      ],
+      "hold_rmse_deg": [
+        0.6761205876037575,
+        0.8207869807341088
+      ],
+      "settled": [
+        2,
+        2
+      ],
+      "fallback_fraction": [
+        0.1,
+        0.10416666666666666
+      ],
+      "filter_p95_ms": [
+        0.5441099992822274,
+        0.6199199982802382
+      ],
+      "solve_p95_ms": [
+        22.672074998627064,
+        22.886557499623436
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.005410698501147082,
+        0.00596011588113759
+      ],
+      "bias_rmse_rad_s": [
+        0.0051278573063260145,
+        0.005987436451937996
+      ]
+    },
+    "dev/iterations/constant/known_load": {
+      "n": 2,
+      "n_success_pairs": 2,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": -8.879727555795888,
+      "descriptive_bootstrap_95_deg": [
+        -9.52068867229426,
+        -8.238766439297518
+      ],
+      "hold_rmse_deg": [
+        9.393073429139374,
+        0.5133458733434857
+      ],
+      "settled": [
+        0,
+        2
+      ],
+      "fallback_fraction": [
+        0.6058333333333333,
+        0.2275
+      ],
+      "filter_p95_ms": [
+        0.4711125036919838,
+        0.5240549959125929
+      ],
+      "solve_p95_ms": [
+        48.18813000147202,
+        42.50744250402931
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.03535517301483945,
+        0.004876103562866129
+      ],
+      "bias_rmse_rad_s": [
+        0.027395330307762082,
+        0.004898385852654409
+      ]
+    },
+    "dev/iterations/constant/bias_rw_x10": {
+      "n": 2,
+      "n_success_pairs": 2,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": 2.9441741445568486,
+      "descriptive_bootstrap_95_deg": [
+        2.439285858091381,
+        3.449062431022316
+      ],
+      "hold_rmse_deg": [
+        9.393073429139374,
+        12.337247573696223
+      ],
+      "settled": [
+        0,
+        0
+      ],
+      "fallback_fraction": [
+        0.6058333333333333,
+        0.47750000000000004
+      ],
+      "filter_p95_ms": [
+        0.4711125036919838,
+        0.6189799982166732
+      ],
+      "solve_p95_ms": [
+        48.18813000147202,
+        56.18136499742832
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.03535517301483945,
+        0.04935696573195443
+      ],
+      "bias_rmse_rad_s": [
+        0.027395330307762082,
+        0.048192797452564405
+      ]
+    },
+    "heldout/iterations/iid/known_load": {
+      "n": 8,
+      "n_success_pairs": 8,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": -0.1312722497536996,
+      "descriptive_bootstrap_95_deg": [
+        -0.1828696286282567,
+        -0.0823886554109763
+      ],
+      "hold_rmse_deg": [
+        0.9053260166470849,
+        0.7740537668933851
+      ],
+      "settled": [
+        8,
+        8
+      ],
+      "fallback_fraction": [
+        0.07750000000000001,
+        0.07895833333333332
+      ],
+      "filter_p95_ms": [
+        0.4891475020485808,
+        0.48515499765926473
+      ],
+      "solve_p95_ms": [
+        22.86790999824006,
+        23.609015002148226
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.005148958574135356,
+        0.004450648305320606
+      ],
+      "bias_rmse_rad_s": [
+        0.004848675624384631,
+        0.004456709984286666
+      ]
+    },
+    "heldout/iterations/iid/bias_rw_x10": {
+      "n": 8,
+      "n_success_pairs": 8,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": 0.11545083725765906,
+      "descriptive_bootstrap_95_deg": [
+        0.07327308669099983,
+        0.15887558820898817
+      ],
+      "hold_rmse_deg": [
+        0.9053260166470849,
+        1.020776853904744
+      ],
+      "settled": [
+        8,
+        8
+      ],
+      "fallback_fraction": [
+        0.07750000000000001,
+        0.10854166666666668
+      ],
+      "filter_p95_ms": [
+        0.4891475020485808,
+        0.48511999411857676
+      ],
+      "solve_p95_ms": [
+        22.86790999824006,
+        24.03349749820333
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.005148958574135356,
+        0.005665439422614145
+      ],
+      "bias_rmse_rad_s": [
+        0.004848675624384631,
+        0.005723566391299903
+      ]
+    },
+    "heldout/iterations/constant/known_load": {
+      "n": 8,
+      "n_success_pairs": 8,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": -7.878279632367161,
+      "descriptive_bootstrap_95_deg": [
+        -9.214455541635147,
+        -6.357298269830744
+      ],
+      "hold_rmse_deg": [
+        8.666380586544296,
+        0.7881009541771342
+      ],
+      "settled": [
+        4,
+        8
+      ],
+      "fallback_fraction": [
+        0.5720833333333334,
+        0.3066666666666667
+      ],
+      "filter_p95_ms": [
+        0.4849600003581145,
+        0.4725774966573225
+      ],
+      "solve_p95_ms": [
+        42.31238500324252,
+        32.284307500958676
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.032517445008255486,
+        0.004451906572071851
+      ],
+      "bias_rmse_rad_s": [
+        0.025244889034217323,
+        0.004458543388000707
+      ]
+    },
+    "heldout/iterations/constant/bias_rw_x10": {
+      "n": 8,
+      "n_success_pairs": 8,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": 2.9129937773462107,
+      "descriptive_bootstrap_95_deg": [
+        2.322562659556858,
+        3.4970796858888296
+      ],
+      "hold_rmse_deg": [
+        8.666380586544296,
+        11.579374363890505
+      ],
+      "settled": [
+        4,
+        3
+      ],
+      "fallback_fraction": [
+        0.5720833333333334,
+        0.48875
+      ],
+      "filter_p95_ms": [
+        0.4849600003581145,
+        0.47452749022340857
+      ],
+      "solve_p95_ms": [
+        42.31238500324252,
+        41.87869000070347
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.032517445008255486,
+        0.04553235098656875
+      ],
+      "bias_rmse_rad_s": [
+        0.025244889034217323,
+        0.04452078806724792
+      ]
+    },
+    "heldout/deadline/iid/bias_rw_x10": {
+      "n": 8,
+      "n_success_pairs": 8,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": 0.11545083725765906,
+      "descriptive_bootstrap_95_deg": [
+        0.07327308669099983,
+        0.15887558820898817
+      ],
+      "hold_rmse_deg": [
+        0.9053260166470849,
+        1.020776853904744
+      ],
+      "settled": [
+        8,
+        8
+      ],
+      "fallback_fraction": [
+        0.07750000000000001,
+        0.10854166666666668
+      ],
+      "filter_p95_ms": [
+        0.45811999898432954,
+        0.4526674978478694
+      ],
+      "solve_p95_ms": [
+        22.855290001280075,
+        24.06868750131248
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.005148958574135356,
+        0.005665439422614145
+      ],
+      "bias_rmse_rad_s": [
+        0.004848675624384631,
+        0.005723566391299903
+      ]
+    },
+    "heldout/deadline/constant/bias_rw_x10": {
+      "n": 8,
+      "n_success_pairs": 8,
+      "failures": [
+        0,
+        0
+      ],
+      "hold_delta_deg": 2.9129937773462107,
+      "descriptive_bootstrap_95_deg": [
+        2.322562659556858,
+        3.4970796858888296
+      ],
+      "hold_rmse_deg": [
+        8.666380586544296,
+        11.579374363890505
+      ],
+      "settled": [
+        4,
+        3
+      ],
+      "fallback_fraction": [
+        0.5720833333333334,
+        0.48875
+      ],
+      "filter_p95_ms": [
+        0.46687500016560035,
+        0.4712399975687729
+      ],
+      "solve_p95_ms": [
+        41.69381500396412,
+        41.82290750268293
+      ],
+      "violations": [
+        0,
+        0
+      ],
+      "rate_rmse_rad_s": [
+        0.032517445008255486,
+        0.04553235098656875
+      ],
+      "bias_rmse_rad_s": [
+        0.025244889034217323,
+        0.04452078806724792
+      ]
+    }
+  },
+  "decision": {
+    "heldout/iterations/iid/bias_rw_x10": {
+      "complete": true,
+      "hold_pass": false,
+      "robustness_pass": false,
+      "timing_pass": true
+    },
+    "heldout/iterations/constant/bias_rw_x10": {
+      "complete": true,
+      "hold_pass": false,
+      "robustness_pass": false,
+      "timing_pass": true
+    },
+    "heldout/deadline/iid/bias_rw_x10": {
+      "complete": true,
+      "hold_pass": false,
+      "robustness_pass": false,
+      "timing_pass": true
+    },
+    "heldout/deadline/constant/bias_rw_x10": {
+      "complete": true,
+      "hold_pass": false,
+      "robustness_pass": false,
+      "timing_pass": true
+    }
+  },
+  "candidate_passes": false
+}

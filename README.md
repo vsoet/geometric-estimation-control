@@ -150,3 +150,8 @@ The inverse CDF has a derived exact-arithmetic discretization bound and independ
 Same-environment replay was checked for exact array and metric equality. Across environments, use the explicit deterministic test tolerances (at most 1e-12 for the stated recurrence/residual checks), the configured CDF tolerance, and the derived sampling thresholds; bitwise agreement, identical plot rendering, and cross-version random streams are not promised.
 
 The attitude release includes the coordinate EKF, the multiplicative error-state EKF, the manifold UKF, and the simulated pointing comparison with nominal MPC. Invariant filtering and stochastic MPC are separate research milestones.
+
+
+## Final disturbance-estimation decision
+
+The simulation follow-up is closed. The optimized disturbance estimator reduced constant-load hold RMSE from 9.31° to 0.703° and improved settling from 1/8 to 8/8. It exceeded the filter latency limit under independent loads and during the constant-load outage, and the fallback limit under independent loads. The released EKF and nominal MPC remain the defaults. [Verified closeout and failed gates](results/attitude-disturbance-final/report.md).
