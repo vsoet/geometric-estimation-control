@@ -1,0 +1,643 @@
+{
+  "seeds": [
+    945101,
+    945102,
+    945103,
+    945104,
+    945105,
+    945106,
+    945107,
+    945108
+  ],
+  "conditions": [
+    "iid",
+    "constant",
+    "constant-outage"
+  ],
+  "arm_order": [
+    [
+      945101,
+      "iid",
+      "baseline"
+    ],
+    [
+      945101,
+      "iid",
+      "candidate"
+    ],
+    [
+      945101,
+      "constant",
+      "candidate"
+    ],
+    [
+      945101,
+      "constant",
+      "baseline"
+    ],
+    [
+      945101,
+      "constant-outage",
+      "baseline"
+    ],
+    [
+      945101,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945102,
+      "iid",
+      "candidate"
+    ],
+    [
+      945102,
+      "iid",
+      "baseline"
+    ],
+    [
+      945102,
+      "constant",
+      "baseline"
+    ],
+    [
+      945102,
+      "constant",
+      "candidate"
+    ],
+    [
+      945102,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945102,
+      "constant-outage",
+      "baseline"
+    ],
+    [
+      945103,
+      "iid",
+      "baseline"
+    ],
+    [
+      945103,
+      "iid",
+      "candidate"
+    ],
+    [
+      945103,
+      "constant",
+      "candidate"
+    ],
+    [
+      945103,
+      "constant",
+      "baseline"
+    ],
+    [
+      945103,
+      "constant-outage",
+      "baseline"
+    ],
+    [
+      945103,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945104,
+      "iid",
+      "candidate"
+    ],
+    [
+      945104,
+      "iid",
+      "baseline"
+    ],
+    [
+      945104,
+      "constant",
+      "baseline"
+    ],
+    [
+      945104,
+      "constant",
+      "candidate"
+    ],
+    [
+      945104,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945104,
+      "constant-outage",
+      "baseline"
+    ],
+    [
+      945105,
+      "iid",
+      "baseline"
+    ],
+    [
+      945105,
+      "iid",
+      "candidate"
+    ],
+    [
+      945105,
+      "constant",
+      "candidate"
+    ],
+    [
+      945105,
+      "constant",
+      "baseline"
+    ],
+    [
+      945105,
+      "constant-outage",
+      "baseline"
+    ],
+    [
+      945105,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945106,
+      "iid",
+      "candidate"
+    ],
+    [
+      945106,
+      "iid",
+      "baseline"
+    ],
+    [
+      945106,
+      "constant",
+      "baseline"
+    ],
+    [
+      945106,
+      "constant",
+      "candidate"
+    ],
+    [
+      945106,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945106,
+      "constant-outage",
+      "baseline"
+    ],
+    [
+      945107,
+      "iid",
+      "baseline"
+    ],
+    [
+      945107,
+      "iid",
+      "candidate"
+    ],
+    [
+      945107,
+      "constant",
+      "candidate"
+    ],
+    [
+      945107,
+      "constant",
+      "baseline"
+    ],
+    [
+      945107,
+      "constant-outage",
+      "baseline"
+    ],
+    [
+      945107,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945108,
+      "iid",
+      "candidate"
+    ],
+    [
+      945108,
+      "iid",
+      "baseline"
+    ],
+    [
+      945108,
+      "constant",
+      "baseline"
+    ],
+    [
+      945108,
+      "constant",
+      "candidate"
+    ],
+    [
+      945108,
+      "constant-outage",
+      "candidate"
+    ],
+    [
+      945108,
+      "constant-outage",
+      "baseline"
+    ]
+  ],
+  "gates": {
+    "iid_hold_max_delta": 0.1,
+    "constant_hold_max_delta": -0.25,
+    "max_fallback_delta": 0.02,
+    "filter_p95_ratio": 1.15,
+    "solver_p95_ratio": 1.15
+  },
+  "config": {
+    "attitude_truth": {
+      "seed": 41307,
+      "control_intervals": 600,
+      "control_period_s": 0.05,
+      "audit_samples_per_interval": 5,
+      "truth_substeps_per_interval": 20,
+      "inertia_kg_m2": [
+        [
+          1.8,
+          0,
+          0
+        ],
+        [
+          0,
+          2.3,
+          0
+        ],
+        [
+          0,
+          0,
+          3.1
+        ]
+      ],
+      "initial_rotation_vector_rad": [
+        0.22,
+        -0.17,
+        0.31
+      ],
+      "initial_rate_rad_s": [
+        0.08,
+        -0.04,
+        0.06
+      ],
+      "command_amplitude_nm": [
+        0.16,
+        0.12,
+        0.1
+      ],
+      "command_frequency_rad_s": [
+        0.55,
+        0.83,
+        1.31
+      ],
+      "command_phase_rad": [
+        0.1,
+        0.7,
+        -0.4
+      ],
+      "axis_limits_nm": [
+        0.12,
+        0.1,
+        0.08
+      ],
+      "disturbance_half_width_nm": [
+        0.003,
+        0.003,
+        0.002
+      ],
+      "max_attitude_difference_rad": 1e-05,
+      "max_rate_difference_rad_s": 1e-06,
+      "max_group_defect": 1e-12
+    },
+    "attitude_sensors": {
+      "seed": 80921,
+      "truth_hz": 400,
+      "gyro_hz": 100,
+      "orientation_hz": 5,
+      "orientation_phase_ticks": 0,
+      "gyro_std_rad_s": [
+        0.003,
+        0.003,
+        0.004
+      ],
+      "orientation_std_rad": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "initial_bias_mean_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "initial_bias_std_rad_s": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "bias_increment_std_rad_s": [
+        2e-05,
+        2e-05,
+        2e-05
+      ],
+      "slew_hold": {
+        "angle_deg": 30,
+        "duration_s": 6,
+        "torque_ramp_s": 0.25
+      },
+      "orientation_outages_ticks": {
+        "nominal": [],
+        "early": [
+          [
+            800,
+            1600
+          ]
+        ],
+        "late": [
+          [
+            4800,
+            5600
+          ]
+        ]
+      }
+    },
+    "attitude_ekf": {
+      "inertia_kg_m2": [
+        [
+          1.8,
+          0,
+          0
+        ],
+        [
+          0,
+          2.3,
+          0
+        ],
+        [
+          0,
+          0,
+          3.1
+        ]
+      ],
+      "prior_rotation_vector_rad": [
+        0.18,
+        -0.12,
+        0.24
+      ],
+      "prior_rate_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "prior_bias_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "prior_std": [
+        0.1,
+        0.1,
+        0.1,
+        0.12,
+        0.12,
+        0.12,
+        0.012,
+        0.012,
+        0.012
+      ],
+      "torque_half_width_nm": [
+        0.003,
+        0.003,
+        0.002
+      ],
+      "torque_hold_s": 0.05,
+      "gyro_std_rad_s": [
+        0.003,
+        0.003,
+        0.004
+      ],
+      "orientation_std_rad": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "bias_increment_std_rad_s": [
+        2e-05,
+        2e-05,
+        2e-05
+      ]
+    },
+    "attitude_pointing_baseline": {
+      "slew_s": 6,
+      "kp_nm_per_rad": [
+        1.8,
+        2.3,
+        3.1
+      ],
+      "kd_nm_s_per_rad": [
+        3.6,
+        4.6,
+        6.2
+      ],
+      "settle_band_deg": 2,
+      "settle_dwell_s": 1,
+      "settle_deadline_s": 3,
+      "scenarios": {
+        "nominal": {
+          "initial_error_deg": [
+            0,
+            0,
+            0
+          ],
+          "initial_rate_rad_s": [
+            0,
+            0,
+            0
+          ],
+          "disturbance_nm": [
+            0,
+            0,
+            0
+          ]
+        },
+        "perturbed": {
+          "initial_error_deg": [
+            6,
+            -4,
+            3
+          ],
+          "initial_rate_rad_s": [
+            0.025,
+            -0.02,
+            0.015
+          ],
+          "disturbance_nm": [
+            0.003,
+            -0.003,
+            0.002
+          ]
+        }
+      }
+    },
+    "attitude_mpc": {
+      "horizon_steps": 24,
+      "attitude_weight": 70,
+      "rate_weight": 12,
+      "effort_weight": 0.25,
+      "terminal_multiplier": 5,
+      "max_iterations": 24,
+      "tolerance": 1e-07,
+      "deadline_ms": 50,
+      "forced_failure_tick": 2
+    },
+    "attitude_closed_loop": {
+      "seed": 810861,
+      "outage_recovery_band_deg": 0.5,
+      "outage_recovery_dwell_s": 0.5,
+      "scenarios": {
+        "nominal_sensor": {
+          "initial_error_deg": [
+            3,
+            -2,
+            2
+          ],
+          "initial_rate_rad_s": [
+            0.012,
+            -0.007,
+            0.009
+          ],
+          "disturbance_half_width_nm": [
+            0.003,
+            0.003,
+            0.002
+          ],
+          "bias_multiplier": 1,
+          "outage_s": null
+        },
+        "slew_outage": {
+          "initial_error_deg": [
+            3,
+            -2,
+            2
+          ],
+          "initial_rate_rad_s": [
+            0.012,
+            -0.007,
+            0.009
+          ],
+          "disturbance_half_width_nm": [
+            0.003,
+            0.003,
+            0.002
+          ],
+          "bias_multiplier": 1,
+          "outage_s": [
+            2,
+            4
+          ]
+        },
+        "bias_mismatch": {
+          "initial_error_deg": [
+            3,
+            -2,
+            2
+          ],
+          "initial_rate_rad_s": [
+            0.012,
+            -0.007,
+            0.009
+          ],
+          "disturbance_half_width_nm": [
+            0.003,
+            0.003,
+            0.002
+          ],
+          "bias_multiplier": 10,
+          "outage_s": null
+        }
+      }
+    }
+  },
+  "half_width": [
+    0.018000000000000002,
+    0.018000000000000002,
+    0.012
+  ],
+  "candidate": "FastDisturbanceEKF",
+  "walk_nm_sqrt_s": 0.0002,
+  "deadline_ms": 50,
+  "profile_file": "results\\attitude-disturbance-profile-after.json",
+  "profile_sha256": "d3190471d7dbd92eda7d4769b915a9c9965ea61aa1e9311a8afc17fbd733e994",
+  "effect": "candidate minus baseline; trial-level paired descriptive bootstrap (10000 draws; seed 94449)",
+  "timing": "median of trial-level p95; serial prediction+update and solver solve as Step 13",
+  "repeat_policy": "One new-directory full repeat on identical seeds/order only for external infrastructure interruption; preserve original; no repeats for timing, fallback or numerical estimator/solver failure.",
+  "repeat_of": null,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "casadi": "3.7.2"
+  },
+  "source_sha256": {
+    "src/geometric_estimation/__init__.py": "b05c59bb1bee12991d0a779b041ad613833e9d55c85fafebdda763dfcbb30c9e",
+    "src/geometric_estimation/experiments/__init__.py": "7e38f015c5327173df3a2f9cdfbc2c328ef161c3bf5720bf4c9e2bfc7b6a5693",
+    "src/geometric_estimation/experiments/attitude_closed_loop.py": "878c53fc36765e028fef11b6d6169cf75a091d2b1ab763a8b708c3c8d351d8b8",
+    "src/geometric_estimation/experiments/attitude_closed_loop_evaluation.py": "777425df0c1bcc140304144b1517edbf29284e0e2ea6b9b3640c50a1b3c51e0c",
+    "src/geometric_estimation/experiments/attitude_disturbance_extension.py": "c568aa063cb3bc045bc657c9a0c55aa42797d45ce6ae25de286e9e9e7e95cc20",
+    "src/geometric_estimation/experiments/attitude_ekf.py": "6b4acbdc634fa1fb41ebb6af64a29880df0dacbe3e7c4c759b8a1dece5535b54",
+    "src/geometric_estimation/experiments/attitude_ekf_checks.py": "43f2c15e010765caf80d1ce1c589e78ff6cce5fb274fa37819d2d4a661629f41",
+    "src/geometric_estimation/experiments/attitude_load_observability.py": "bd657537f677e2cb9683c6a73d837980e193d9d84316f4a5a42dc0f0c0a3348b",
+    "src/geometric_estimation/experiments/attitude_load_sensitivity.py": "b40ebbf1de7d44b55544b4fcda2645bee87cc6484628b27b5c9ae29aca9bf6c3",
+    "src/geometric_estimation/experiments/attitude_mpc.py": "6fe8759f06c578d7bf7038073352b927e38d3dd22d89f9690511b322cd85fbfa",
+    "src/geometric_estimation/experiments/attitude_pointing.py": "b2bfbda348dfe9579e088985dc32762e298c34d66f2b011438c83dd9c06a60d2",
+    "src/geometric_estimation/experiments/attitude_sensors.py": "43a5d52be5d1c298e6394eaf62bb1d12ec284df14eddac841091e661724eb758",
+    "src/geometric_estimation/experiments/attitude_stochastic_mpc.py": "26e21b0ef538fe8501129d711bfbeb115af5c2c9cef1185b9a39178cc897a6e8",
+    "src/geometric_estimation/experiments/attitude_truth.py": "9f3d8ffcf4cf4ccfb144ec5b91b81bc0c5900f98cf393435fabe0e889d775bda",
+    "src/geometric_estimation/experiments/attitude_ukf.py": "b9f523cd0b1ae3c923ff244c4869c60968c88db28a28047c6a4d573a60e0ef5f",
+    "src/geometric_estimation/experiments/audit_attitude_disturbance_extension.py": "ad38e9be04e82efc67743901e3b68f4fb1a423ef35c7951d6bb21628d11d2bb2",
+    "src/geometric_estimation/experiments/audit_attitude_load_sensitivity.py": "44e1fdab4f6cd9e44e71936938c5b4ac17e8c5789b84b91cdfa7472274510a70",
+    "src/geometric_estimation/experiments/audit_final_attitude_disturbance.py": "046bb363559441ee5f7b864416b153bbca47e00330b15ff39bfeab669058923c",
+    "src/geometric_estimation/experiments/final_attitude_disturbance.py": "b08b424130b435c4e4f207f5b629264bdcc6f51d86bbfdb02d374b37385f592a",
+    "src/geometric_estimation/experiments/persistent_load_diagnosis.py": "353f53109737b0fbb2d726925111b1388b154b99142c8a40b3887e40d0574b67",
+    "src/geometric_estimation/experiments/profile_attitude_disturbance.py": "d736f706b7d51d04b23e0414ecdc9078937698290fe12a43588743804832c12f",
+    "src/geometric_estimation/experiments/report_attitude_load_sensitivity.py": "97a61ec564cd493a34c95fb10bfd915360e289205b79d5db94c83aa84330c0db",
+    "src/geometric_estimation/experiments/torus_benchmark.py": "a133080b8fab4ef06e04dd90ea51b3a9a313c0341473e7330a0999590ca0d470",
+    "src/geometric_estimation/experiments/torus_demo.py": "800ca66491520163f04778b79fad420f65180915a8a6b1029f5e8a1366c1b401",
+    "src/geometric_estimation/experiments/torus_stress.py": "76f8b2a28c20d78a189a7ad1eb9b730348a0533dbc94b11af32edab9f2d417d7",
+    "src/geometric_estimation/filters/__init__.py": "11d5f337463d198ed6ada21de1145fe3c9da56e3178864ed212041edfac45eed",
+    "src/geometric_estimation/filters/attitude.py": "352860fa5120f922e97eb02f9cb04a7f9bc54696930e68ee2619048486255e8f",
+    "src/geometric_estimation/filters/attitude_disturbance.py": "92bf9899609a3b805bf750c0dcd9778f6dbb8b364360167fabd9260eb1d00a71",
+    "src/geometric_estimation/filters/attitude_disturbance_fast.py": "3f4846eafdb5c500cf6901dd85d1be5b156cc8b125578c6c8068aa4ce8db67e8",
+    "src/geometric_estimation/filters/attitude_ukf.py": "35b81a647f52629ebc1ab9cffc507118599f03e9bbc61fd7088f9467d2f38f7f",
+    "src/geometric_estimation/filters/torus.py": "429da790a5ead6e22ddf1312dc77bde6778d73ccbb25438a7c97f61830998572",
+    "src/geometric_estimation/geometry/__init__.py": "6a43b7bcd4b14138203482eecdeb5d233a04c085701c71926cbc039e1a1995c2",
+    "src/geometric_estimation/geometry/angles.py": "dfefbc5143f7c2e5e8ca4ca3ea8d1a5c01bff7e29f48e9eb282053a5f6f30d6f",
+    "src/geometric_estimation/geometry/so3.py": "1acda8284d2a3b67bf14a8ada7d22002de86d0a0f9cd61f3e20e6e3427a08afb",
+    "src/geometric_estimation/models/__init__.py": "1a2f595dd334b9e53ebabc9abbef4edc3ecfd6bf729c942fc753be99f9164abc",
+    "src/geometric_estimation/models/attitude_sensors.py": "9444a639b5fc2d08f5d516d0a46f101e4ccf2b597b1199963369532729ac9871",
+    "src/geometric_estimation/models/rigid_body.py": "c2069f4f5eed4385f57070076d21427ac7c5eaa7baca037ab3d35c34391a1282",
+    "src/geometric_estimation/models/torus.py": "f741f0942f40dc63dbf5575b345da5c12eaebdadbd5da26fa3be67768726ee91",
+    "src/geometric_estimation/noise/__init__.py": "ecde363b3f6e20a087f6eab83cad1ed2b9808cbbedc197df629f5e5216652d3c",
+    "src/geometric_estimation/noise/circular.py": "5704837dd4fde9477c11ca2fc8c7965aac1029ac363aad6f09a2a883ab2d526f",
+    "src/geometric_estimation/noise/moments.py": "5427afae973ba81cb6a5e2ea2eca4abf82042371d525cd8464fd2dc7c97f078e"
+  }
+}

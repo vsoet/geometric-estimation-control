@@ -2,7 +2,7 @@
 
 How much does respecting angular geometry improve state estimation, and when do correlations between sensors change the answer? This research project uses paired simulations to compare wrapped and ordinary measurement residuals and full and diagonal noise covariance. The simulation project is complete: the released multiplicative EKF and nominal MPC remain the defaults.
 
-- [Final results and closeout](results/attitude-disturbance-final/report.md) · [48-run trial metrics](results/attitude-disturbance-final/trials.csv)
+- [Final results and closeout](results/attitude-disturbance-final/report.md) · [48-run trial metrics](results/attitude-disturbance-final/trials.csv) · [Raw traces and archived inputs](results/attitude-disturbance-final/) · [Reproduction and audit instructions](docs/attitude_disturbance_final.md)
 - [Working paper (PDF)](reports/project_introduction.pdf) and [LaTeX source](reports/project_introduction.tex)
 - [Stochastic MPC comparison and reproduction commands](docs/attitude_stochastic_mpc.md#verified-result-4-december-2026) · [Verified results](results/attitude-stochastic-mpc-verification/)
 - [Milestones and current progress](docs/status.md)

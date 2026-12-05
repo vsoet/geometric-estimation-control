@@ -1,0 +1,3 @@
+# Keep the byte-exact inputs used by the final closeout audit.
+/results/attitude-disturbance-final/frozen-source/** -text
+/results/attitude-disturbance-profile-after.json -text
