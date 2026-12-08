@@ -8,6 +8,13 @@ How should a controller point a rigid body when its gyroscope drifts and its ori
 
 *Example from the first held-out seed under constant disturbance and a temporary orientation outage. The trace shows the tracking behavior of that run. The table below summarizes all eight matched trials in each condition.*
 
+## Optional reproductions
+
+- [Native C++17 MEKF prototype](experiments/native-mekf/): parity checks and binding-inclusive timing against the Python reference.
+- [EuRoC attitude replay](experiments/euroc-attitude/): offline six-state MEKF/UKF tests and a checksum-verified downloader. Raw sensor logs are not included.
+
+Both experiments are separate from the released estimator and controller. Their results are summarized on the [project site](https://vsoet.github.io/geometric-estimation-control/).
+
 ## What the experiments found
 
 | Experiment | Finding |

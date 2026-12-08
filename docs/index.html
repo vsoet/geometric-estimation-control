@@ -105,6 +105,7 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 <tr><th scope="row">2 · Python</th><td>482.91</td><td>959.89</td><td>1,444.92</td><td>11,128.05</td><td>15,005</td></tr>
 <tr><th scope="row">2 · C++ binding</th><td>3.32</td><td>4.21</td><td>9.00</td><td>2,908.35</td><td>145</td></tr></tbody></table></div>
 <p class="note">Five nominal replay passes per run, 15,005 calls per method. Fixed-size Eigen math ran with its allocation guard active. Outliers exceeded 10 µs in both runs; this is an offline benchmark, not a hard real-time or deployment result. The released Python filter and controller remain unchanged.</p>
+<p><a href="https://github.com/vsoet/geometric-estimation-control/tree/main/experiments/native-mekf">View C++ prototype, parity checks and benchmark commands</a></p>
 <p><a href="assets/native-mekf-results.json">Download both native benchmark summaries (JSON)</a></p>
 </section>
 <section id="euroc-validation" aria-labelledby="euroc-heading">
@@ -117,6 +118,7 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 <tr><th scope="row">+75 s · UKF</th><td>0.4189°</td><td>0.4291°</td></tr></tbody></table></div>
 <figure class="evidence-figure"><a href="assets/euroc-attitude.webp"><img src="assets/euroc-attitude.webp" width="1100" height="745" loading="lazy" alt="Two EuRoC time series with MEKF and UKF error traces nearly overlapping. Shaded bands indicate the artificial three- and five-second update gaps."></a><figcaption>Errors at withheld Vicon timestamps. Shaded intervals remove orientation updates while the recorded gyro continues.</figcaption></figure>
 <p class="note">Both windows come from one recording. This validates offline attitude estimates against withheld motion-capture samples, not a camera pipeline, an independent attitude reference, or the torque-driven C++ prototype. Six tests passed and the first window reproduced byte for byte. No raw dataset files are redistributed here.</p>
+<p><a href="https://github.com/vsoet/geometric-estimation-control/tree/main/experiments/euroc-attitude">View replay code, input checksums and reproduction commands</a></p>
 <p><a href="assets/euroc-replay-results.json">Download both EuRoC summaries and input provenance (JSON)</a></p>
 </section>
 <footer>Academic attitude estimation and control benchmarks. Results are tied to the published simulated conditions and hardware used for timing.</footer>
