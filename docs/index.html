@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric State Estimation &amp; Stochastic Control</title>
+<meta name="description" content="A reproducible SO(3) simulation study: attitude filtering, sensor outages and constrained pointing control.">
+<style>
+:root{color-scheme:light;--paper:#f7f8fb;--white:#fff;--ink:#16283a;--muted:#4a5b6c;--line:#d8e0ea;--blue:#24538b;--soft:#eaf2fd;--night:#10273f;--green:#22654f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(70rem,calc(100% - 2rem));margin:auto}
+a{color:var(--blue);text-underline-offset:.24em}a:focus-visible{outline:3px solid #c15d08;outline-offset:4px}
+header{background:var(--night);border-bottom:5px solid #6193ca;color:#f4f8fd;padding:clamp(1.85rem,5vw,4rem) max(1rem,calc((100vw - 70rem)/2))}
+header a{color:#eef6ff}.eyebrow{font-size:.77rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--blue)}
+header .eyebrow{color:#a9caef}h1,h2,h3{line-height:1.12;margin:.25em 0 .55em}
+h1{max-width:24ch;font-size:clamp(2.3rem,6.5vw,5rem);letter-spacing:-.053em}
+h2{font-size:clamp(1.65rem,4vw,2.65rem);letter-spacing:-.035em}
+h3{font-size:1.1rem}p{margin:.55em 0 .85em}.lede{max-width:63ch;color:#d5e2f0;font-size:clamp(1rem,2vw,1.25rem)}
+.actions,.jump{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1rem}
+.actions a{padding:.48rem .75rem;border:1px solid #92b4d8;border-radius:.35rem;text-decoration:none;font-weight:680}
+.actions a:first-child{background:#dfedfc;color:var(--night)}.actions a:hover{text-decoration:underline}.jump{font-size:.9rem}
+.scope{font-size:.86rem;color:#d5e2f0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.1rem 0 0}
+.card,figure,.check{padding:1rem;background:var(--white);border:1px solid var(--line);border-radius:.5rem;min-width:0}
+.value{display:block;color:var(--blue);font-size:clamp(1.6rem,4.2vw,2.65rem);font-weight:750;letter-spacing:-.045em;line-height:1.08}
+.metric-label{display:block;margin:.35rem 0 .2rem;font-weight:700}.note,figcaption{color:var(--muted);font-size:.88rem}
+section{margin-top:2.1rem;scroll-margin-top:1rem}.pair{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:1rem;align-items:start}
+figure{margin:0}figure img{width:100%;height:auto;display:block}figcaption{margin-top:.65rem}
+.result{padding:.65rem .8rem;margin:.65rem 0;background:var(--soft);border-left:3px solid var(--blue)}
+.result b{color:var(--blue)}.secondary{margin-top:.85rem}
+.check pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.64rem .8rem;background:#edf2f8;border-radius:.3rem}
+footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid var(--line);font-size:.87rem}
+@media(max-width:700px){.pair,.metrics{grid-template-columns:1fr}.pair figure{order:1}.metrics{gap:.55rem}.card{padding:.72rem .8rem}.metric-label{margin:.24rem 0 0}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Geometric estimation · Research portfolio</p>
+<h1>Geometric State Estimation &amp; Stochastic Control</h1>
+<p class="lede">How accurately can a simulated rigid body point when its gyro drifts and orientation measurements drop out?</p>
+<nav class="actions" aria-label="Primary project resources">
+<a href="assets/project_introduction.pdf">Working paper (PDF)</a>
+<a href="assets/attitude_release.pdf">Release note (PDF)</a>
+<a href="https://github.com/vsoet/geometric-estimation-control">GitHub repo</a>
+</nav>
+<p class="scope">Simulation only. No real-hardware replay, native C++/Rust timing, or hard real-time guarantee.</p>
+</header>
+<main>
+<div class="metrics" aria-label="Headline benchmark results">
+<article class="card"><strong class="value">1,000</strong><span class="metric-label">paired trials per estimator condition</span><span class="note">Identical simulated observations across filters within each seed.</span></article>
+<article class="card"><strong class="value">0.232 ms</strong><span class="metric-label">median Python MEKF step</span><span class="note">Warm serial filter-only replay; p95 0.300 ms. UKF median 0.337 ms.</span></article>
+<article class="card"><strong class="value">0 / 120</strong><span class="metric-label">runs with applied torque-limit violations</span><span class="note">72 held-out pointing runs plus 48 final disturbance-study runs, all simulated.</span></article>
+</div>
+<nav class="jump" aria-label="Page sections"><a href="#estimation">01 Estimation</a><a href="#control">02 Closed-loop control</a><a href="#verification">03 Verification</a></nav>
+<section id="estimation">
+<p class="eyebrow">01 · Estimation</p><h2>Large initial error and missing orientation</h2>
+<div class="pair">
+<div>
+<p class="result"><b>0.320° vs 0.425°</b> mean attitude RMSE after a 60° initial error: the multiplicative EKF and manifold UKF essentially tied and outperformed the coordinate EKF. Their nominal result was 0.315°.</p>
+<p class="result"><b>98.29% → 3.46%</b> UKF coverage for its nominal 95% joint-state covariance ellipsoid when true gyro-bias drift was increased tenfold.</p>
+<p>In the held-out closed-loop simulations, both filters recovered to the 0.5° error band an average of 0.825 s after orientation returned. The simulated body took 3.454 s to recover its pointing, a separate metric.</p>
+<a href="https://github.com/vsoet/geometric-estimation-control/blob/main/reports/project_report.md#milestone-4---does-unscented-prediction-improve-attitude-estimation">Estimator benchmark and timing</a>
+</div>
+<figure><a href="assets/sensor_replay.png"><img src="assets/sensor_replay.png" width="1200" height="945" alt="Sensor replay plot for a simulated slew and hold, with gyro readings and intermittent orientation observations."></a><figcaption>Archived synthetic sensor replay: 100 Hz gyro and 5 Hz orientation when available.</figcaption></figure>
+</div>
+</section>
+<section id="control">
+<p class="eyebrow">02 · Closed-loop control</p><h2>Good filter accuracy does not remove solver fallbacks</h2>
+<div class="pair">
+<div>
+<p class="result"><b>0.572° → 1.026°</b> mean hold RMSE, comparing exact-state feedback with MEKF feedback under tenfold true gyro-bias drift. Under a temporary orientation outage, MEKF feedback averaged 0.815°.</p>
+<p class="result"><b>0.10% → 9.85%</b> fallback decisions in that same exact-state versus bias-mismatch MEKF comparison. The archive attributes these to solver iteration limits.</p>
+<p><strong>Release decision:</strong> Retained the multiplicative EKF and nominal MPC. The disturbance-estimating candidate improved constant-load tracking but missed preset fallback and filter latency limits.</p>
+<a href="https://github.com/vsoet/geometric-estimation-control/blob/main/results/attitude-disturbance-final/report.md">Final 48-run audit and release decision</a>
+</div>
+<figure><a href="assets/closed-loop-figure.png"><img src="assets/closed-loop-figure.png" width="1800" height="756" loading="lazy" alt="Closed-loop benchmark panels comparing hold pointing error and fallback rate for exact state, multiplicative EKF, and manifold UKF across sensor scenarios."></a><figcaption>72 held-out simulations across three sensor conditions and three controller state inputs. The separate final disturbance study contributes the other 48 runs in the headline count.</figcaption></figure>
+</div>
+</section>
+<section id="verification">
+<p class="eyebrow">03 · Verification</p><h2>Reproduce the evidence</h2>
+<div class="pair">
+<div class="check">
+<p><strong>165 regression tests</strong> passed at the final closeout. In the separate rigid-body pilot, halving the 2.5 ms integration step changed the attitude by at most <strong>6.50 × 10⁻⁸ rad</strong> on the saved grid. DOP853 furnished a separate adaptive reference, not that step-halving statistic.</p>
+<p>From the repository root, verify the nominal attitude wheel and frozen 72-run benchmark in PowerShell 7:</p>
+<pre><code>pwsh -NoProfile -File ./reports/check_release.ps1 -Output results/my-release-check</code></pre>
+<p class="note">The original clean-wheel check used Windows x64 / CPython 3.13.5 and predates the final disturbance study. Solver latency can vary with machine load.</p>
+<a href="https://github.com/vsoet/geometric-estimation-control/blob/main/docs/reproduction.md">Full reproduction guide</a>
+</div>
+<figure><a href="assets/covariance_effect.png"><img src="assets/covariance_effect.png" width="1760" height="768" loading="lazy" alt="Torus benchmark comparing the effect of full versus diagonal covariance under several noise regimes and state dimensions."></a><figcaption>Separate torus benchmark. Non-diagonal covariance provided smaller gains than wrapping angular residuals in the tested regimes.</figcaption></figure>
+</div></section>
+<footer>Academic attitude estimation and control benchmarks. Results are tied to the published simulated conditions and hardware used for timing.</footer>
+</main></body></html>
