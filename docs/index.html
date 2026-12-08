@@ -38,6 +38,11 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 .evidence-table thead{background:var(--soft)}
 .evidence-table:focus-visible{outline-offset:2px}
 .evidence-figure{margin-top:1rem}
+.slew-feature{margin-top:1.35rem}
+.slew-feature h2{margin-bottom:.45rem}
+.slew-feature figure{padding:.75rem}
+.slew-feature video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:var(--night);border-radius:.3rem}
+.slew-feature video:focus-visible{outline:3px solid #c15d08;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -49,11 +54,23 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 <a href="assets/project_introduction.pdf">Working paper (PDF)</a>
 <a href="assets/attitude_release.pdf">Release note (PDF)</a>
 <a href="https://github.com/vsoet/geometric-estimation-control">GitHub repo</a>
+<a href="#slew-replay">Watch the 15-second replay</a>
 </nav>
 <p class="scope">Released controller results are simulation-only. The offline native benchmark and recorded-sensor replays are separate studies.</p>
 </header>
 <main>
 <p class="scope-highlight"><strong>New evidence:</strong> <a href="#native-mekf">3.3 µs median native MEKF</a> · <a href="#euroc-validation">two recorded EuRoC windows</a></p>
+<section class="slew-feature" id="slew-replay" aria-labelledby="slew-title">
+<p class="eyebrow">15-second simulation replay</p>
+<h2 id="slew-title">A 30&deg; slew through a two-second sensor outage</h2>
+<figure>
+<video id="slew-video" width="960" height="540" controls muted loop playsinline preload="none" poster="assets/slew-replay-poster.webp" aria-label="True attitude versus MEKF during the 30-degree slew" aria-describedby="slew-caption">
+<source src="assets/slew-replay.mp4" type="video/mp4">
+<a href="assets/slew-replay.mp4">Download the MP4 replay</a>.
+</video>
+<figcaption id="slew-caption">Solid blue shows simulated truth; dashed amber shows the multiplicative EKF estimate. The gyroscope continues through the 2&ndash;4 s orientation outage. In this run, the attitude error fell from 0.94&deg; just before the first restored measurement to 0.46&deg; at 4.00 s. The main frames use the archived simulation angles; only the inset magnifies the rotational difference. <a href="assets/slew-replay.mp4" download>Download MP4</a> &middot; <a href="https://github.com/vsoet/geometric-estimation-control/blob/main/results/attitude-closed-loop-evaluation/first-seed/941200-slew_outage-multiplicative.npz">Archived simulation trace (seed 941200)</a></figcaption>
+</figure>
+</section>
 <div class="metrics" aria-label="Headline benchmark results">
 <article class="card"><strong class="value">1,000</strong><span class="metric-label">paired trials per estimator condition</span><span class="note">Identical simulated observations across filters within each seed.</span></article>
 <article class="card"><strong class="value">0.232 ms</strong><span class="metric-label">median Python MEKF step</span><span class="note">Warm serial filter-only replay; p95 0.300 ms. UKF median 0.337 ms.</span></article>
@@ -122,4 +139,21 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 <p><a href="assets/euroc-replay-results.json">Download both EuRoC summaries and input provenance (JSON)</a></p>
 </section>
 <footer>Academic attitude estimation and control benchmarks. Results are tied to the published simulated conditions and hardware used for timing.</footer>
-</main></body></html>
+</main>
+<script>
+(() => {
+  const video = document.getElementById('slew-video');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (!motion.matches && video.paused) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  }, {threshold: 0.25});
+  observer.observe(video);
+})();
+</script>
+</body></html>
