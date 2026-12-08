@@ -30,6 +30,14 @@ figure{margin:0}figure img{width:100%;height:auto;display:block}figcaption{margi
 .check pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.64rem .8rem;background:#edf2f8;border-radius:.3rem}
 footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid var(--line);font-size:.87rem}
 @media(max-width:700px){.pair,.metrics{grid-template-columns:1fr}.pair figure{order:1}.metrics{gap:.55rem}.card{padding:.72rem .8rem}.metric-label{margin:.24rem 0 0}}
+.scope-highlight{margin:1rem 0 0;padding:.6rem .8rem;background:var(--soft);border-left:3px solid var(--blue)}
+.evidence-table{overflow-x:auto;margin:.75rem 0;border:1px solid var(--line);border-radius:.4rem;background:var(--white)}
+.evidence-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.evidence-table caption{text-align:left;font-weight:700;padding:.6rem .8rem}
+.evidence-table th,.evidence-table td{padding:.42rem .6rem;text-align:left;border-top:1px solid var(--line);white-space:nowrap}
+.evidence-table thead{background:var(--soft)}
+.evidence-table:focus-visible{outline-offset:2px}
+.evidence-figure{margin-top:1rem}
 </style>
 </head>
 <body>
@@ -42,15 +50,16 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 <a href="assets/attitude_release.pdf">Release note (PDF)</a>
 <a href="https://github.com/vsoet/geometric-estimation-control">GitHub repo</a>
 </nav>
-<p class="scope">Simulation only. No real-hardware replay, native C++/Rust timing, or hard real-time guarantee.</p>
+<p class="scope">Released controller results are simulation-only. The offline native benchmark and recorded-sensor replays are separate studies.</p>
 </header>
 <main>
+<p class="scope-highlight"><strong>New evidence:</strong> <a href="#native-mekf">3.3 µs median native MEKF</a> · <a href="#euroc-validation">two recorded EuRoC windows</a></p>
 <div class="metrics" aria-label="Headline benchmark results">
 <article class="card"><strong class="value">1,000</strong><span class="metric-label">paired trials per estimator condition</span><span class="note">Identical simulated observations across filters within each seed.</span></article>
 <article class="card"><strong class="value">0.232 ms</strong><span class="metric-label">median Python MEKF step</span><span class="note">Warm serial filter-only replay; p95 0.300 ms. UKF median 0.337 ms.</span></article>
 <article class="card"><strong class="value">0 / 120</strong><span class="metric-label">runs with applied torque-limit violations</span><span class="note">72 held-out pointing runs plus 48 final disturbance-study runs, all simulated.</span></article>
 </div>
-<nav class="jump" aria-label="Page sections"><a href="#estimation">01 Estimation</a><a href="#control">02 Closed-loop control</a><a href="#verification">03 Verification</a></nav>
+<nav class="jump" aria-label="Page sections"><a href="#estimation">01 Estimation</a><a href="#control">02 Closed-loop control</a><a href="#verification">03 Verification</a><a href="#native-mekf">04 Native MEKF</a><a href="#euroc-validation">05 EuRoC replay</a></nav>
 <section id="estimation">
 <p class="eyebrow">01 · Estimation</p><h2>Large initial error and missing orientation</h2>
 <div class="pair">
@@ -87,5 +96,28 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 </div>
 <figure><a href="assets/covariance_effect.png"><img src="assets/covariance_effect.png" width="1760" height="768" loading="lazy" alt="Torus benchmark comparing the effect of full versus diagonal covariance under several noise regimes and state dimensions."></a><figcaption>Separate torus benchmark. Non-diagonal covariance provided smaller gains than wrapping angular residuals in the tested regimes.</figcaption></figure>
 </div></section>
+<section id="native-mekf" aria-labelledby="native-heading">
+<p class="eyebrow">04 · Native MEKF prototype</p><h2 id="native-heading">3.3 µs median; some calls still exceeded 10 µs</h2>
+<p class="result"><b>21,007 posterior events matched the Python reference.</b> Across six archived synthetic replays and one large-initial-error case, the maximum attitude difference was about 1.2 × 10⁻¹⁴ rad.</p>
+<p>The C++17/Eigen predictor and multiplicative update were called through pybind11. These times include the Python call and were measured on the same Linux Xeon CPU for both implementations. The earlier Windows filter timing remains a separate benchmark.</p>
+<div class="evidence-table" tabindex="0" role="region" aria-label="Binding-inclusive latency by run (µs)"><table><caption>Binding-inclusive latency by run (µs)</caption><thead><tr><th scope="col">Run and implementation</th><th scope="col">Median</th><th scope="col">p95</th><th scope="col">p99</th><th scope="col">Maximum</th><th scope="col">Calls &gt; 10 µs</th></tr></thead><tbody><tr><th scope="row">1 · Python</th><td>473.00</td><td>935.84</td><td>1,471.85</td><td>10,214.39</td><td>15,005</td></tr>
+<tr><th scope="row">1 · C++ binding</th><td>3.31</td><td>4.23</td><td>17.83</td><td>366.73</td><td>164</td></tr>
+<tr><th scope="row">2 · Python</th><td>482.91</td><td>959.89</td><td>1,444.92</td><td>11,128.05</td><td>15,005</td></tr>
+<tr><th scope="row">2 · C++ binding</th><td>3.32</td><td>4.21</td><td>9.00</td><td>2,908.35</td><td>145</td></tr></tbody></table></div>
+<p class="note">Five nominal replay passes per run, 15,005 calls per method. Fixed-size Eigen math ran with its allocation guard active. Outliers exceeded 10 µs in both runs; this is an offline benchmark, not a hard real-time or deployment result. The released Python filter and controller remain unchanged.</p>
+<p><a href="assets/native-mekf-results.json">Download both native benchmark summaries (JSON)</a></p>
+</section>
+<section id="euroc-validation" aria-labelledby="euroc-heading">
+<p class="eyebrow">05 · Recorded-sensor validation</p><h2 id="euroc-heading">MEKF and UKF nearly tied on EuRoC</h2>
+<p class="result"><b>0.419°–0.505° full-window attitude RMSE</b> across the nominal and dropout cases in two nonoverlapping 60-second windows of <a href="https://projects.asl.ethz.ch/datasets/euroc-mav/">ETH EuRoC V1_01_easy</a>.</p>
+<p>Both six-state kinematic filters used recorded 200 Hz gyroscope data and roughly 20 Hz Vicon attitude updates. The score used 4,800 withheld orientations per window from the same tracker. In the second window’s five-second gap, the MEKF’s RMSE rose from 0.447° to 0.544° against the same interval with updates.</p>
+<div class="evidence-table" tabindex="0" role="region" aria-label="Full-window geodesic attitude RMSE"><table><caption>Full-window geodesic attitude RMSE</caption><thead><tr><th scope="col">Window start / filter</th><th scope="col">All updates</th><th scope="col">With dropouts</th></tr></thead><tbody><tr><th scope="row">+10 s · MEKF</th><td>0.4984°</td><td>0.5048°</td></tr>
+<tr><th scope="row">+10 s · UKF</th><td>0.4984°</td><td>0.5048°</td></tr>
+<tr><th scope="row">+75 s · MEKF</th><td>0.4189°</td><td>0.4291°</td></tr>
+<tr><th scope="row">+75 s · UKF</th><td>0.4189°</td><td>0.4291°</td></tr></tbody></table></div>
+<figure class="evidence-figure"><a href="assets/euroc-attitude.webp"><img src="assets/euroc-attitude.webp" width="1100" height="745" loading="lazy" alt="Two EuRoC time series with MEKF and UKF error traces nearly overlapping. Shaded bands indicate the artificial three- and five-second update gaps."></a><figcaption>Errors at withheld Vicon timestamps. Shaded intervals remove orientation updates while the recorded gyro continues.</figcaption></figure>
+<p class="note">Both windows come from one recording. This validates offline attitude estimates against withheld motion-capture samples, not a camera pipeline, an independent attitude reference, or the torque-driven C++ prototype. Six tests passed and the first window reproduced byte for byte. No raw dataset files are redistributed here.</p>
+<p><a href="assets/euroc-replay-results.json">Download both EuRoC summaries and input provenance (JSON)</a></p>
+</section>
 <footer>Academic attitude estimation and control benchmarks. Results are tied to the published simulated conditions and hardware used for timing.</footer>
 </main></body></html>

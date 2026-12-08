@@ -1,0 +1,262 @@
+{
+  "runs": [
+    {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "baseline": "49e519107d62c6de0f6033e703d760ee9dd00a5a",
+      "cases": {
+        "sensors-slew-hold/nominal": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 4.421174251343201e-15,
+            "rate_rad_s": 5.141720382795256e-15,
+            "bias_rad_s": 5.014651888179955e-15,
+            "covariance_entry": 7.528428835196221e-18
+          }
+        },
+        "sensors-slew-hold/early": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 1.1902941202971411e-14,
+            "rate_rad_s": 5.141720382795256e-15,
+            "bias_rad_s": 5.014651888179955e-15,
+            "covariance_entry": 3.0018847650692404e-17
+          }
+        },
+        "sensors-slew-hold/late": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 4.421174251343201e-15,
+            "rate_rad_s": 5.141720382795256e-15,
+            "bias_rad_s": 5.014651888179955e-15,
+            "covariance_entry": 7.528428835196221e-18
+          }
+        },
+        "sensors-saved/nominal": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 7.904694659705152e-15,
+            "rate_rad_s": 1.0019762797242038e-14,
+            "bias_rad_s": 9.557458990894219e-15,
+            "covariance_entry": 1.032702569292443e-17
+          }
+        },
+        "sensors-saved/early": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 9.510673540864073e-15,
+            "rate_rad_s": 1.0019762797242038e-14,
+            "bias_rad_s": 9.557458990894219e-15,
+            "covariance_entry": 1.032702569292443e-17
+          }
+        },
+        "sensors-saved/late": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 7.904694659705152e-15,
+            "rate_rad_s": 1.0019762797242038e-14,
+            "bias_rad_s": 9.557458990894219e-15,
+            "covariance_entry": 1.032702569292443e-17
+          }
+        },
+        "slew-hold/60-degree-initial": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 1.5888035702259237e-15,
+            "rate_rad_s": 1.2906342661267445e-15,
+            "bias_rad_s": 1.3578548008208458e-15,
+            "covariance_entry": 2.3513634615779377e-18
+          }
+        }
+      },
+      "guards": "SO(3), invalid input, log cut, full inertia and measurement modes",
+      "timed_case": "sensors-slew-hold/nominal",
+      "timed_repeats": 5,
+      "latency": {
+        "python": {
+          "all": {
+            "p50_us": 472.997,
+            "p95_us": 935.8408,
+            "p99_us": 1471.8527199999985,
+            "max_us": 10214.391,
+            "calls_above_10us": 15005,
+            "calls": 15005
+          },
+          "gyro": {
+            "p50_us": 464.216,
+            "p95_us": 914.5546499999994,
+            "p99_us": 1460.069490000002,
+            "max_us": 10214.391,
+            "calls_above_10us": 14250,
+            "calls": 14250
+          },
+          "joint": {
+            "p50_us": 618.168,
+            "p95_us": 1112.6767,
+            "p99_us": 1767.3637400000027,
+            "max_us": 5151.281,
+            "calls_above_10us": 755,
+            "calls": 755
+          }
+        },
+        "native": {
+          "all": {
+            "p50_us": 3.306,
+            "p95_us": 4.227,
+            "p99_us": 17.829519999999945,
+            "max_us": 366.726,
+            "calls_above_10us": 164,
+            "calls": 15005
+          },
+          "gyro": {
+            "p50_us": 3.301,
+            "p95_us": 3.577,
+            "p99_us": 17.110330000000083,
+            "max_us": 366.726,
+            "calls_above_10us": 152,
+            "calls": 14250
+          },
+          "joint": {
+            "p50_us": 4.234,
+            "p95_us": 5.0119,
+            "p99_us": 22.481140000000135,
+            "max_us": 200.39,
+            "calls_above_10us": 12,
+            "calls": 755
+          }
+        }
+      }
+    },
+    {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "baseline": "49e519107d62c6de0f6033e703d760ee9dd00a5a",
+      "cases": {
+        "sensors-slew-hold/nominal": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 4.421174251343201e-15,
+            "rate_rad_s": 5.141720382795256e-15,
+            "bias_rad_s": 5.014651888179955e-15,
+            "covariance_entry": 7.528428835196221e-18
+          }
+        },
+        "sensors-slew-hold/early": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 1.1902941202971411e-14,
+            "rate_rad_s": 5.141720382795256e-15,
+            "bias_rad_s": 5.014651888179955e-15,
+            "covariance_entry": 3.0018847650692404e-17
+          }
+        },
+        "sensors-slew-hold/late": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 4.421174251343201e-15,
+            "rate_rad_s": 5.141720382795256e-15,
+            "bias_rad_s": 5.014651888179955e-15,
+            "covariance_entry": 7.528428835196221e-18
+          }
+        },
+        "sensors-saved/nominal": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 7.904694659705152e-15,
+            "rate_rad_s": 1.0019762797242038e-14,
+            "bias_rad_s": 9.557458990894219e-15,
+            "covariance_entry": 1.032702569292443e-17
+          }
+        },
+        "sensors-saved/early": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 9.510673540864073e-15,
+            "rate_rad_s": 1.0019762797242038e-14,
+            "bias_rad_s": 9.557458990894219e-15,
+            "covariance_entry": 1.032702569292443e-17
+          }
+        },
+        "sensors-saved/late": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 7.904694659705152e-15,
+            "rate_rad_s": 1.0019762797242038e-14,
+            "bias_rad_s": 9.557458990894219e-15,
+            "covariance_entry": 1.032702569292443e-17
+          }
+        },
+        "slew-hold/60-degree-initial": {
+          "events": 3001,
+          "Max_abs": {
+            "attitude_rad": 1.5888035702259237e-15,
+            "rate_rad_s": 1.2906342661267445e-15,
+            "bias_rad_s": 1.3578548008208458e-15,
+            "covariance_entry": 2.3513634615779377e-18
+          }
+        }
+      },
+      "guards": "SO(3), invalid input, log cut, full inertia and measurement modes",
+      "timed_case": "sensors-slew-hold/nominal",
+      "timed_repeats": 5,
+      "latency": {
+        "python": {
+          "all": {
+            "p50_us": 482.914,
+            "p95_us": 959.8869999999998,
+            "p99_us": 1444.915759999999,
+            "max_us": 11128.052,
+            "calls_above_10us": 15005,
+            "calls": 15005
+          },
+          "gyro": {
+            "p50_us": 473.6895,
+            "p95_us": 945.8024499999997,
+            "p99_us": 1438.0955400000025,
+            "max_us": 6614.832,
+            "calls_above_10us": 14250,
+            "calls": 14250
+          },
+          "joint": {
+            "p50_us": 638.378,
+            "p95_us": 1086.1406999999995,
+            "p99_us": 1592.0629800000074,
+            "max_us": 11128.052,
+            "calls_above_10us": 755,
+            "calls": 755
+          }
+        },
+        "native": {
+          "all": {
+            "p50_us": 3.324,
+            "p95_us": 4.211,
+            "p99_us": 8.997999999999934,
+            "max_us": 2908.354,
+            "calls_above_10us": 145,
+            "calls": 15005
+          },
+          "gyro": {
+            "p50_us": 3.319,
+            "p95_us": 3.613,
+            "p99_us": 8.14048000000001,
+            "max_us": 2908.354,
+            "calls_above_10us": 134,
+            "calls": 14250
+          },
+          "joint": {
+            "p50_us": 4.264,
+            "p95_us": 4.983199999999999,
+            "p99_us": 18.72566,
+            "max_us": 400.888,
+            "calls_above_10us": 11,
+            "calls": 755
+          }
+        }
+      }
+    }
+  ]
+}
