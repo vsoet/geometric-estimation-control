@@ -76,7 +76,7 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 <article class="card"><strong class="value">0.232 ms</strong><span class="metric-label">median Python MEKF step</span><span class="note">Warm serial filter-only replay; p95 0.300 ms. UKF median 0.337 ms.</span></article>
 <article class="card"><strong class="value">0 / 120</strong><span class="metric-label">runs with applied torque-limit violations</span><span class="note">72 held-out pointing runs plus 48 final disturbance-study runs, all simulated.</span></article>
 </div>
-<nav class="jump" aria-label="Page sections"><a href="#estimation">01 Estimation</a><a href="#control">02 Closed-loop control</a><a href="#verification">03 Verification</a><a href="#native-mekf">04 Native MEKF</a><a href="#euroc-validation">05 EuRoC replay</a></nav>
+<nav class="jump" aria-label="Page sections"><a href="#estimation">01 Estimation</a><a href="#control">02 Closed-loop control</a><a href="#verification">03 Verification</a><a href="#native-mekf">04 Native MEKF</a><a href="#euroc-validation">05 EuRoC replay</a><a href="#assumptions">06 Assumptions</a></nav>
 <section id="estimation">
 <p class="eyebrow">01 · Estimation</p><h2>Large initial error and missing orientation</h2>
 <div class="pair">
@@ -137,6 +137,19 @@ footer{margin-top:2.3rem;padding:1rem 0;color:var(--muted);border-top:1px solid 
 <p class="note">Both windows come from one recording. This validates offline attitude estimates against withheld motion-capture samples, not a camera pipeline, an independent attitude reference, or the torque-driven C++ prototype. Six tests passed and the first window reproduced byte for byte. No raw dataset files are redistributed here.</p>
 <p><a href="https://github.com/vsoet/geometric-estimation-control/tree/main/experiments/euroc-attitude">View replay code, input checksums and reproduction commands</a></p>
 <p><a href="assets/euroc-replay-results.json">Download both EuRoC summaries and input provenance (JSON)</a></p>
+</section>
+<section id="assumptions" aria-labelledby="assumptions-title">
+<p class="eyebrow">06 · Assumptions and sensitivity</p>
+<h2 id="assumptions-title">What the attitude benchmarks assume</h2>
+<h3>Sensor calibration and covariance</h3>
+<p><strong>Why use it:</strong> A calibrated gyro and a nominal bias-drift covariance give the filters the same starting model, so paired runs isolate differences in estimation rather than retuning.</p>
+<p><strong>What changed:</strong> At ten times the nominal gyro-bias drift, UKF joint-state covariance coverage fell from 98.29% to 3.46%. That gap shows that a rotation-aware state representation does not, by itself, protect uncertainty estimates from the wrong noise model. Calibration drift across longer recorded sessions remains untested.</p>
+<h3>Known rigid-body dynamics and modeled external loads</h3>
+<p><strong>Why use it:</strong> A simulated rigid body with controlled loads makes it possible to repeat the same tracking problem across filters and independently inspect the true attitude.</p>
+<p><strong>What changed:</strong> Under a persistent load, the disturbance-estimating candidate reduced mean hold error from 9.309° to 0.703° in the final paired runs. It still missed release gates for fallback or latency in other conditions, so the simpler estimator was retained. The paired result is evidence about those simulated loads, not a robustness guarantee.</p>
+<h3>Recorded orientation as an observation proxy</h3>
+<p><strong>Why use it:</strong> Recorded gyroscope and Vicon orientation let the replay assess attitude updates and deliberate gaps without conflating filter errors with image-processing errors.</p>
+<p><strong>What changed:</strong> Adding three- and five-second orientation gaps raised full-window RMSE from 0.498° to 0.505° and from 0.419° to 0.429° in two separate windows. Actual camera-derived updates could have irregular timing, bias and outliers; their effect was not measured. Likewise, warmed filter-only timing is not an end-to-end real-time guarantee.</p>
 </section>
 <footer>Academic attitude estimation and control benchmarks. Results are tied to the published simulated conditions and hardware used for timing.</footer>
 </main>
